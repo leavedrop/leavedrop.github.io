@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-01T23:56:49+08:00",
+  "generated_at_beijing": "2026-12-02T00:06:49+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 219.05,
+      "remaining_hours": 218.89,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,19 +27,19 @@
         "name": "回购监控",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-01 23:51"
+        "heartbeat_bj": "12-02 00:02"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-01 23:49"
+        "heartbeat_bj": "12-02 00:02"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-01 23:51"
+        "heartbeat_bj": "12-02 00:03"
       }
     ]
   },
@@ -279,8 +279,8 @@
   },
   "signals_calendar": {
     "window_days": 30,
-    "start_date": "2026-12-01",
-    "end_date": "2026-12-31",
+    "start_date": "2026-12-02",
+    "end_date": "2027-01-01",
     "calendar_generated_at_bj": "2026-12-01 14:16:40",
     "earnings_total": 21,
     "earnings_green": 17,
@@ -756,7 +756,7 @@
             "metric_secondary": "均价 $12.91",
             "gate_status": "amber",
             "gate_note": "干跑期捕获观察",
-            "is_upcoming": true
+            "is_upcoming": false
           }
         ]
       },
@@ -847,7 +847,7 @@
             "metric_primary": "季度交付量公布",
             "metric_secondary": "超预期多 / 低预期空",
             "gate_status": "muted",
-            "gate_note": "下季窗口 (T+32天)",
+            "gate_note": "下季窗口 (T+31天)",
             "is_upcoming": true,
             "within_30d": false
           }

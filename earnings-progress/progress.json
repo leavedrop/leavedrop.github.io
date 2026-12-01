@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-02T06:16:50+08:00",
+  "generated_at_beijing": "2026-12-02T06:26:50+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 212.72,
+      "remaining_hours": 212.55,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,19 +27,19 @@
         "name": "回购监控",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-02 06:12"
+        "heartbeat_bj": "12-02 06:21"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-02 06:10"
+        "heartbeat_bj": "12-02 06:19"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-02 06:11"
+        "heartbeat_bj": "12-02 06:22"
       }
     ]
   },
@@ -290,8 +290,8 @@
     "p2_ai_signal_count": 1,
     "t4_equity_signal_count": 5,
     "active_signal_count": 17,
-    "total_dated_items": 23,
-    "within_30d_items": 22,
+    "total_dated_items": 24,
+    "within_30d_items": 23,
     "groups": [
       {
         "id": "sig_1",
@@ -742,6 +742,22 @@
         "execution_rule": "免费 SEC XML · 禁 10b5-1 · C-Suite T+1 / 集群与$1M+ T+10 · 约8.8次/年",
         "coverage_label": "监听 167 家币股 · 次日开盘执行",
         "items": [
+          {
+            "date_bj": "2026-12-02",
+            "date_label": "12月2日 周三",
+            "time_label": "22:30 执行",
+            "scheduled_at": "2026-12-02T22:30:05+08:00",
+            "symbol": "APLD",
+            "company": "APLD",
+            "venues": [
+              "Binance"
+            ],
+            "metric_primary": "做多 (Form 4 P)",
+            "metric_secondary": "FORM4_CLUSTER_T10",
+            "gate_status": "green",
+            "gate_note": "待美股开盘自动下单",
+            "is_upcoming": true
+          },
           {
             "date_bj": "2026-12-01",
             "date_label": "12月1日 周二",

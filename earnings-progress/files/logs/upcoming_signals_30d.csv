@@ -1,0 +1,24 @@
+﻿signal_code,signal_name,date_bj,time_label,symbol,company,venues,metric_primary,metric_secondary,status
+1 / 2,财报双超 / 双低,2026-12-01,22:30前,NIO,蔚来汽车,Binance,EPS CNY -0.02,营收 CNY 49.39亿,币种非USD (CNY)
+1 / 2,财报双超 / 双低,2026-12-02,05:00后,CRDO,Credo Technology,Binance/Hyperliquid,EPS 1.28~1.29,营收 $5.32亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-02,05:00后,GTLB,GitLab,Binance,EPS 0.20,营收 $2.83亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-02,05:00后,MDB,MongoDB,Binance,EPS 1.61,营收 $7.62亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-02,05:00后,MRVL,迈威尔科技 (Marvell),Binance/Hyperliquid,EPS 1.10,营收 $31.52亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-03,05:00后,CRM,赛富时 (Salesforce),Binance,EPS 3.45,营收 $114.62亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-03,05:00后,SNOW,Snowflake,Binance/Hyperliquid,EPS 0.60,营收 $16.53亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-04,05:00后,PATH,UiPath,Binance,EPS 0.19,营收 $4.43亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-08,22:30前,GME,游戏驿站 (GameStop),Binance/Hyperliquid,EPS 0.29~0.37,营收 $7.72亿,跨源 EPS 分歧过大 (23.6% > 15%)
+1 / 2,财报双超 / 双低,2026-12-09,05:00后,SNPS,新思科技 (Synopsys),Binance,EPS 4.12~4.13,营收 $25.60亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-10,05:00后,ADBE,Adobe,Binance,EPS 6.33,营收 $68.30亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-10,05:00后,AVGO,博通 (Broadcom),Binance/Hyperliquid,EPS 3.83,营收 $349.05亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-10,22:30前,CIEN,Ciena,Binance/Hyperliquid,EPS 1.62~2.08,营收 $17.59亿,跨源 EPS 分歧过大 (24.4% > 15%)
+1 / 2,财报双超 / 双低,2026-12-11,05:00后,COST,好市多 (Costco),Binance/Hyperliquid,EPS 4.90~4.92,营收 $744.94亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-11,05:00后,FWDI,Forward Industries,Binance,EPS 0.02~0.03,营收 $12.5M,跨源 EPS 分歧过大 (26.7% > 15%)
+1 / 2,财报双超 / 双低,2026-12-15,05:00后,ORCL,甲骨文 (Oracle),Binance/Hyperliquid,EPS 1.89,营收 $213.27亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-17,22:30前,ACN,Accenture plc,Binance/Hyperliquid,EPS 3.95,营收 $193.96亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-17,22:30前,BB,BlackBerry Limited,Hyperliquid,EPS 0.05,营收 $1.50亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-18,05:00后,MU,美光科技 (Micron),Binance/Hyperliquid,EPS 38.25~38.26,营收 $617.57亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-18,05:00后,NKE,耐克 (Nike),Binance,EPS 0.37~0.38,营收 $111.11亿,绿灯就绪
+1 / 2,财报双超 / 双低,2026-12-31,05:00后,BNC,BNB Standard Corporation,Binance,EPS --,营收 $4.7M,缺少有效EPS/营收预测
+5,Form 4 高管实买,2026-12-01,22:30 美股开盘,APLD,APLD,Binance,President 实买 $96.8万,均价 $12.91,干跑期捕获观察
+26,TSLA 季度交付,2027-01-02,21:00 前后,TSLA,特斯拉,Binance/Hyperliquid,季度交付量公布,超预期多 / 低预期空,下季窗口(超出30日)

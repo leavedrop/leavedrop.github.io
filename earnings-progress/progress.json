@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-01T18:46:50+08:00",
+  "generated_at_beijing": "2026-12-01T18:49:23+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 224.22,
+      "remaining_hours": 224.18,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -1007,16 +1007,16 @@
       "venues": {
         "binance": {
           "enabled": true,
-          "margin_usd": 51.0,
+          "margin_usd": 12.5,
           "leverage": 1,
-          "notional_usd": 51.0,
+          "notional_usd": 12.5,
           "max_slippage_bps": 180
         },
         "hyperliquid": {
           "enabled": true,
-          "margin_usd": 50.0,
+          "margin_usd": 25.0,
           "leverage": 1,
-          "notional_usd": 50.0,
+          "notional_usd": 25.0,
           "max_slippage_bps": 180,
           "priority_fee_bps": 8.0
         },

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-01T15:36:50+08:00",
+  "generated_at_beijing": "2026-12-01T15:39:20+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,10 +11,11 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 227.39,
+      "remaining_hours": 227.34,
       "sentinel_present": false
     },
-    "active_signals_count": 11,
+    "ai_configured": true,
+    "active_signals_count": 17,
     "monitors": [
       {
         "name": "财报主线",
@@ -38,7 +39,7 @@
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-01 15:35"
+        "heartbeat_bj": "12-01 15:39"
       }
     ]
   },
@@ -285,10 +286,10 @@
     "earnings_green": 17,
     "earnings_red": 4,
     "total_winning_signals": 23,
-    "live_signal_count": 11,
-    "p2_ai_signal_count": 7,
+    "live_signal_count": 17,
+    "p2_ai_signal_count": 1,
     "t4_equity_signal_count": 5,
-    "active_signal_count": 11,
+    "active_signal_count": 17,
     "total_dated_items": 23,
     "within_30d_items": 22,
     "groups": [
@@ -856,72 +857,72 @@
         "id": "sig_3_1",
         "code": "3.1",
         "name": "独立初步业绩（非财报日）",
-        "tier": "p2_ai",
-        "tier_label": "待配AI",
+        "tier": "live",
+        "tier_label": "实盘监听中 (Jev AI)",
         "kind": "event_driven",
         "direction_hint": "双向（超预期多 / 预警空）",
         "execution_rule": "代码已建暂静默入队 · 配 AI Key 后 60s 内跳空≤3%进场 · 约2.8次/年",
-        "coverage_label": "168 家币股 · 待接AI Key",
+        "coverage_label": "监听 167 家币股 · Jev AI 实盘",
         "items": []
       },
       {
         "id": "sig_3_2",
         "code": "3.2",
         "name": "独立业绩指引与预警",
-        "tier": "p2_ai",
-        "tier_label": "待配AI",
+        "tier": "live",
+        "tier_label": "实盘监听中 (Jev AI)",
         "kind": "event_driven",
         "direction_hint": "双向（上调多 / 下调撤回空）",
         "execution_rule": "代码已建暂静默入队 · 仅做实质上调/下调/撤回 · 约4.8次/年",
-        "coverage_label": "168 家币股 · 待接AI Key",
+        "coverage_label": "监听 167 家币股 · Jev AI 实盘",
         "items": []
       },
       {
         "id": "sig_15",
         "code": "15",
         "name": "客户定点、中标与提前取消",
-        "tier": "p2_ai",
-        "tier_label": "待配AI",
+        "tier": "live",
+        "tier_label": "实盘监听中 (Jev AI)",
         "kind": "event_driven",
         "direction_hint": "大单做多 · 取消做空",
         "execution_rule": "前置正则已屏蔽评奖噪音 · 配 AI 放行绑定大单与提前取消 · 约4.4次/年",
-        "coverage_label": "168 家币股 · 待接AI Key",
+        "coverage_label": "监听 167 家币股 · Jev AI 实盘",
         "items": []
       },
       {
         "id": "sig_16",
         "code": "16",
         "name": "巨头 PIPE 与核心协议终止",
-        "tier": "p2_ai",
-        "tier_label": "待配AI",
+        "tier": "live",
+        "tier_label": "实盘监听中 (Jev AI)",
         "kind": "event_driven",
         "direction_hint": "PIPE 做多 · 终止做空",
         "execution_rule": "强收窄仅做巨头战略 PIPE 与核心协议终止（禁泛做普通合作）· 约2.8次/年",
-        "coverage_label": "168 家币股 · 待接AI Key",
+        "coverage_label": "监听 167 家币股 · Jev AI 实盘",
         "items": []
       },
       {
         "id": "sig_28",
         "code": "28",
         "name": "关键高管突辞 / 明星 CEO 上任",
-        "tier": "p2_ai",
-        "tier_label": "待配AI",
+        "tier": "live",
+        "tier_label": "实盘监听中 (Jev AI)",
         "kind": "event_driven",
         "direction_hint": "突辞空 · 明星CEO多",
         "execution_rule": "配 AI 区分突辞、正常退休与明星 CEO 上任 · 约5.1次/年",
-        "coverage_label": "168 家币股 · 待接AI Key",
+        "coverage_label": "监听 167 家币股 · Jev AI 实盘",
         "items": []
       },
       {
         "id": "sig_30",
         "code": "30",
         "name": "重大诉讼、调查、和解与处罚",
-        "tier": "p2_ai",
-        "tier_label": "待配AI",
+        "tier": "live",
+        "tier_label": "实盘监听中 (Jev AI)",
         "kind": "event_driven",
         "direction_hint": "重罚空 · 撤诉/核心和解多",
         "execution_rule": "配 AI 判别多空方向（严禁见和解/罚款盲空）· 约3.5次/年",
-        "coverage_label": "168 家币股 · 待接AI Key",
+        "coverage_label": "监听 167 家币股 · Jev AI 实盘",
         "items": []
       },
       {
@@ -929,11 +930,11 @@
         "code": "17.3",
         "name": "首次宣布分拆计划",
         "tier": "p2_ai",
-        "tier_label": "待配AI",
+        "tier_label": "影子观察 (Jev AI)",
         "kind": "event_driven",
         "direction_hint": "首次宣布做多",
         "execution_rule": "仅抓首次宣布分拆计划（后续4阶段已证中性全弃）· 约1.0次/年",
-        "coverage_label": "168 家币股 · 待接AI Key",
+        "coverage_label": "监听 167 家币股 · Jev AI 影子观察",
         "items": []
       },
       {

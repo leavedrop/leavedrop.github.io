@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-01T14:06:50+08:00",
+  "generated_at_beijing": "2026-12-01T14:16:50+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -25,13 +25,13 @@
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-01 13:51"
+        "heartbeat_bj": "12-01 14:06"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 168,
-        "heartbeat_bj": "12-01 14:06"
+        "heartbeat_bj": "12-01 14:16"
       }
     ]
   },
@@ -273,10 +273,10 @@
     "window_days": 30,
     "start_date": "2026-12-01",
     "end_date": "2026-12-31",
-    "calendar_generated_at_bj": "2026-12-01 13:41:05",
+    "calendar_generated_at_bj": "2026-12-01 14:16:40",
     "earnings_total": 21,
-    "earnings_green": 16,
-    "earnings_red": 5,
+    "earnings_green": 17,
+    "earnings_red": 4,
     "total_winning_signals": 23,
     "live_signal_count": 11,
     "p2_ai_signal_count": 7,
@@ -294,7 +294,7 @@
         "kind": "scheduled_30d",
         "direction_hint": "双超做多 · 双低做空",
         "execution_rule": "NewsWare 48ms + 多源热备 · BN 500ms / HL 600ms 硬闸 · 200bps 防追高",
-        "coverage_label": "未来30日 21 家（16 绿灯就绪）",
+        "coverage_label": "未来30日 21 家（17 绿灯就绪）",
         "items": [
           {
             "date_bj": "2026-12-01",
@@ -530,10 +530,10 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 1.62~2.08",
+            "metric_primary": "EPS 2.08",
             "metric_secondary": "营收 $17.59亿",
-            "gate_status": "red",
-            "gate_note": "跨源 EPS 分歧过大 (24.4% > 15%)",
+            "gate_status": "green",
+            "gate_note": "绿灯就绪",
             "is_upcoming": true
           },
           {

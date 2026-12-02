@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-02T10:06:50+08:00",
+  "generated_at_beijing": "2026-12-02T10:16:50+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 208.89,
+      "remaining_hours": 208.72,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -39,7 +39,7 @@
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-02 10:02"
+        "heartbeat_bj": "12-02 10:07"
       }
     ]
   },
@@ -1293,7 +1293,7 @@
         "trailing_offset_pct": 0.0,
         "max_hold_minutes": 0,
         "max_hold_seconds": 0,
-        "adverse_impulse_guard_pct": 2.5,
+        "adverse_impulse_guard_pct": 0.8,
         "single_shot_company_lock": true
       }
     },

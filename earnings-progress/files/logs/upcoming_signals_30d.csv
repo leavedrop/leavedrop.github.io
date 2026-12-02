@@ -1,5 +1,4 @@
 ﻿signal_code,signal_name,tier,date_bj,time_label,symbol,company,venues,metric_primary,metric_secondary,status
-1,正式财报（双超/双低）,实盘监听中,2026-12-01,22:30前,NIO,蔚来汽车,Binance,EPS CNY -0.02,营收 CNY 49.39亿,币种非USD (CNY)
 1,正式财报（双超/双低）,实盘监听中,2026-12-02,05:00后,CRDO,Credo Technology,Binance/Hyperliquid,EPS 1.28~1.29,营收 $5.32亿,绿灯就绪
 1,正式财报（双超/双低）,实盘监听中,2026-12-02,05:00后,GTLB,GitLab,Binance,EPS 0.20,营收 $2.83亿,绿灯就绪
 1,正式财报（双超/双低）,实盘监听中,2026-12-02,05:00后,MDB,MongoDB,Binance,EPS 1.61,营收 $7.62亿,绿灯就绪
@@ -22,4 +21,4 @@
 1,正式财报（双超/双低）,实盘监听中,2026-12-31,05:00后,BNC,BNB Standard Corporation,Binance,EPS --,营收 $4.7M,缺少有效EPS/营收预测
 5,高管与董事买入 (Code P),实盘监听中,2026-12-01,22:30 美股开盘,APLD,APLD,Binance,President 实买 $96.8万,均价 $12.91,干跑期捕获观察
 5,高管与董事买入 (Code P),实盘监听中,2026-12-02,22:30 执行,APLD,APLD,Binance,做多 (Form 4 P),FORM4_CLUSTER_T10,已发东京执行
-26,TSLA 季度交付,实盘监听中,2027-01-02,21:00 前后,TSLA,特斯拉,Binance/Hyperliquid,季度交付量公布,超预期多 / 低预期空,下季窗口 (T+31天)
+26,TSLA 季度交付,实盘监听中,2027-01-02,21:00 前后,TSLA,特斯拉,Binance/Hyperliquid,季度交付量公布,超预期多 / 低预期空,30日内窗口

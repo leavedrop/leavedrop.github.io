@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-02T23:56:50+08:00",
+  "generated_at_beijing": "2026-12-03T00:06:51+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 195.05,
+      "remaining_hours": 194.89,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,19 +27,19 @@
         "name": "回购监控",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-02 23:54"
+        "heartbeat_bj": "12-03 00:01"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 166,
-        "heartbeat_bj": "12-02 23:51"
+        "heartbeat_bj": "12-02 23:58"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 166,
-        "heartbeat_bj": "12-02 23:55"
+        "heartbeat_bj": "12-03 00:01"
       }
     ]
   },
@@ -279,18 +279,18 @@
   },
   "signals_calendar": {
     "window_days": 30,
-    "start_date": "2026-12-02",
-    "end_date": "2027-01-01",
+    "start_date": "2026-12-03",
+    "end_date": "2027-01-02",
     "calendar_generated_at_bj": "2026-12-01 14:16:40",
-    "earnings_total": 21,
+    "earnings_total": 20,
     "earnings_green": 17,
-    "earnings_red": 4,
+    "earnings_red": 3,
     "total_winning_signals": 23,
     "live_signal_count": 17,
     "p2_ai_signal_count": 1,
     "t4_equity_signal_count": 5,
     "active_signal_count": 17,
-    "total_dated_items": 24,
+    "total_dated_items": 23,
     "within_30d_items": 23,
     "groups": [
       {
@@ -302,26 +302,8 @@
         "kind": "scheduled_30d",
         "direction_hint": "双超做多 · 双低做空",
         "execution_rule": "NewsWare 48ms + 多源热备 · BN 500ms / HL 600ms 硬闸 · 200bps 防追高",
-        "coverage_label": "未来30日 21 家（17 绿灯就绪）",
+        "coverage_label": "未来30日 20 家（17 绿灯就绪）",
         "items": [
-          {
-            "date_bj": "2026-12-01",
-            "date_label": "12月1日 周二",
-            "time_label": "22:30前",
-            "et_label": "美东 12/01 盘前",
-            "scheduled_at": "2026-12-01T20:00:00+08:00",
-            "symbol": "NIO",
-            "company": "蔚来汽车",
-            "quarter_label": "FY2026 Q3",
-            "venues": [
-              "Binance"
-            ],
-            "metric_primary": "EPS CNY -0.02",
-            "metric_secondary": "营收 CNY 49.39亿",
-            "gate_status": "red",
-            "gate_note": "币种非USD (CNY)",
-            "is_upcoming": true
-          },
           {
             "date_bj": "2026-12-02",
             "date_label": "12月2日 周三",
@@ -703,8 +685,8 @@
         "kind": "co_released",
         "direction_hint": "随 1 号财报合并判向",
         "execution_rule": "与正式财报同包到达合并过滤（防当季beat但下季指引下调误追多）",
-        "coverage_label": "同 1 号覆盖未来30日 21 家",
-        "shared_note": "随 1 号同批 21 家财报合并执行",
+        "coverage_label": "同 1 号覆盖未来30日 20 家",
+        "shared_note": "随 1 号同批 20 家财报合并执行",
         "items": []
       },
       {
@@ -862,10 +844,10 @@
             ],
             "metric_primary": "季度交付量公布",
             "metric_secondary": "超预期多 / 低预期空",
-            "gate_status": "muted",
-            "gate_note": "下季窗口 (T+31天)",
+            "gate_status": "green",
+            "gate_note": "30日内窗口",
             "is_upcoming": true,
-            "within_30d": false
+            "within_30d": true
           }
         ]
       },

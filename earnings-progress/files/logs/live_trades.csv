@@ -1,4 +1,5 @@
 ﻿opened_date_bj,opened_bj,closed_bj,symbol,instrument,signal_label,venue_label,side_zh,state_zh,notional_usd,pre_signal_anchor_px,arrival_mid_px,entry_px,exit_px,pre_signal_drift_bps,fill_vs_arrival_mid_bps,total_slippage_bps,gateway_rtt_ms,hold_duration_s,exit_reason_zh,fee_usd,net_pnl_usd,net_pnl_pct
+2026-12-04,12-04 05:10:00,,PATH,PATHUSDT,1/2 财报双超/双低,Binance,做空,持仓中,49.72,11.44,11.565,11.51,,-109.27,47.56,-61.71,4.9,,持仓监控中,0.0,0.0,0.0
 2026-12-02,12-02 05:06:49,12-02 05:07:19,MDB,MDBUSDT,1/2 财报双超/双低,Binance,做多,已平仓,12.12,301.105,301.09,302.94,296.0,-0.5,61.44,60.95,2.7,30.1,硬止损,0.0121,-0.2897,-2.391
 2026-12-02,12-02 05:05:03,12-02 05:09:19,MRVL,xyz:MRVL,1/2 财报双超/双低,Hyperliquid,做多,已平仓,22.91,154.715,154.795,152.7,149.34,5.17,-135.34,-130.17,1517.0,256.0,硬止损,0.0206,-0.5246,-2.29
 2026-12-02,12-02 05:05:01,12-02 05:09:04,MRVL,MRVLUSDT,1/2 财报双超/双低,Binance,做多,已平仓,10.74,154.865,153.47,153.48,150.19,-90.08,0.65,-89.43,56.9,242.7,硬止损,0.0107,-0.241,-2.244

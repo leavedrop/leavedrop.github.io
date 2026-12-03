@@ -1,8 +1,4 @@
 ﻿signal_code,signal_name,tier,date_bj,time_label,symbol,company,venues,metric_primary,metric_secondary,status
-1,正式财报（双超/双低）,实盘监听中,2026-12-02,05:00后,CRDO,Credo Technology,Binance/Hyperliquid,EPS 1.28~1.29,营收 $5.32亿,绿灯就绪
-1,正式财报（双超/双低）,实盘监听中,2026-12-02,05:00后,GTLB,GitLab,Binance,EPS 0.20,营收 $2.83亿,绿灯就绪
-1,正式财报（双超/双低）,实盘监听中,2026-12-02,05:00后,MDB,MongoDB,Binance,EPS 1.61,营收 $7.62亿,绿灯就绪
-1,正式财报（双超/双低）,实盘监听中,2026-12-02,05:00后,MRVL,迈威尔科技 (Marvell),Binance/Hyperliquid,EPS 1.10,营收 $31.52亿,绿灯就绪
 1,正式财报（双超/双低）,实盘监听中,2026-12-03,05:00后,CRM,赛富时 (Salesforce),Binance,EPS 3.45,营收 $114.62亿,绿灯就绪
 1,正式财报（双超/双低）,实盘监听中,2026-12-03,05:00后,SNOW,Snowflake,Binance/Hyperliquid,EPS 0.60,营收 $16.53亿,绿灯就绪
 1,正式财报（双超/双低）,实盘监听中,2026-12-04,05:00后,PATH,UiPath,Binance,EPS 0.19,营收 $4.43亿,绿灯就绪

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-04T06:46:41+08:00",
+  "generated_at_beijing": "2026-12-04T06:54:46+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 164.22,
+      "remaining_hours": 164.09,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,19 +27,19 @@
         "name": "回购监控",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-04 06:42"
+        "heartbeat_bj": "12-04 06:51"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 166,
-        "heartbeat_bj": "12-04 06:42"
+        "heartbeat_bj": "12-04 06:48"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 166,
-        "heartbeat_bj": "12-04 06:42"
+        "heartbeat_bj": "12-04 06:51"
       }
     ]
   },
@@ -979,7 +979,7 @@
       "hold_duration_s": null,
       "exit_reason": "",
       "exit_reason_zh": "持仓监控中",
-      "mfe_pct": 13.12,
+      "mfe_pct": 14.16,
       "mae_pct": -1.3,
       "gross_pnl_pct": 0.0,
       "fee_pct": 0.0,

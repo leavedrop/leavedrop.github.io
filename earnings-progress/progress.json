@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-03T11:16:50+08:00",
+  "generated_at_beijing": "2026-12-03T11:26:50+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 183.72,
+      "remaining_hours": 183.55,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,7 +27,7 @@
         "name": "回购监控",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-03 11:06"
+        "heartbeat_bj": "12-03 11:16"
       },
       {
         "name": "SEC Alpha",
@@ -39,7 +39,7 @@
         "name": "公告突发",
         "mode": "live",
         "universe": 166,
-        "heartbeat_bj": "12-03 11:14"
+        "heartbeat_bj": "12-03 11:21"
       }
     ]
   },
@@ -1271,11 +1271,14 @@
         "take_profit_pct": 0.0,
         "stop_loss_pct": 2.0,
         "breakeven_trigger_pct": 0.0,
+        "breakeven_lock_pct": 0.0,
         "trailing_activate_pct": 0.0,
         "trailing_offset_pct": 0.0,
         "max_hold_minutes": 0,
         "max_hold_seconds": 0,
         "adverse_impulse_guard_pct": 0.5,
+        "min_surprise_score": 1.0,
+        "entry_slippage_bps": 180,
         "single_shot_company_lock": true
       }
     },

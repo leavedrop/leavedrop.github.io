@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-04T06:59:27+08:00",
+  "generated_at_beijing": "2026-12-04T07:03:34+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 164.01,
+      "remaining_hours": 163.94,
       "sentinel_present": false
     },
     "ai_configured": true,

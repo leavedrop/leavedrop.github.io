@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-04T12:37:08+08:00",
+  "generated_at_beijing": "2026-12-04T12:47:01+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 158.38,
+      "remaining_hours": 158.22,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,19 +27,19 @@
         "name": "回购监控",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-04 12:25"
+        "heartbeat_bj": "12-04 12:38"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-04 12:23"
+        "heartbeat_bj": "12-04 12:38"
       },
       {
         "name": "公告突发",
         "mode": "live",
-        "universe": 168,
-        "heartbeat_bj": "12-04 12:32"
+        "universe": 167,
+        "heartbeat_bj": "12-04 12:38"
       }
     ]
   },
@@ -282,7 +282,7 @@
       "hyperliquid_usdc": 50.6724,
       "total_usd": 110.3642
     },
-    "ledger_updated_utc": "2026-12-04T04:36:40.747406+00:00",
+    "ledger_updated_utc": "2026-12-04T04:45:44.268698+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -290,17 +290,17 @@
     "window_days": 30,
     "start_date": "2026-12-04",
     "end_date": "2027-01-03",
-    "calendar_generated_at_bj": "2026-12-04 09:48:17",
-    "earnings_total": 14,
+    "calendar_generated_at_bj": "2026-12-04 12:41:59",
+    "earnings_total": 13,
     "earnings_green": 10,
-    "earnings_red": 4,
+    "earnings_red": 3,
     "total_winning_signals": 23,
     "live_signal_count": 17,
     "p2_ai_signal_count": 1,
     "t4_equity_signal_count": 5,
     "active_signal_count": 17,
-    "total_dated_items": 18,
-    "within_30d_items": 18,
+    "total_dated_items": 17,
+    "within_30d_items": 17,
     "groups": [
       {
         "id": "sig_1",
@@ -311,26 +311,8 @@
         "kind": "scheduled_30d",
         "direction_hint": "双超做多 · 双低做空",
         "execution_rule": "Alpaca SIP (AATP) 美股毫秒逐笔主攻 + NewsWare/SEC 验真 · 单发全仓 + -2% 硬止损",
-        "coverage_label": "未来30日 14 家（10 绿灯就绪）",
+        "coverage_label": "未来30日 13 家（10 绿灯就绪）",
         "items": [
-          {
-            "date_bj": "2026-12-04",
-            "date_label": "12月4日 周五",
-            "time_label": "05:00后",
-            "et_label": "美东 12/03 盘后",
-            "scheduled_at": "2026-12-04T05:05:00+08:00",
-            "symbol": "PATH",
-            "company": "UiPath",
-            "quarter_label": "FY2027 Q4",
-            "venues": [
-              "Binance"
-            ],
-            "metric_primary": "EPS 0.19~0.30",
-            "metric_secondary": "营收 $5.01亿",
-            "gate_status": "red",
-            "gate_note": "跨源 EPS 分歧过大 (39.1% > 15%)",
-            "is_upcoming": true
-          },
           {
             "date_bj": "2026-12-08",
             "date_label": "12月8日 周二",
@@ -438,7 +420,7 @@
               "Hyperliquid"
             ],
             "metric_primary": "EPS 4.91~4.93",
-            "metric_secondary": "营收 $746.69亿",
+            "metric_secondary": "营收 $746.91亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -583,8 +565,8 @@
         "kind": "co_released",
         "direction_hint": "随 1 号财报合并判向",
         "execution_rule": "与正式财报同包到达合并过滤（防当季beat但下季指引下调误追多）",
-        "coverage_label": "同 1 号覆盖未来30日 14 家",
-        "shared_note": "随 1 号同批 14 家财报合并执行",
+        "coverage_label": "同 1 号覆盖未来30日 13 家",
+        "shared_note": "随 1 号同批 13 家财报合并执行",
         "items": []
       },
       {

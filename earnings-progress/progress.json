@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-04T09:46:52+08:00",
+  "generated_at_beijing": "2026-12-04T09:56:53+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 161.22,
+      "remaining_hours": 161.05,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,19 +27,19 @@
         "name": "回购监控",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-04 09:40"
+        "heartbeat_bj": "12-04 09:48"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
-        "universe": 166,
-        "heartbeat_bj": "12-04 09:39"
+        "universe": 167,
+        "heartbeat_bj": "12-04 09:48"
       },
       {
         "name": "公告突发",
         "mode": "live",
-        "universe": 166,
-        "heartbeat_bj": "12-04 09:42"
+        "universe": 167,
+        "heartbeat_bj": "12-04 09:48"
       }
     ]
   },
@@ -281,10 +281,10 @@
     "window_days": 30,
     "start_date": "2026-12-04",
     "end_date": "2027-01-03",
-    "calendar_generated_at_bj": "2026-12-01 14:16:40",
+    "calendar_generated_at_bj": "2026-12-04 09:48:17",
     "earnings_total": 14,
-    "earnings_green": 11,
-    "earnings_red": 3,
+    "earnings_green": 10,
+    "earnings_red": 4,
     "total_winning_signals": 23,
     "live_signal_count": 17,
     "p2_ai_signal_count": 1,
@@ -302,7 +302,7 @@
         "kind": "scheduled_30d",
         "direction_hint": "双超做多 · 双低做空",
         "execution_rule": "Alpaca SIP (AATP) 美股毫秒逐笔主攻 + NewsWare/SEC 验真 · 单发全仓 + -2% 硬止损",
-        "coverage_label": "未来30日 14 家（11 绿灯就绪）",
+        "coverage_label": "未来30日 14 家（10 绿灯就绪）",
         "items": [
           {
             "date_bj": "2026-12-04",
@@ -312,14 +312,14 @@
             "scheduled_at": "2026-12-04T05:05:00+08:00",
             "symbol": "PATH",
             "company": "UiPath",
-            "quarter_label": "FY2027 Q3",
+            "quarter_label": "FY2027 Q4",
             "venues": [
               "Binance"
             ],
-            "metric_primary": "EPS 0.19",
-            "metric_secondary": "营收 $4.43亿",
-            "gate_status": "green",
-            "gate_note": "绿灯就绪",
+            "metric_primary": "EPS 0.19~0.30",
+            "metric_secondary": "营收 $5.01亿",
+            "gate_status": "red",
+            "gate_note": "跨源 EPS 分歧过大 (39.1% > 15%)",
             "is_upcoming": true
           },
           {
@@ -391,7 +391,7 @@
               "Hyperliquid"
             ],
             "metric_primary": "EPS 3.83",
-            "metric_secondary": "营收 $349.05亿",
+            "metric_secondary": "营收 $348.89亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -428,8 +428,8 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 4.90~4.92",
-            "metric_secondary": "营收 $744.94亿",
+            "metric_primary": "EPS 4.91~4.93",
+            "metric_secondary": "营收 $746.69亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -485,7 +485,7 @@
               "Hyperliquid"
             ],
             "metric_primary": "EPS 3.95",
-            "metric_secondary": "营收 $193.96亿",
+            "metric_secondary": "营收 $193.78亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -521,8 +521,8 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 38.25~38.26",
-            "metric_secondary": "营收 $617.57亿",
+            "metric_primary": "EPS 38.19~38.21",
+            "metric_secondary": "营收 $616.87亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true

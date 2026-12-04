@@ -1,6 +1,4 @@
 ﻿signal_code,signal_name,tier,date_bj,time_label,symbol,company,venues,metric_primary,metric_secondary,status
-1,正式财报（双超/双低）,实盘监听中,2026-12-03,05:00后,CRM,赛富时 (Salesforce),Binance,EPS 3.45,营收 $114.62亿,绿灯就绪
-1,正式财报（双超/双低）,实盘监听中,2026-12-03,05:00后,SNOW,Snowflake,Binance/Hyperliquid,EPS 0.60,营收 $16.53亿,绿灯就绪
 1,正式财报（双超/双低）,实盘监听中,2026-12-04,05:00后,PATH,UiPath,Binance,EPS 0.19,营收 $4.43亿,绿灯就绪
 1,正式财报（双超/双低）,实盘监听中,2026-12-08,22:30前,GME,游戏驿站 (GameStop),Binance/Hyperliquid,EPS 0.29~0.37,营收 $7.72亿,跨源 EPS 分歧过大 (23.6% > 15%)
 1,正式财报（双超/双低）,实盘监听中,2026-12-09,05:00后,SNPS,新思科技 (Synopsys),Binance,EPS 4.12~4.13,营收 $25.60亿,绿灯就绪

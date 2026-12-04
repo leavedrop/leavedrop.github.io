@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-04T09:26:50+08:00",
+  "generated_at_beijing": "2026-12-04T09:36:54+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 161.55,
+      "remaining_hours": 161.38,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,19 +27,19 @@
         "name": "回购监控",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-04 09:21"
+        "heartbeat_bj": "12-04 09:29"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 166,
-        "heartbeat_bj": "12-04 09:22"
+        "heartbeat_bj": "12-04 09:29"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 166,
-        "heartbeat_bj": "12-04 09:22"
+        "heartbeat_bj": "12-04 09:31"
       }
     ]
   },
@@ -282,16 +282,16 @@
     "start_date": "2026-12-04",
     "end_date": "2027-01-03",
     "calendar_generated_at_bj": "2026-12-01 14:16:40",
-    "earnings_total": 16,
-    "earnings_green": 13,
+    "earnings_total": 14,
+    "earnings_green": 11,
     "earnings_red": 3,
     "total_winning_signals": 23,
     "live_signal_count": 17,
     "p2_ai_signal_count": 1,
     "t4_equity_signal_count": 5,
     "active_signal_count": 17,
-    "total_dated_items": 20,
-    "within_30d_items": 20,
+    "total_dated_items": 18,
+    "within_30d_items": 18,
     "groups": [
       {
         "id": "sig_1",
@@ -301,46 +301,9 @@
         "tier_label": "实盘监听中",
         "kind": "scheduled_30d",
         "direction_hint": "双超做多 · 双低做空",
-        "execution_rule": "NewsWare 48ms + 多源热备 · BN 500ms / HL 600ms 硬闸 · 200bps 防追高",
-        "coverage_label": "未来30日 16 家（13 绿灯就绪）",
+        "execution_rule": "Alpaca SIP (AATP) 美股毫秒逐笔主攻 + NewsWare/SEC 验真 · 单发全仓 + -2% 硬止损",
+        "coverage_label": "未来30日 14 家（11 绿灯就绪）",
         "items": [
-          {
-            "date_bj": "2026-12-03",
-            "date_label": "12月3日 周四",
-            "time_label": "05:00后",
-            "et_label": "美东 12/02 盘后",
-            "scheduled_at": "2026-12-03T05:05:00+08:00",
-            "symbol": "CRM",
-            "company": "赛富时 (Salesforce)",
-            "quarter_label": "FY2027 Q3",
-            "venues": [
-              "Binance"
-            ],
-            "metric_primary": "EPS 3.45",
-            "metric_secondary": "营收 $114.62亿",
-            "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
-          },
-          {
-            "date_bj": "2026-12-03",
-            "date_label": "12月3日 周四",
-            "time_label": "05:00后",
-            "et_label": "美东 12/02 盘后",
-            "scheduled_at": "2026-12-03T05:05:00+08:00",
-            "symbol": "SNOW",
-            "company": "Snowflake",
-            "quarter_label": "FY2027 Q3",
-            "venues": [
-              "Binance",
-              "Hyperliquid"
-            ],
-            "metric_primary": "EPS 0.60",
-            "metric_secondary": "营收 $16.53亿",
-            "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
-          },
           {
             "date_bj": "2026-12-04",
             "date_label": "12月4日 周五",
@@ -611,8 +574,8 @@
         "kind": "co_released",
         "direction_hint": "随 1 号财报合并判向",
         "execution_rule": "与正式财报同包到达合并过滤（防当季beat但下季指引下调误追多）",
-        "coverage_label": "同 1 号覆盖未来30日 16 家",
-        "shared_note": "随 1 号同批 16 家财报合并执行",
+        "coverage_label": "同 1 号覆盖未来30日 14 家",
+        "shared_note": "随 1 号同批 14 家财报合并执行",
         "items": []
       },
       {
@@ -978,7 +941,7 @@
       "us_to_signal_ms": 50.1,
       "hold_duration_s": 6418.8,
       "exit_reason": "MANUAL_CLOSE_DETECTED_ALREADY_FLAT",
-      "exit_reason_zh": "MANUAL_CLOSE_DETECTED_ALREADY_FLAT",
+      "exit_reason_zh": "手动平仓（交易所同步）",
       "mfe_pct": 14.16,
       "mae_pct": -1.3,
       "gross_pnl_pct": 13.64,
@@ -1230,10 +1193,64 @@
       "hard_sl_pct": -2.0
     }
   ],
+  "alpaca_e2e_logs": [
+    {
+      "position_id": "PATH:2026-10-31:aatp_sip:1796332200029764912:binance",
+      "symbol": "PATH",
+      "side": "SELL",
+      "side_zh": "做空",
+      "venue": "binance",
+      "venue_label": "Binance",
+      "instrument": "PATHUSDT",
+      "order_id": 4113586,
+      "entry_px": 11.51,
+      "quantity": "4.32",
+      "notional_usd": 49.72,
+      "net_pnl_usd": 6.7327,
+      "net_pnl_pct": 13.54,
+      "anchor_px": 11.48,
+      "trigger_px": 11.0,
+      "jump_pct": -4.18,
+      "window_dollar_vol": 274352.0,
+      "trade_count": 5,
+      "remaining_edge_bps": 443.1,
+      "quote_age_ms": 5.8,
+      "t0_sip_bj": "12-04 05:10:00.030",
+      "t0_sip_utc": "2026-12-03T21:10:00.030Z",
+      "t1_us_recv_bj": "12-04 05:10:00.080",
+      "t1_us_recv_utc": "2026-12-03T21:10:00.080Z",
+      "sip_lag_ms": 50.1,
+      "t2_us_send_bj": "12-04 05:10:00.080",
+      "t2_us_send_utc": "2026-12-03T21:10:00.080Z",
+      "t2_delta_ms": 50.7,
+      "relay_one_way_ms": 80.6,
+      "relay_rtt_ms": 161.2,
+      "t3_tokyo_in_bj": "12-04 05:10:00.163",
+      "t3_tokyo_in_utc": "2026-12-03T21:10:00.163Z",
+      "t3_delta_ms": 132.9,
+      "tokyo_proc_ms": 10.5,
+      "t4_exch_fill_bj": "12-04 05:10:00.166",
+      "t4_exch_fill_utc": "2026-12-03T21:10:00.166Z",
+      "ws_order_ms": 4.9,
+      "gateway_rtt_ms": 4.9,
+      "e2e_sip_to_fill_ms": 136.2,
+      "t5_opened_bj": "12-04 05:10:00.168",
+      "t5_opened_utc": "2026-12-03T21:10:00.168Z",
+      "e2e_sip_to_opened_ms": 137.8,
+      "t6_us_ack_bj": "12-04 05:10:00.242",
+      "t6_us_ack_utc": "2026-12-03T21:10:00.242Z",
+      "e2e_sip_to_us_ack_ms": 212.2,
+      "session_lag_p50_ms": 7.3,
+      "session_lag_p95_ms": 23.83,
+      "session_trades_seen": 78977,
+      "session_trades_accepted": 32389
+    }
+  ],
   "strategy_presets": {
     "max_leverage": 3,
     "updated_at_utc": "2026-12-01T09:04:39.583870+00:00",
     "default": {
+      "solo_full_position_enabled": true,
       "venues": {
         "binance": {
           "enabled": true,
@@ -1308,6 +1325,7 @@
   },
   "downloads": {
     "live_trades": "./files/logs/live_trades.csv",
-    "upcoming_signals": "./files/logs/upcoming_signals_30d.csv"
+    "upcoming_signals": "./files/logs/upcoming_signals_30d.csv",
+    "alpaca_e2e_logs": "./files/logs/alpaca_e2e_logs.csv"
   }
 }

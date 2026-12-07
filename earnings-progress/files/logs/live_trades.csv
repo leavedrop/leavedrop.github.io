@@ -1,2 +1,2 @@
 ﻿opened_date_bj,opened_bj,closed_bj,symbol,instrument,signal_label,venue_label,side_zh,state_zh,notional_usd,pre_signal_anchor_px,arrival_mid_px,entry_px,exit_px,pre_signal_drift_bps,fill_vs_arrival_mid_bps,total_slippage_bps,gateway_rtt_ms,hold_duration_s,exit_reason_zh,fee_usd,net_pnl_usd,net_pnl_pct
-2026-12-04,12-04 05:10:00,12-04 06:56:59,PATH,PATHUSDT,1/2 财报双超/双低,Binance,做空,已平仓,49.72,11.44,11.565,11.51,9.93,-109.27,47.56,-61.71,4.9,6418.8,手动平仓（交易所同步）,0.037,6.7886,13.654
+2026-12-04,12-04 05:10:00,12-04 06:56:59,PATH,PATHUSDT,1/2 财报双超/双低,Binance,做空,已平仓,49.72,11.44,11.565,11.51,9.94,-109.27,47.56,-61.71,4.9,6418.8,手动平仓（交易所同步）,0.0497,6.7327,13.54

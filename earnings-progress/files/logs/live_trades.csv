@@ -1,2 +1,4 @@
 ﻿opened_date_bj,opened_bj,closed_bj,symbol,instrument,signal_label,venue_label,side_zh,state_zh,notional_usd,pre_signal_anchor_px,arrival_mid_px,entry_px,exit_px,pre_signal_drift_bps,fill_vs_arrival_mid_bps,total_slippage_bps,gateway_rtt_ms,hold_duration_s,exit_reason_zh,fee_usd,net_pnl_usd,net_pnl_pct
+2026-12-07,12-07 21:37:15,,CRWV,xyz:CRWV,Non-Earnings News-Armed SIP Burst (ROW7 Max-Profit),Hyperliquid,做多,持仓中,29.36,46.68,47.0285,47.353,,74.66,69.0,143.66,1560.8,,持仓监控中,0.0,0.0,0.0
+2026-12-07,12-07 21:37:13,,CRWV,CRWVUSDT,Non-Earnings News-Armed SIP Burst (ROW7 Max-Profit),Binance,做多,持仓中,34.08,46.715,47.32,47.33,,129.51,2.11,131.62,21.4,,持仓监控中,0.0,0.0,0.0
 2026-12-04,12-04 05:10:00,12-04 06:56:59,PATH,PATHUSDT,1/2 财报双超/双低,Binance,做空,已平仓,49.72,11.44,11.565,11.51,9.94,-109.27,47.56,-61.71,4.9,6418.8,手动平仓（交易所同步）,0.0497,6.7327,13.54

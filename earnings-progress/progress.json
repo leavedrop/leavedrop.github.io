@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-08T01:17:03+08:00",
+  "generated_at_beijing": "2026-12-08T01:27:03+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 73.72,
+      "remaining_hours": 73.55,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,19 +27,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-08 01:11"
+        "heartbeat_bj": "12-08 01:23"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 168,
-        "heartbeat_bj": "12-08 01:10"
+        "heartbeat_bj": "12-08 01:23"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 168,
-        "heartbeat_bj": "12-08 01:12"
+        "heartbeat_bj": "12-08 01:24"
       }
     ]
   },
@@ -49,53 +49,53 @@
     "pnl_source": "exchange_real_fills",
     "monthly": {
       "month": "2026-12",
-      "trade_count": 3,
+      "trade_count": 4,
       "closed_count": 3,
-      "open_count": 0,
+      "open_count": 1,
       "win_count": 1,
       "loss_count": 2,
       "win_rate_pct": 33.3,
       "realized_pnl_usd": 6.22,
       "realized_pnl_pct": 5.5,
-      "open_unrealized_usd": 0,
+      "open_unrealized_usd": 0.0,
       "total_notional_usd": 113.16,
       "total_fee_usd": 0.0821,
-      "avg_total_slippage_bps": 71.19,
-      "avg_pre_drift_bps": 31.63,
-      "avg_fill_slip_bps": 39.56
+      "avg_total_slippage_bps": 80.03,
+      "avg_pre_drift_bps": 47.58,
+      "avg_fill_slip_bps": 32.45
     },
     "yearly": {
       "year": "2026",
-      "trade_count": 3,
+      "trade_count": 4,
       "closed_count": 3,
-      "open_count": 0,
+      "open_count": 1,
       "win_count": 1,
       "loss_count": 2,
       "win_rate_pct": 33.3,
       "realized_pnl_usd": 6.22,
       "realized_pnl_pct": 5.5,
-      "open_unrealized_usd": 0,
+      "open_unrealized_usd": 0.0,
       "total_notional_usd": 113.16,
       "total_fee_usd": 0.0821,
-      "avg_total_slippage_bps": 71.19,
-      "avg_pre_drift_bps": 31.63,
-      "avg_fill_slip_bps": 39.56
+      "avg_total_slippage_bps": 80.03,
+      "avg_pre_drift_bps": 47.58,
+      "avg_fill_slip_bps": 32.45
     },
     "all_time": {
-      "trade_count": 3,
+      "trade_count": 4,
       "closed_count": 3,
-      "open_count": 0,
+      "open_count": 1,
       "win_count": 1,
       "loss_count": 2,
       "win_rate_pct": 33.3,
       "realized_pnl_usd": 6.22,
       "realized_pnl_pct": 5.5,
-      "open_unrealized_usd": 0,
+      "open_unrealized_usd": 0.0,
       "total_notional_usd": 113.16,
       "total_fee_usd": 0.0821,
-      "avg_total_slippage_bps": 71.19,
-      "avg_pre_drift_bps": 31.63,
-      "avg_fill_slip_bps": 39.56
+      "avg_total_slippage_bps": 80.03,
+      "avg_pre_drift_bps": 47.58,
+      "avg_fill_slip_bps": 32.45
     },
     "monthly_series": [
       {
@@ -213,10 +213,10 @@
         "label": "12月",
         "is_current": true,
         "net_pnl_usd": 6.22,
-        "trade_count": 3,
+        "trade_count": 4,
         "closed_count": 3,
         "win_count": 1,
-        "avg_slippage_bps": 71.19
+        "avg_slippage_bps": 80.03
       }
     ],
     "daily_equity_series": [
@@ -328,10 +328,10 @@
       {
         "key": "non_earnings",
         "label": "21.2/20.1/32/25/26 公告突发",
-        "trade_count": 2,
+        "trade_count": 3,
         "closed_count": 2,
         "win_rate_pct": 0.0,
-        "avg_slippage_bps": 137.64,
+        "avg_slippage_bps": 127.27,
         "net_pnl_usd": -0.52
       }
     ],
@@ -339,10 +339,10 @@
       {
         "key": "binance",
         "label": "Binance",
-        "trade_count": 2,
+        "trade_count": 3,
         "closed_count": 2,
         "win_rate_pct": 50.0,
-        "avg_slippage_bps": 34.95,
+        "avg_slippage_bps": 58.81,
         "net_pnl_usd": 6.45
       },
       {
@@ -360,7 +360,7 @@
       "hyperliquid_usdc": 50.434,
       "total_usd": 109.8466
     },
-    "ledger_updated_utc": "2026-12-07T17:15:54.031087+00:00",
+    "ledger_updated_utc": "2026-12-07T17:24:54.125863+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -1009,6 +1009,54 @@
     ]
   },
   "trades": [
+    {
+      "position_id": "NE_AATP:APLD:2026-12-07:cf5c52db3fe1:binance",
+      "event_key": "NE_AATP:APLD:2026-12-07:cf5c52db3fe1",
+      "source_db": "non_earnings_19444",
+      "symbol": "APLD",
+      "instrument": "APLDUSDT",
+      "venue": "binance",
+      "venue_label": "Binance",
+      "side": "SELL",
+      "side_zh": "做空",
+      "state": "OPEN",
+      "state_zh": "持仓中",
+      "signal_key": "non_earnings",
+      "signal_bucket": "non_earnings",
+      "signal_label": "Non-Earnings News-Armed SIP Burst (ROW7 Max-Profit)",
+      "opened_utc": "2026-12-07T17:25:02.979742+00:00",
+      "opened_bj": "12-08 01:25:02",
+      "opened_date_bj": "2026-12-08",
+      "closed_utc": "",
+      "closed_bj": "",
+      "month_key": "2026-12",
+      "year_key": "2026",
+      "quantity": "2.56",
+      "notional_usd": 34.51,
+      "pre_signal_anchor_px": 13.625,
+      "arrival_mid_px": 13.495,
+      "entry_px": 13.48,
+      "exit_px": null,
+      "pre_signal_drift_bps": 95.41,
+      "fill_vs_arrival_mid_bps": 11.12,
+      "total_slippage_bps": 106.53,
+      "slippage_basis": "full",
+      "arrival_spread_bps": 22.23,
+      "gateway_rtt_ms": 29.4,
+      "us_to_signal_ms": 78.5,
+      "hold_duration_s": null,
+      "exit_reason": "",
+      "exit_reason_zh": "持仓监控中",
+      "mfe_pct": 0.0,
+      "mae_pct": -0.96,
+      "gross_pnl_pct": 0.0,
+      "fee_pct": 0.0,
+      "fee_usd": 0.0,
+      "net_pnl_pct": 0.0,
+      "net_pnl_usd": 0.0,
+      "realized_partial_pnl_usd": 0.0,
+      "hard_sl_pct": -8.0
+    },
     {
       "position_id": "NE_AATP:CRWV:2026-12-07:7a14d3e0f1fa:hyperliquid",
       "event_key": "NE_AATP:CRWV:2026-12-07:7a14d3e0f1fa",

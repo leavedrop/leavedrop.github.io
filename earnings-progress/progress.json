@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-07T23:57:03+08:00",
+  "generated_at_beijing": "2026-12-08T00:07:04+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 75.05,
+      "remaining_hours": 74.88,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,19 +27,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-07 23:51"
+        "heartbeat_bj": "12-08 00:04"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 168,
-        "heartbeat_bj": "12-07 23:48"
+        "heartbeat_bj": "12-08 00:02"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 168,
-        "heartbeat_bj": "12-07 23:51"
+        "heartbeat_bj": "12-08 00:04"
       }
     ]
   },
@@ -283,6 +283,18 @@
           "CRWV"
         ],
         "source": "live_snapshot"
+      },
+      {
+        "date": "2026-12-08",
+        "total_equity_usd": 109.85,
+        "binance_usdt": 59.41,
+        "hyperliquid_usdc": 50.43,
+        "day_pnl_usd": 0.0,
+        "cum_pnl_usd": 6.21,
+        "trade_count": 0,
+        "win_count": 0,
+        "symbols": [],
+        "source": "live_snapshot"
       }
     ],
     "by_signal": [
@@ -348,25 +360,25 @@
       "hyperliquid_usdc": 50.434,
       "total_usd": 109.8466
     },
-    "ledger_updated_utc": "2026-12-07T15:54:53.464822+00:00",
+    "ledger_updated_utc": "2026-12-07T16:06:53.557614+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
   "signals_calendar": {
     "window_days": 30,
-    "start_date": "2026-12-07",
-    "end_date": "2027-01-06",
+    "start_date": "2026-12-08",
+    "end_date": "2027-01-07",
     "calendar_generated_at_bj": "2026-12-07 12:01:08",
-    "earnings_total": 14,
+    "earnings_total": 15,
     "earnings_green": 11,
-    "earnings_red": 3,
+    "earnings_red": 4,
     "total_winning_signals": 23,
     "live_signal_count": 17,
     "p2_ai_signal_count": 1,
     "t4_equity_signal_count": 5,
     "active_signal_count": 17,
-    "total_dated_items": 18,
-    "within_30d_items": 18,
+    "total_dated_items": 19,
+    "within_30d_items": 19,
     "groups": [
       {
         "id": "sig_1",
@@ -377,7 +389,7 @@
         "kind": "scheduled_30d",
         "direction_hint": "放量上破做多 · 放量下破做空",
         "execution_rule": "美股盘口毫秒逐笔放量突破主攻 · 单场满仓/多场均分 · -2%硬止损 + 秒推DeepSeek精读辅助止盈",
-        "coverage_label": "未来30日 14 家（11 绿灯就绪）",
+        "coverage_label": "未来30日 15 家（11 绿灯就绪）",
         "items": [
           {
             "date_bj": "2026-12-09",
@@ -637,6 +649,24 @@
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
+          },
+          {
+            "date_bj": "2027-01-07",
+            "date_label": "1月7日 周四",
+            "time_label": "05:00后",
+            "et_label": "美东 01/06 盘后",
+            "scheduled_at": "2027-01-07T05:05:00+08:00",
+            "symbol": "APLD",
+            "company": "Applied Digital Corporation",
+            "quarter_label": "FY2027 Q2",
+            "venues": [
+              "Binance"
+            ],
+            "metric_primary": "EPS -0.34~-0.25",
+            "metric_secondary": "营收 $1.58亿",
+            "gate_status": "red",
+            "gate_note": "跨源 EPS 分歧过大 (33.2% > 15%)",
+            "is_upcoming": true
           }
         ]
       },
@@ -649,8 +679,8 @@
         "kind": "co_released",
         "direction_hint": "随 1 号财报合并判向",
         "execution_rule": "盘口价格已即时消化当季业绩与指引，开单后由 DeepSeek 精读拆解指引强弱供止盈参考",
-        "coverage_label": "同 1 号覆盖未来30日 14 家",
-        "shared_note": "随 1 号同批 14 家财报合并执行",
+        "coverage_label": "同 1 号覆盖未来30日 15 家",
+        "shared_note": "随 1 号同批 15 家财报合并执行",
         "items": []
       },
       {

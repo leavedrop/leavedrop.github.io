@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-08T05:06:13+08:00",
+  "generated_at_beijing": "2026-12-08T05:16:58+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 69.9,
+      "remaining_hours": 69.72,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,19 +27,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-08 05:05"
+        "heartbeat_bj": "12-08 05:12"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 168,
-        "heartbeat_bj": "12-08 05:03"
+        "heartbeat_bj": "12-08 05:09"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 168,
-        "heartbeat_bj": "12-08 05:06"
+        "heartbeat_bj": "12-08 05:12"
       }
     ]
   },
@@ -55,11 +55,11 @@
       "win_count": 1,
       "loss_count": 3,
       "win_rate_pct": 25.0,
-      "realized_pnl_usd": 5.8,
-      "realized_pnl_pct": 3.93,
+      "realized_pnl_usd": 5.79,
+      "realized_pnl_pct": 3.92,
       "open_unrealized_usd": 0.0,
       "total_notional_usd": 147.67,
-      "total_fee_usd": 0.1099,
+      "total_fee_usd": 0.126,
       "avg_total_slippage_bps": 99.38,
       "avg_pre_drift_bps": 55.86,
       "avg_fill_slip_bps": 43.52
@@ -72,11 +72,11 @@
       "win_count": 1,
       "loss_count": 3,
       "win_rate_pct": 25.0,
-      "realized_pnl_usd": 5.8,
-      "realized_pnl_pct": 3.93,
+      "realized_pnl_usd": 5.79,
+      "realized_pnl_pct": 3.92,
       "open_unrealized_usd": 0.0,
       "total_notional_usd": 147.67,
-      "total_fee_usd": 0.1099,
+      "total_fee_usd": 0.126,
       "avg_total_slippage_bps": 99.38,
       "avg_pre_drift_bps": 55.86,
       "avg_fill_slip_bps": 43.52
@@ -88,11 +88,11 @@
       "win_count": 1,
       "loss_count": 3,
       "win_rate_pct": 25.0,
-      "realized_pnl_usd": 5.8,
-      "realized_pnl_pct": 3.93,
+      "realized_pnl_usd": 5.79,
+      "realized_pnl_pct": 3.92,
       "open_unrealized_usd": 0.0,
       "total_notional_usd": 147.67,
-      "total_fee_usd": 0.1099,
+      "total_fee_usd": 0.126,
       "avg_total_slippage_bps": 99.38,
       "avg_pre_drift_bps": 55.86,
       "avg_fill_slip_bps": 43.52
@@ -212,7 +212,7 @@
         "month": "2026-12",
         "label": "12月",
         "is_current": true,
-        "net_pnl_usd": 5.8,
+        "net_pnl_usd": 5.79,
         "trade_count": 6,
         "closed_count": 4,
         "win_count": 1,
@@ -286,9 +286,9 @@
       },
       {
         "date": "2026-12-08",
-        "total_equity_usd": 109.43,
-        "binance_usdt": 59.0,
-        "hyperliquid_usdc": 50.43,
+        "total_equity_usd": 109.22,
+        "binance_usdt": 58.99,
+        "hyperliquid_usdc": 50.23,
         "day_pnl_usd": -0.41,
         "cum_pnl_usd": 5.8,
         "trade_count": 1,
@@ -345,7 +345,7 @@
         "closed_count": 3,
         "win_rate_pct": 33.3,
         "avg_slippage_bps": 80.65,
-        "net_pnl_usd": 6.04
+        "net_pnl_usd": 6.03
       },
       {
         "key": "hyperliquid",
@@ -358,11 +358,11 @@
       }
     ],
     "account_equity": {
-      "binance_usdt": 59.0009,
-      "hyperliquid_usdc": 50.434,
-      "total_usd": 109.4349
+      "binance_usdt": 58.9874,
+      "hyperliquid_usdc": 50.229,
+      "total_usd": 109.2164
     },
-    "ledger_updated_utc": "2026-12-07T21:03:56.525065+00:00",
+    "ledger_updated_utc": "2026-12-07T21:15:56.612826+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -1050,7 +1050,7 @@
       "exit_reason": "",
       "exit_reason_zh": "持仓监控中",
       "mfe_pct": 0.0,
-      "mae_pct": -1.42,
+      "mae_pct": -1.54,
       "gross_pnl_pct": 0.0,
       "fee_pct": 0.0,
       "fee_usd": 0.0,
@@ -1110,7 +1110,7 @@
       "exit_reason": "",
       "exit_reason_zh": "持仓监控中",
       "mfe_pct": 0.0,
-      "mae_pct": -1.54,
+      "mae_pct": -1.57,
       "gross_pnl_pct": 0.0,
       "fee_pct": 0.0,
       "fee_usd": 0.0,

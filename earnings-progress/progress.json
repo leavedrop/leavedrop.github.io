@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-08T13:26:59+08:00",
+  "generated_at_beijing": "2026-12-08T13:37:04+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 61.55,
+      "remaining_hours": 61.38,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -33,13 +33,13 @@
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-08 13:13"
+        "heartbeat_bj": "12-08 13:28"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-08 13:25"
+        "heartbeat_bj": "12-08 13:31"
       }
     ]
   },
@@ -286,8 +286,8 @@
       },
       {
         "date": "2026-12-08",
-        "total_equity_usd": 108.68,
-        "binance_usdt": 58.63,
+        "total_equity_usd": 50.04,
+        "binance_usdt": 0.0,
         "hyperliquid_usdc": 50.04,
         "day_pnl_usd": -1.17,
         "cum_pnl_usd": 5.04,
@@ -359,11 +359,11 @@
       }
     ],
     "account_equity": {
-      "binance_usdt": 58.6348,
+      "binance_usdt": 0.0,
       "hyperliquid_usdc": 50.0428,
-      "total_usd": 108.6776
+      "total_usd": 50.0428
     },
-    "ledger_updated_utc": "2026-12-08T05:23:59.673369+00:00",
+    "ledger_updated_utc": "2026-12-08T05:35:59.758408+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-08T18:05:39+08:00",
+  "generated_at_beijing": "2026-12-08T18:16:59+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 56.91,
+      "remaining_hours": 56.72,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-08 18:01"
+        "heartbeat_bj": "12-08 18:15"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-08 17:55"
+        "heartbeat_bj": "12-08 18:10"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-08 18:01"
+        "heartbeat_bj": "12-08 18:15"
       }
     ]
   },
@@ -372,7 +372,7 @@
       "hyperliquid_usdc": 50.0428,
       "total_usd": 108.6776
     },
-    "ledger_updated_utc": "2026-12-08T10:04:54.750675+00:00",
+    "ledger_updated_utc": "2026-12-08T10:16:54.818593+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -1720,7 +1720,7 @@
         "items": [
           {
             "lead": "财报日历红绿灯与执行硬闸门：",
-            "text": "非美元财报、缺 EPS/营收预期、机构分歧过大（EPS >15% 或营收 >10%）、分析师 ≤2 人、季营收 <$5000万一律标红灯不入绿灯池。发单前若美股行情延迟 >150ms、报价过期（HL >2.5 秒 / 币安 >10 秒）、HL 盘口点差 >1.0%、HL 与币安基差偏离 >1.2%、滑点超面板设定（当前 BN 180bps / HL 180bps）、已拉飞超防追高阈值（盘口 3.0% / 新闻 4.0%–6.0%）、或近 15 秒反向急走 ≥0.5% 一律拒单；端到端超 SLA（币安 >500ms / HL >600ms）直接放弃。"
+            "text": "财报已全面采用美股盘口放量（AATP）触发，不再以 EPS/营收预期分歧、分析师人数或披露币种拦单；日历红灯仅拦截跨源日期冲突 >3 天或盘前/盘后时段未确认（TBD）的标的。发单前若美股行情延迟 >150ms、报价过期（HL >2.5 秒 / 币安 >10 秒）、HL 盘口点差 >1.0%、HL 与币安基差偏离 >1.2%、滑点超面板设定（当前 BN 180bps / HL 180bps）、已拉飞超防追高阈值（盘口 3.0% / 新闻 4.0%–6.0%）、或近 15 秒反向急走 ≥0.5% 一律拒单；端到端超 SLA（币安 >500ms / HL >600ms）直接放弃。"
           },
           {
             "lead": "防重复追单锁与冷却期：",

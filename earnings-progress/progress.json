@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-08T17:07:02+08:00",
+  "generated_at_beijing": "2026-12-08T17:16:59+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,35 +11,44 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 57.88,
+      "remaining_hours": 57.72,
       "sentinel_present": false
     },
     "ai_configured": true,
-    "active_signals_count": 17,
+    "ne_exec_mode": "aatp_only",
+    "universe_counts": {
+      "calendar_union": 260,
+      "earnings_watchlist": 162,
+      "buyback_base": 167,
+      "ne_universe": 167,
+      "sec_universe": 167,
+      "aatp_eligible": 71
+    },
+    "active_signals_count": 5,
     "monitors": [
       {
         "name": "财报主线",
         "mode": "live",
-        "universe": 160,
+        "universe": 162,
         "heartbeat_bj": "按财报窗自动拉起（Alpaca SIP）"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-08 17:04"
+        "heartbeat_bj": "12-08 17:10"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
-        "universe": 168,
-        "heartbeat_bj": "12-08 16:58"
+        "universe": 167,
+        "heartbeat_bj": "12-08 17:10"
       },
       {
         "name": "公告突发",
         "mode": "live",
-        "universe": 168,
-        "heartbeat_bj": "12-08 17:04"
+        "universe": 167,
+        "heartbeat_bj": "12-08 17:10"
       }
     ]
   },
@@ -363,7 +372,7 @@
       "hyperliquid_usdc": 50.0428,
       "total_usd": 108.6776
     },
-    "ledger_updated_utc": "2026-12-08T09:06:02.043202+00:00",
+    "ledger_updated_utc": "2026-12-08T09:16:06.103650+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -376,10 +385,10 @@
     "earnings_green": 11,
     "earnings_red": 4,
     "total_winning_signals": 23,
-    "live_signal_count": 17,
-    "p2_ai_signal_count": 1,
+    "live_signal_count": 5,
+    "p2_ai_signal_count": 13,
     "t4_equity_signal_count": 5,
-    "active_signal_count": 17,
+    "active_signal_count": 5,
     "total_dated_items": 19,
     "within_30d_items": 19,
     "groups": [
@@ -706,7 +715,7 @@
         "tier_label": "实盘监听中",
         "kind": "queued_next_open",
         "direction_hint": "次日开盘做空",
-        "execution_rule": "免费 SEC 直连 · 次日 22:30 BJ 开盘空 · 当日收盘平 · -15% 止损 · 约11.6次/年",
+        "execution_rule": "免费 SEC 直连 · 次日开盘 09:30–09:35 ET 空 · 当日收盘平 · -15% 止损 · 约11.6次/年",
         "coverage_label": "监听 167 家币股 · 次日开盘执行",
         "items": []
       },
@@ -718,7 +727,7 @@
         "tier_label": "实盘监听中",
         "kind": "queued_next_open",
         "direction_hint": "次日开盘做多",
-        "execution_rule": "免费 SEC XML · 禁 10b5-1 · C-Suite T+1 / 集群与$1M+ T+10 · 约8.8次/年",
+        "execution_rule": "免费 SEC XML · 禁 10b5-1 · C-Suite T+1 (-10%) / 集群与$1M+ T+10 (-12%) · 约8.8次/年",
         "coverage_label": "监听 167 家币股 · 次日开盘执行",
         "items": [
           {
@@ -776,72 +785,72 @@
         "id": "sig_21_2",
         "code": "21.2",
         "name": "可转换债券融资",
-        "tier": "live",
-        "tier_label": "实盘监听中",
+        "tier": "p2_ai",
+        "tier_label": "已并入AATP",
         "kind": "event_driven",
         "direction_hint": "盘中突发做空",
-        "execution_rule": "NewsWare <5ms 纯规则 · 本金≥市值10%首宣即空 · 1–3h平不过夜 · 约3.5次/年",
-        "coverage_label": "监听 168 家币股 · 24/7 实时",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": []
       },
       {
         "id": "sig_20_1",
         "code": "20.1",
         "name": "公开增发新股",
-        "tier": "live",
-        "tier_label": "实盘监听中",
+        "tier": "p2_ai",
+        "tier_label": "已并入AATP",
         "kind": "event_driven",
         "direction_hint": "盘中突发做空",
-        "execution_rule": "NewsWare <5ms 纯规则 · 首次拟增发普通股/ADS即空 · 剔普债/转售 · 约4.5次/年",
-        "coverage_label": "监听 168 家币股 · 24/7 实时",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": []
       },
       {
         "id": "sig_32_1",
         "code": "32.1",
         "name": "独立审计师主动辞职 (Item 4.01)",
-        "tier": "live",
-        "tier_label": "实盘监听中",
+        "tier": "p2_ai",
+        "tier_label": "已并入AATP",
         "kind": "event_driven",
         "direction_hint": "急平多 + 轻空",
-        "execution_rule": "仅认审计师主动辞职/拒续任 · 毫秒级清多 + 轻空当日平 · 约0.35次/年",
-        "coverage_label": "监听 168 家币股 · 24/7 实时",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": []
       },
       {
         "id": "sig_32_3",
         "code": "32.3",
         "name": "旧财报不可依赖 (Item 4.02)",
-        "tier": "live",
-        "tier_label": "实盘监听中",
+        "tier": "p2_ai",
+        "tier_label": "已并入AATP",
         "kind": "event_driven",
         "direction_hint": "急平多 + 轻空",
-        "execution_rule": "Item 4.02 财务造假/重述预警 · 瞬时清多 + 轻空当日平 · 约0.35次/年",
-        "coverage_label": "监听 168 家币股 · 24/7 实时",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": []
       },
       {
         "id": "sig_25",
         "code": "25",
         "name": "独立正向拆股",
-        "tier": "live",
-        "tier_label": "实盘监听中",
+        "tier": "p2_ai",
+        "tier_label": "已并入AATP",
         "kind": "event_driven",
         "direction_hint": "盘中突发做多",
-        "execution_rule": "非财报日独立正向拆股做多当日平（严禁合股与生效日）· 约1.0次/年",
-        "coverage_label": "监听 168 家币股 · 24/7 实时",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": []
       },
       {
         "id": "sig_26",
         "code": "26",
         "name": "TSLA 季度交付",
-        "tier": "live",
-        "tier_label": "实盘监听中",
+        "tier": "p2_ai",
+        "tier_label": "已并入AATP",
         "kind": "scheduled_30d",
         "direction_hint": "超预期多 / 低预期空",
-        "execution_rule": "季末后第2天固定窗口 · NewsWare 45ms 解析交付表 · 4次/年",
-        "coverage_label": "下次交付日 2027-01-02",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": [
           {
             "date_bj": "2027-01-02",
@@ -869,72 +878,72 @@
         "id": "sig_3_1",
         "code": "3.1",
         "name": "独立初步业绩（非财报日）",
-        "tier": "live",
-        "tier_label": "实盘监听中 (Jev AI)",
+        "tier": "p2_ai",
+        "tier_label": "已并入AATP",
         "kind": "event_driven",
         "direction_hint": "双向（超预期多 / 预警空）",
-        "execution_rule": "代码已建暂静默入队 · 配 AI Key 后 60s 内跳空≤3%进场 · 约2.8次/年",
-        "coverage_label": "监听 167 家币股 · Jev AI 实盘",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": []
       },
       {
         "id": "sig_3_2",
         "code": "3.2",
         "name": "独立业绩指引与预警",
-        "tier": "live",
-        "tier_label": "实盘监听中 (Jev AI)",
+        "tier": "p2_ai",
+        "tier_label": "已并入AATP",
         "kind": "event_driven",
         "direction_hint": "双向（上调多 / 下调撤回空）",
-        "execution_rule": "代码已建暂静默入队 · 仅做实质上调/下调/撤回 · 约4.8次/年",
-        "coverage_label": "监听 167 家币股 · Jev AI 实盘",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": []
       },
       {
         "id": "sig_15",
         "code": "15",
         "name": "客户定点、中标与提前取消",
-        "tier": "live",
-        "tier_label": "实盘监听中 (Jev AI)",
+        "tier": "p2_ai",
+        "tier_label": "已并入AATP",
         "kind": "event_driven",
         "direction_hint": "大单做多 · 取消做空",
-        "execution_rule": "前置正则已屏蔽评奖噪音 · 配 AI 放行绑定大单与提前取消 · 约4.4次/年",
-        "coverage_label": "监听 167 家币股 · Jev AI 实盘",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": []
       },
       {
         "id": "sig_16",
         "code": "16",
         "name": "巨头 PIPE 与核心协议终止",
-        "tier": "live",
-        "tier_label": "实盘监听中 (Jev AI)",
+        "tier": "p2_ai",
+        "tier_label": "已并入AATP",
         "kind": "event_driven",
         "direction_hint": "PIPE 做多 · 终止做空",
-        "execution_rule": "强收窄仅做巨头战略 PIPE 与核心协议终止（禁泛做普通合作）· 约2.8次/年",
-        "coverage_label": "监听 167 家币股 · Jev AI 实盘",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": []
       },
       {
         "id": "sig_28",
         "code": "28",
         "name": "关键高管突辞 / 明星 CEO 上任",
-        "tier": "live",
-        "tier_label": "实盘监听中 (Jev AI)",
+        "tier": "p2_ai",
+        "tier_label": "已并入AATP",
         "kind": "event_driven",
         "direction_hint": "突辞空 · 明星CEO多",
-        "execution_rule": "配 AI 区分突辞、正常退休与明星 CEO 上任 · 约5.1次/年",
-        "coverage_label": "监听 167 家币股 · Jev AI 实盘",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": []
       },
       {
         "id": "sig_30",
         "code": "30",
         "name": "重大诉讼、调查、和解与处罚",
-        "tier": "live",
-        "tier_label": "实盘监听中 (Jev AI)",
+        "tier": "p2_ai",
+        "tier_label": "已并入AATP",
         "kind": "event_driven",
         "direction_hint": "重罚空 · 撤诉/核心和解多",
-        "execution_rule": "配 AI 判别多空方向（严禁见和解/罚款盲空）· 约3.5次/年",
-        "coverage_label": "监听 167 家币股 · Jev AI 实盘",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": []
       },
       {
@@ -942,11 +951,11 @@
         "code": "17.3",
         "name": "首次宣布分拆计划",
         "tier": "p2_ai",
-        "tier_label": "影子观察 (Jev AI)",
+        "tier_label": "已并入AATP",
         "kind": "event_driven",
         "direction_hint": "首次宣布做多",
-        "execution_rule": "仅抓首次宣布分拆计划（后续4阶段已证中性全弃）· 约1.0次/年",
-        "coverage_label": "监听 167 家币股 · Jev AI 影子观察",
+        "execution_rule": "当前线上运行 AATP 模式：该类正规商业通稿不再按旧文本直发，统一进入 71 家 $4B–$100B 通稿武装 30s + 美股 5s 盘口突破 ±1.2%–5% 实盘规则（-8% 止损 / 15m 滞涨撤 / 不设到期上限由您手动止盈）",
+        "coverage_label": "由 71 家 AATP 盘口确认统一承接（旧文本直发停用）",
         "items": []
       },
       {
@@ -1049,7 +1058,7 @@
       "us_to_signal_ms": 78.0,
       "hold_duration_s": 900.0,
       "exit_reason": "STAGNATION_STOP",
-      "exit_reason_zh": "STAGNATION_STOP",
+      "exit_reason_zh": "滞涨止损平仓",
       "mfe_pct": 0.0,
       "mae_pct": -1.54,
       "gross_pnl_pct": -1.321,
@@ -1075,11 +1084,11 @@
       "news_source": {
         "link_kind": "direct",
         "status": "resolved",
-        "label": "原始新闻稿 (BusinessWire / Moomoo)",
+        "label": "媒体报道 (Moomoo)",
         "url": "https://www.moomoo.com/news/post/1006892922/ionq-wins-utah-deal-as-notch-compute-commits-to-tempo",
         "headline": "IonQ and Notch Compute Sign a Multi-Year, Multi-Product Agreement to Bring Quantum Computing, Networking, and Sensing to Utah",
-        "wire": "businesswire",
-        "body_excerpt": "IonQ announced a three-year strategic investment agreement with Notch Compute, a company based in Lehi, Utah. The partnership includes the purchase of IonQ's quantum technologies, specifically a full-system Tempo quantum computer featuring 100 physical qubits, which is scheduled for on-premises installation at a Notch facility in the second half of 2027. In addition to the hardware, the agreement covers training programs for enterprise, academic, and government users, as well as funding for summer PhD internships and one-year fellowships for early-career researchers. Notch users are granted immediate access to development through IonQ's quantum cloud. IonQ will also provide quantum key distribution, key management systems, and a precision atomic clock as part of the deployment."
+        "wire": "moomoo",
+        "body_ref": "nb_bd957ff6e4"
       }
     },
     {
@@ -1119,7 +1128,7 @@
       "us_to_signal_ms": 78.0,
       "hold_duration_s": 900.1,
       "exit_reason": "STAGNATION_STOP",
-      "exit_reason_zh": "STAGNATION_STOP",
+      "exit_reason_zh": "滞涨止损平仓",
       "mfe_pct": 0.0,
       "mae_pct": -1.57,
       "gross_pnl_pct": -1.159,
@@ -1144,11 +1153,11 @@
       "news_source": {
         "link_kind": "direct",
         "status": "resolved",
-        "label": "原始新闻稿 (BusinessWire / Moomoo)",
+        "label": "媒体报道 (Moomoo)",
         "url": "https://www.moomoo.com/news/post/1006892922/ionq-wins-utah-deal-as-notch-compute-commits-to-tempo",
         "headline": "IonQ and Notch Compute Sign a Multi-Year, Multi-Product Agreement to Bring Quantum Computing, Networking, and Sensing to Utah",
-        "wire": "businesswire",
-        "body_excerpt": "IonQ announced a three-year strategic investment agreement with Notch Compute, a company based in Lehi, Utah. The partnership includes the purchase of IonQ's quantum technologies, specifically a full-system Tempo quantum computer featuring 100 physical qubits, which is scheduled for on-premises installation at a Notch facility in the second half of 2027. In addition to the hardware, the agreement covers training programs for enterprise, academic, and government users, as well as funding for summer PhD internships and one-year fellowships for early-career researchers. Notch users are granted immediate access to development through IonQ's quantum cloud. IonQ will also provide quantum key distribution, key management systems, and a precision atomic clock as part of the deployment."
+        "wire": "moomoo",
+        "body_ref": "nb_bd957ff6e4"
       }
     },
     {
@@ -1218,7 +1227,7 @@
         "headline": "Applied Digital Announces Proposed Offering of $1.49 Billion of Senior Secured Notes to Fund a data center at Delta Forge 1",
         "wire": "sec_edgar",
         "filing_date": "2026-12-07",
-        "body_excerpt": "Applied Digital Announces Proposed Offering of $1.49 Billion of Senior Secured Notes to Fund\na data center at Delta Forge 1\nDALLAS, December 7, 2026 (GLOBE NEWSWIRE) — Applied Digital Corporation (NASDAQ: APLD) (“Applied Digital” or the “Company”), a U.S. based AI data center infrastructure company specializing in the design, development, ownership and operation of large-scale, purpose-built campuses serving hyperscale off-takers under long-term contracts, today announced that its subsidiary, APLD ComputeCo 4 LLC (“APLD ComputeCo 4”), intends to offer, subject to market conditions and other factors, $1.49 billion aggregate principal amount of senior secured notes due 2031 (the “Notes”), in a private offering to persons reasonably believed to be qualified institutional buyers in reliance on Rule 144A under the Securities Act of 1933, as amended (the “Securities Act”), and outside the United States to non-U.S. persons in reliance on Regulation S under the Securities Act.\nAPLD ComputeCo 4 intends to use the net proceeds from the offering to (i) fund the development and construction of a 150 MW (critical IT load) data center building (the “Facility”) at Delta Forge 1, Applied Digital’s AI Factory campus in Boyce, Louisiana, (ii) repay in full the aggregate principal balance, if any, plus any accrued interest under the secured bridge loan facility entered into on November 20, 2026, (iii) fund the Project Accounts, including but not limited to the Debt Service Reserve Account, each as defined in the indenture governing the Notes and in accordance with the provisions thereof, and (iv) pay related fees and expenses, including transaction expenses.\nThe Notes will be fully and unconditionally guaranteed by the following subsidiaries of APLD ComputeCo 4: APLD AEX-01 HoldCo LLC, APLD AEX-01 LLC and APLD AEX-01 LandCo LLC (collectively, the “Subsidiary Guarantors”). The Notes and related guarantees will be secured by first-priority liens on (i) substantially all assets of APLD ComputeCo 4 and the Subsidiary Guarantors, other than certain excluded property, and (ii) all equity interests of APLD ComputeCo 4 held by APLD AEX Holdings LLC, a Delaware limited liability company and the direct parent company of APLD ComputeCo 4.\nApplied Digital will provide a customary completion guarantee with respect to the construction and completion of the Facility, under which it will fund APLD ComputeCo 4 as necessary to ensure the timely completion of the Facility.\nThe offering is s..."
+        "body_ref": "nb_4b63c3c987"
       }
     },
     {
@@ -1258,7 +1267,7 @@
       "us_to_signal_ms": 81.1,
       "hold_duration_s": 900.2,
       "exit_reason": "STAGNATION_STOP",
-      "exit_reason_zh": "STAGNATION_STOP",
+      "exit_reason_zh": "滞涨止损平仓",
       "mfe_pct": 0.0,
       "mae_pct": -3.05,
       "gross_pnl_pct": -0.794,
@@ -1288,7 +1297,7 @@
         "url": "https://www.businesswire.com/news/home/20261207654119/en/CoreWeave-Announces-the-Pricing-of-a-%243.0-Billion-Equity-Offering",
         "headline": "CoreWeave Announces the Pricing of a $3.0 Billion Equity Offering",
         "wire": "businesswire",
-        "body_excerpt": "CoreWeave announced the pricing of a $3.0 billion equity offering, which includes 7 million shares of Class A common stock and 43 million pre-funded warrants, both priced at $60.00 per share. Additionally, the offering includes 50 million detachable warrants exercisable at $95.00 per share. The company stated that the offering is expected to close on December 9, 2026, subject to customary closing conditions. J.P. Morgan is serving as the lead book-running manager for the transaction. The capital raised is intended to fund the company's growing infrastructure backlog."
+        "body_ref": "nb_b5df62d8ba"
       }
     },
     {
@@ -1328,7 +1337,7 @@
       "us_to_signal_ms": 81.1,
       "hold_duration_s": 900.0,
       "exit_reason": "STAGNATION_STOP",
-      "exit_reason_zh": "STAGNATION_STOP",
+      "exit_reason_zh": "滞涨止损平仓",
       "mfe_pct": 0.17,
       "mae_pct": -2.92,
       "gross_pnl_pct": -0.697,
@@ -1357,7 +1366,7 @@
         "url": "https://www.businesswire.com/news/home/20261207654119/en/CoreWeave-Announces-the-Pricing-of-a-%243.0-Billion-Equity-Offering",
         "headline": "CoreWeave Announces the Pricing of a $3.0 Billion Equity Offering",
         "wire": "businesswire",
-        "body_excerpt": "CoreWeave announced the pricing of a $3.0 billion equity offering, which includes 7 million shares of Class A common stock and 43 million pre-funded warrants, both priced at $60.00 per share. Additionally, the offering includes 50 million detachable warrants exercisable at $95.00 per share. The company stated that the offering is expected to close on December 9, 2026, subject to customary closing conditions. J.P. Morgan is serving as the lead book-running manager for the transaction. The capital raised is intended to fund the company's growing infrastructure backlog."
+        "body_ref": "nb_b5df62d8ba"
       }
     },
     {
@@ -1415,10 +1424,16 @@
         "headline": "UiPath Reports Third Quarter Fiscal 2027 Financial Results",
         "wire": "sec_edgar",
         "filing_date": "2026-12-03",
-        "body_excerpt": "UiPath Reports Third Quarter Fiscal 2027 Financial Results\nRevenue of $461 million increased 12 percent year-over-year\nARR of $1.998 billion increased 12 percent year-over-year\nGAAP operating income of $80 million and non-GAAP operating income of $133 million\nNEW YORK, NY – December 3, 2026 – UiPath, Inc. (NYSE: PATH), a leader in business orchestration and automation, today announced financial results for its third quarter fiscal 2027 ended October 31, 2026.\n\"We continued to advance our platform strategy in the third quarter, executing against our key growth pillars: business orchestration and automation technology, industry solutions, and application testing,” said Daniel Dines, UiPath Founder and Chief Executive Officer. \"As AI takes on more complex and high-stakes work, enterprises need exactness, governance, and trust, and that plays directly to UiPath's strengths. We're innovating faster than ever, and the platform we're delivering today, from process orchestration and industry solutions to Cartographer and agentic testing, is the most complete in our history. Thousands of enterprises already trust UiPath with their most critical processes, and by bringing AI agents, deterministic automation, and orchestration together, we're helping them turn AI into measurable outcomes. That positions us well for the significant long-term opportunity ahead.”\nThird Quarter Fiscal 2027 Financial Highlights\n• Revenue of $461 million increased 12 percent year-over-year.\n• ARR of $1.998 billion as of October 31, 2026 increased 12 percent year-over-year.\n• Net new ARR of $60 million.\n• Dollar based net retention rate of 108 percent.\n• GAAP gross margin was 83 percent.\n• Non-GAAP gross margin was 84 percent.\n• GAAP operating income was $80 million.\n• Non-GAAP operating income was $133 million.\n• Net cash flow from operations was $46 million.\n• Non-GAAP adjusted free cash flow was $47 million.\n• Cash, cash equivalents, and marketable securities were $1.406 billion as of October 31, 2026.\n“We are pleased with our execution in the quarter, exceeding guidance across all metrics, delivering revenue and ARR growth of 12% and expanding non-GAAP operating margin by more than 700 basis points year-over-year,” said Hitesh Ramani, UiPath Chief Financial Officer. “Our global footprint is an asset to the business, but it also exposes us to foreign exchange volatility. Our fourth quarter outlook reflects meaningful incremental foreign exchange headwinds since our last earnings call,..."
+        "body_ref": "nb_eb7165def0"
       }
     }
   ],
+  "news_bodies": {
+    "nb_bd957ff6e4": "IonQ announced a three-year strategic investment agreement with Notch Compute, a company based in Lehi, Utah. The partnership includes the purchase of IonQ's quantum technologies, specifically a full-system Tempo quantum computer featuring 100 physical qubits, which is scheduled for on-premises installation at a Notch facility in the second half of 2027. In addition to the hardware, the agreement covers training programs for enterprise, academic, and government users, as well as funding for summer PhD internships and one-year fellowships for early-career researchers. Notch users are granted immediate access to development through IonQ's quantum cloud. IonQ will also provide quantum key distribution, key management systems, and a precision atomic clock as part of the deployment.",
+    "nb_4b63c3c987": "Applied Digital Announces Proposed Offering of $1.49 Billion of Senior Secured Notes to Fund\na data center at Delta Forge 1\nDALLAS, December 7, 2026 (GLOBE NEWSWIRE) — Applied Digital Corporation (NASDAQ: APLD) (“Applied Digital” or the “Company”), a U.S. based AI data center infrastructure company specializing in the design, development, ownership and operation of large-scale, purpose-built campuses serving hyperscale off-takers under long-term contracts, today announced that its subsidiary, APLD ComputeCo 4 LLC (“APLD ComputeCo 4”), intends to offer, subject to market conditions and other factors, $1.49 billion aggregate principal amount of senior secured notes due 2031 (the “Notes”), in a private offering to persons reasonably believed to be qualified institutional buyers in reliance on Rule 144A under the Securities Act of 1933, as amended (the “Securities Act”), and outside the United States to non-U.S. persons in reliance on Regulation S under the Securities Act.\nAPLD ComputeCo 4 intends to use the net proceeds from the offering to (i) fund the development and construction of a 150 MW (critical IT load) data center building (the “Facility”) at Delta Forge 1, Applied Digital’s AI Factory campus in Boyce, Louisiana, (ii) repay in full the aggregate principal balance, if any, plus any accrued interest under the secured bridge loan facility entered into on November 20, 2026, (iii) fund the Project Accounts, including but not limited to the Debt Service Reserve Account, each as defined in the indenture governing the Notes and in accordance with the provisions thereof, and (iv) pay related fees and expenses, including transaction expenses.\nThe Notes will be fully and unconditionally guaranteed by the following subsidiaries of APLD ComputeCo 4: APLD AEX-01 HoldCo LLC, APLD AEX-01 LLC and APLD AEX-01 LandCo LLC (collectively, the “Subsidiary Guarantors”). The Notes and related guarantees will be secured by first-priority liens on (i) substantially all assets of APLD ComputeCo 4 and the Subsidiary Guarantors, other than certain excluded property, and (ii) all equity interests of APLD ComputeCo 4 held by APLD AEX Holdings LLC, a Delaware limited liability company and the direct parent company of APLD ComputeCo 4.\nApplied Digital will provide a customary completion guarantee with respect to the construction and completion of the Facility, under which it will fund APLD ComputeCo 4 as necessary to ensure the timely completion of the Facility.\nThe offering is s...",
+    "nb_b5df62d8ba": "CoreWeave announced the pricing of a $3.0 billion equity offering, which includes 7 million shares of Class A common stock and 43 million pre-funded warrants, both priced at $60.00 per share. Additionally, the offering includes 50 million detachable warrants exercisable at $95.00 per share. The company stated that the offering is expected to close on December 9, 2026, subject to customary closing conditions. J.P. Morgan is serving as the lead book-running manager for the transaction. The capital raised is intended to fund the company's growing infrastructure backlog.",
+    "nb_eb7165def0": "UiPath Reports Third Quarter Fiscal 2027 Financial Results\nRevenue of $461 million increased 12 percent year-over-year\nARR of $1.998 billion increased 12 percent year-over-year\nGAAP operating income of $80 million and non-GAAP operating income of $133 million\nNEW YORK, NY – December 3, 2026 – UiPath, Inc. (NYSE: PATH), a leader in business orchestration and automation, today announced financial results for its third quarter fiscal 2027 ended October 31, 2026.\n\"We continued to advance our platform strategy in the third quarter, executing against our key growth pillars: business orchestration and automation technology, industry solutions, and application testing,” said Daniel Dines, UiPath Founder and Chief Executive Officer. \"As AI takes on more complex and high-stakes work, enterprises need exactness, governance, and trust, and that plays directly to UiPath's strengths. We're innovating faster than ever, and the platform we're delivering today, from process orchestration and industry solutions to Cartographer and agentic testing, is the most complete in our history. Thousands of enterprises already trust UiPath with their most critical processes, and by bringing AI agents, deterministic automation, and orchestration together, we're helping them turn AI into measurable outcomes. That positions us well for the significant long-term opportunity ahead.”\nThird Quarter Fiscal 2027 Financial Highlights\n• Revenue of $461 million increased 12 percent year-over-year.\n• ARR of $1.998 billion as of October 31, 2026 increased 12 percent year-over-year.\n• Net new ARR of $60 million.\n• Dollar based net retention rate of 108 percent.\n• GAAP gross margin was 83 percent.\n• Non-GAAP gross margin was 84 percent.\n• GAAP operating income was $80 million.\n• Non-GAAP operating income was $133 million.\n• Net cash flow from operations was $46 million.\n• Non-GAAP adjusted free cash flow was $47 million.\n• Cash, cash equivalents, and marketable securities were $1.406 billion as of October 31, 2026.\n“We are pleased with our execution in the quarter, exceeding guidance across all metrics, delivering revenue and ARR growth of 12% and expanding non-GAAP operating margin by more than 700 basis points year-over-year,” said Hitesh Ramani, UiPath Chief Financial Officer. “Our global footprint is an asset to the business, but it also exposes us to foreign exchange volatility. Our fourth quarter outlook reflects meaningful incremental foreign exchange headwinds since our last earnings call,..."
+  },
   "alpaca_e2e_logs": [
     {
       "position_id": "PATH:2026-10-31:aatp_sip:1796332200029764912:binance",
@@ -1568,7 +1583,7 @@
       },
       {
         "label": "非财报独立锁定规则",
-        "value": "单笔 30%×2x · 总上限 80% · -8%止损 / 60m到期"
+        "value": "单笔 30%×2x · 总上限 80% · -8%止损 / 15m滞涨撤 / 不限时"
       }
     ],
     "panel_scope": {
@@ -1603,7 +1618,7 @@
         {
           "param": "滞涨撤退与超时平仓",
           "earnings": "超时平仓受面板控制（当前：不限时（关闭））；财报不启用 15 分钟滞涨止损",
-          "non_earnings": "独立锁定：突发公告 15 分钟浮盈 <+0.5% 先撤、60 分钟到期清仓；SEC 按当日收盘 / T+1 / T+10 收盘平",
+          "non_earnings": "独立锁定：突发公告 15 分钟浮盈 <+0.5% 自动滞涨撤离，已取消 60 分钟时间到期上限（趋势单由您手动止盈，遇财报临近按让位平仓）；SEC 按当日收盘 / T+1 / T+10 收盘平",
           "hot_sync": "财报超时 10 秒热更新（带固定收盘时间单除外）"
         },
         {
@@ -1619,7 +1634,7 @@
         "track": "财报主线（第一优先）",
         "status": "live",
         "status_label": "实盘运行",
-        "entry": "260 只币安/HL 可交易美股绿灯日历；盘前/盘后美股 1 秒涨跌 ≥±1.5%（对比前 5 秒基准）且成交 ≥$5万、≥3 笔连续成交即顺势进场",
+        "entry": "日历并集 260 只可交易美股（财报主池 162 家）；盘前/盘后美股 1 秒涨跌 ≥±1.5%（对比前 5 秒基准）且成交 ≥$5万、≥3 笔连续成交即顺势进场",
         "exit": "-2% 硬止损 + 三层抗插针（0 秒极端底线 -5%）；关闭（不设自动上限，开单秒推 DeepSeek 精读由您判断止盈）",
         "sizing": "自动分仓已开：单场近满仓（1x 96% / 2x 90% / 3x 85%），多场跨所均分；面板控制"
       },
@@ -1628,7 +1643,7 @@
         "status": "live",
         "status_label": "实盘运行",
         "entry": "71 家 $4B–$100B 中大盘币股在 5 大正规商业通讯社发稿后武装 30 秒，美股 5 秒同向突破 ±1.2%–5.0% 且 ≥$5万/5 笔进场（23/5 含夜盘）；状态：实盘运行中（12月11日 03:00 BJ 试用到期后无替代源自动转纯影子）",
-        "exit": "-8% 硬止损（无抗插针）；持仓满 15 分钟浮盈 <+0.5% 滞涨先撤；最长拿 60 分钟到期清仓；遇财报让位可提前平",
+        "exit": "-8% 极端硬止损（无抗插针）；持仓满 15 分钟浮盈 <+0.5% 滞涨先撤；不设时间到期上限，趋势单由您看盘手动止盈（25s 自动同步），遇财报临近按让位规则平仓",
         "sizing": "独立锁定：单笔实时可用保证金 30%×2x（单仓上限 35%），非财报总占用上限 80%"
       },
       {
@@ -1637,7 +1652,7 @@
         "status_label": "实盘运行",
         "entry": "100% 免费直连美国 SEC（不受 NewsWare 到期影响），覆盖 167 家币股，排队至次日美股开盘 09:30:05–09:35:00 ET 执行，过窗作废绝不追薄盘",
         "exit": "ATM 增发做空当日收盘平（15:55 ET / 半日市 12:55 ET，-15% 止损）；Form 4 核心高管 T+1（-10%）、集群或百万董事 T+10（-12%）",
-        "sizing": "独立锁定：走非财报动态资金池（30%×2x，总上限 80%），受财报优先权约束"
+        "sizing": "独立锁定：走非财报动态资金池（30%×2x，总上限 80%），受财报优先权约束（跨日单提前 16 小时预留）"
       },
       {
         "track": "公司回购 / 8-K 重大事件 / 极端脉冲",
@@ -1657,7 +1672,7 @@
         "items": [
           {
             "lead": "财报主线（看美股真金白银，不猜字面）：",
-            "text": "双日历合并筛选币安与 HL 合计 260 只可交易美股。美东节点在财报窗口前 25 分钟自动开机，东京盘口提前 40 分钟让路避免抢流。盘前（美东 04:00–09:30）与盘后（美东 16:00–20:00）逐笔监听真实成交（剔除 <$2,000 零碎散单与延迟暗池单），1 秒内涨跌幅 ≥±1.5%（相对前 5 秒基准）、成交额 ≥$5万且至少 3 笔同向成交即顺势开多或开空。"
+            "text": "双日历覆盖币安与 HL 合计 260 只可交易美股（财报主池 162 家）。美东节点在财报窗口前 25 分钟自动开机，东京盘口提前 40 分钟让路避免抢流。盘前（美东 04:00:05–09:29:50）与盘后（美东 16:00:02–20:00:00）逐笔监听真实成交（剔除 <$2,000 零碎散单与延迟暗池单），1 秒内涨跌幅 ≥±1.5%（相对前 5 秒基准）、成交额 ≥$5万且至少 3 笔同向成交即顺势开多或开空。"
           },
           {
             "lead": "非财报 ① 突发公告 + 盘口确认（实盘）：",
@@ -1693,7 +1708,7 @@
           },
           {
             "lead": "财报绝对优先三层让位 + 杠杆防撞：",
-            "text": "① 同标的硬互斥（绝不跨通道同时持有）；② 盘口连接提前 40 分钟让路给美东财报；③ 资金优先预留：财报窗口前 95 分钟起（日内上限提前 4 小时）拦截非财报新开单，窗口前 35 分钟或财报已持仓且保证金不足时自动提前平仓非财报持仓释放保证金；双通道共享跨进程杠杆账本，确保财报（1x–3x）与非财报（2x）下单前各自校验重设杠杆互不串改。"
+            "text": "① 同标的硬互斥（绝不跨通道同时持有）；② 盘口连接提前 40 分钟让路给美东财报；③ 资金优先预留：日内非财报在财报窗口前 95 分钟起（上限提前 4 小时）拦截新开单，跨日持仓类（SEC 高管/增发）提前 16 小时起预留资金；窗口前 35 分钟或财报已持仓且保证金不足时自动提前平仓非财报持仓释放保证金；双通道共享跨进程杠杆账本，确保财报（1x–3x）与非财报（2x）下单前各自校验重设杠杆互不串改。"
           }
         ]
       },
@@ -1737,7 +1752,7 @@
           },
           {
             "lead": "非财报全自动出场（不受面板控制）：",
-            "text": "突发公告（23/5）设三道独立出场：① -8% 极端硬止损（不启用抗插针，触及即市价平）；② 持满 15 分钟若浮盈仍不足 +0.5% 说明无趋势延续、立刻滞涨先撤；③ 最长持有 60 分钟自动到期清仓。SEC ATM 增发做空设 -15% 宽止损并于当日收盘前（美东 15:55 / 半日市 12:55）平仓；SEC Form 4 核心高管拿至 T+1 收盘（-10% 止损），多人集群或百万美元董事拿至 T+10 收盘（-12% 止损）。"
+            "text": "突发公告（23/5）设两道自动保护 + 趋势手平：① -8% 极端硬止损（不启用抗插针，触及即市价平）；② 持满 15 分钟若浮盈仍不足 +0.5% 说明无趋势延续、立刻滞涨止损先撤；已正式取消 60 分钟自动到期平仓，走趋势的盈利单不设时间天花板，全权由您看盘结合 DeepSeek 精读手动止盈（25 秒自动同步），遇高优先级财报临近时仍按让位规则自动平仓释放保证金。SEC ATM 增发做空设 -15% 宽止损并于当日收盘前（美东 15:55 / 半日市 12:55）平仓；SEC Form 4 核心高管拿至 T+1 收盘（-10% 止损），多人集群或百万美元董事拿至 T+10 收盘（-12% 止损）。"
           },
           {
             "lead": "交易所手动平仓 25 秒自动同步 + 异常重试报警：",
@@ -1793,7 +1808,7 @@
         "name": "超时 / 滞涨自动平仓",
         "live_val": "不限时（关闭）",
         "default_val": "0（不限时）",
-        "ne_val": "突发公告 15m <+0.5% 撤 / 60m 到期；SEC 当日/T+1/T+10",
+        "ne_val": "突发公告 15m <+0.5% 滞涨撤 / 不设到期上限（趋势单手动止盈）；SEC 当日/T+1/T+10",
         "scope": "财报超时由面板热更新；非财报独立锁定"
       },
       {

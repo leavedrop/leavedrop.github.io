@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T04:56:57+08:00",
+  "generated_at_beijing": "2026-12-09T05:06:57+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 46.05,
+      "remaining_hours": 45.88,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-09 04:54"
+        "heartbeat_bj": "12-09 04:59"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 04:54"
+        "heartbeat_bj": "12-09 04:57"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 04:54"
+        "heartbeat_bj": "12-09 04:59"
       }
     ]
   },
@@ -58,53 +58,53 @@
     "pnl_source": "exchange_real_fills",
     "monthly": {
       "month": "2026-12",
-      "trade_count": 6,
+      "trade_count": 7,
       "closed_count": 6,
-      "open_count": 0,
+      "open_count": 1,
       "win_count": 1,
       "loss_count": 5,
       "win_rate_pct": 16.7,
-      "realized_pnl_usd": 5.01,
-      "realized_pnl_pct": 2.38,
-      "open_unrealized_usd": 0,
+      "realized_pnl_usd": 5.0,
+      "realized_pnl_pct": 2.37,
+      "open_unrealized_usd": 0.0,
       "total_notional_usd": 210.71,
-      "total_fee_usd": 0.1626,
-      "avg_total_slippage_bps": 99.38,
-      "avg_pre_drift_bps": 55.86,
-      "avg_fill_slip_bps": 43.52
+      "total_fee_usd": 0.1798,
+      "avg_total_slippage_bps": 126.25,
+      "avg_pre_drift_bps": 81.25,
+      "avg_fill_slip_bps": 45.0
     },
     "yearly": {
       "year": "2026",
-      "trade_count": 6,
+      "trade_count": 7,
       "closed_count": 6,
-      "open_count": 0,
+      "open_count": 1,
       "win_count": 1,
       "loss_count": 5,
       "win_rate_pct": 16.7,
-      "realized_pnl_usd": 5.01,
-      "realized_pnl_pct": 2.38,
-      "open_unrealized_usd": 0,
+      "realized_pnl_usd": 5.0,
+      "realized_pnl_pct": 2.37,
+      "open_unrealized_usd": 0.0,
       "total_notional_usd": 210.71,
-      "total_fee_usd": 0.1626,
-      "avg_total_slippage_bps": 99.38,
-      "avg_pre_drift_bps": 55.86,
-      "avg_fill_slip_bps": 43.52
+      "total_fee_usd": 0.1798,
+      "avg_total_slippage_bps": 126.25,
+      "avg_pre_drift_bps": 81.25,
+      "avg_fill_slip_bps": 45.0
     },
     "all_time": {
-      "trade_count": 6,
+      "trade_count": 7,
       "closed_count": 6,
-      "open_count": 0,
+      "open_count": 1,
       "win_count": 1,
       "loss_count": 5,
       "win_rate_pct": 16.7,
-      "realized_pnl_usd": 5.01,
-      "realized_pnl_pct": 2.38,
-      "open_unrealized_usd": 0,
+      "realized_pnl_usd": 5.0,
+      "realized_pnl_pct": 2.37,
+      "open_unrealized_usd": 0.0,
       "total_notional_usd": 210.71,
-      "total_fee_usd": 0.1626,
-      "avg_total_slippage_bps": 99.38,
-      "avg_pre_drift_bps": 55.86,
-      "avg_fill_slip_bps": 43.52
+      "total_fee_usd": 0.1798,
+      "avg_total_slippage_bps": 126.25,
+      "avg_pre_drift_bps": 81.25,
+      "avg_fill_slip_bps": 45.0
     },
     "monthly_series": [
       {
@@ -221,11 +221,11 @@
         "month": "2026-12",
         "label": "12月",
         "is_current": true,
-        "net_pnl_usd": 5.01,
-        "trade_count": 6,
+        "net_pnl_usd": 5.0,
+        "trade_count": 7,
         "closed_count": 6,
         "win_count": 1,
-        "avg_slippage_bps": 99.38
+        "avg_slippage_bps": 126.25
       }
     ],
     "daily_equity_series": [
@@ -310,8 +310,8 @@
       },
       {
         "date": "2026-12-09",
-        "total_equity_usd": 108.68,
-        "binance_usdt": 58.63,
+        "total_equity_usd": 108.66,
+        "binance_usdt": 58.62,
         "hyperliquid_usdc": 50.04,
         "day_pnl_usd": 0.0,
         "cum_pnl_usd": 5.01,
@@ -325,10 +325,10 @@
       {
         "key": "earnings",
         "label": "1/2 财报双超/双低",
-        "trade_count": 1,
+        "trade_count": 2,
         "closed_count": 1,
         "win_rate_pct": 100.0,
-        "avg_slippage_bps": -61.71,
+        "avg_slippage_bps": 112.87,
         "net_pnl_usd": 6.73
       },
       {
@@ -363,11 +363,11 @@
       {
         "key": "binance",
         "label": "Binance",
-        "trade_count": 4,
+        "trade_count": 5,
         "closed_count": 4,
         "win_rate_pct": 25.0,
-        "avg_slippage_bps": 80.65,
-        "net_pnl_usd": 5.64
+        "avg_slippage_bps": 122.01,
+        "net_pnl_usd": 5.62
       },
       {
         "key": "hyperliquid",
@@ -380,11 +380,11 @@
       }
     ],
     "account_equity": {
-      "binance_usdt": 58.6348,
+      "binance_usdt": 58.6176,
       "hyperliquid_usdc": 50.0428,
-      "total_usd": 108.6776
+      "total_usd": 108.6604
     },
-    "ledger_updated_utc": "2026-12-08T20:54:35.283017+00:00",
+    "ledger_updated_utc": "2026-12-08T21:06:35.426780+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -1034,6 +1034,59 @@
   },
   "trades": [
     {
+      "position_id": "SNPS:2026-10-31:aatp_sip:1796763901087191380:binance",
+      "event_key": "SNPS:2026-10-31:aatp_sip:1796763901087191380",
+      "source_db": "earnings_19443",
+      "symbol": "SNPS",
+      "instrument": "SNPSUSDT",
+      "venue": "binance",
+      "venue_label": "Binance",
+      "side": "BUY",
+      "side_zh": "做多",
+      "state": "OPEN",
+      "state_zh": "持仓中",
+      "signal_key": "earnings",
+      "signal_bucket": "earnings",
+      "signal_label": "1/2 财报双超/双低",
+      "opened_utc": "2026-12-08T21:05:01.177142+00:00",
+      "opened_bj": "12-09 05:05:01",
+      "opened_date_bj": "2026-12-09",
+      "closed_utc": "",
+      "closed_bj": "",
+      "month_key": "2026-12",
+      "year_key": "2026",
+      "quantity": "0.1",
+      "notional_usd": 43.14,
+      "pre_signal_anchor_px": 419.275,
+      "arrival_mid_px": 429.07,
+      "entry_px": 431.38,
+      "exit_px": null,
+      "pre_signal_drift_bps": 233.62,
+      "fill_vs_arrival_mid_bps": 53.84,
+      "total_slippage_bps": 287.45,
+      "slippage_basis": "full",
+      "arrival_spread_bps": 107.67,
+      "gateway_rtt_ms": 8.8,
+      "us_to_signal_ms": 6.1,
+      "hold_duration_s": null,
+      "exit_reason": "",
+      "exit_reason_zh": "持仓监控中",
+      "mfe_pct": 2.29,
+      "mae_pct": -1.19,
+      "gross_pnl_pct": 0.0,
+      "fee_pct": 0.0,
+      "fee_usd": 0.0,
+      "net_pnl_pct": 0.0,
+      "net_pnl_usd": 0.0,
+      "realized_partial_pnl_usd": 0.0,
+      "hard_sl_pct": -2.0,
+      "news_source": {
+        "link_kind": "pending_filing",
+        "status": "pending_filing",
+        "label": "SEC 公告待挂网"
+      }
+    },
+    {
       "position_id": "NE_AATP:IONQ:2026-12-07:57f1a1d279d1:hyperliquid",
       "event_key": "NE_AATP:IONQ:2026-12-07:57f1a1d279d1",
       "source_db": "non_earnings_19444",
@@ -1447,6 +1500,57 @@
     "nb_eb7165def0": "UiPath Reports Third Quarter Fiscal 2027 Financial Results\nRevenue of $461 million increased 12 percent year-over-year\nARR of $1.998 billion increased 12 percent year-over-year\nGAAP operating income of $80 million and non-GAAP operating income of $133 million\nNEW YORK, NY – December 3, 2026 – UiPath, Inc. (NYSE: PATH), a leader in business orchestration and automation, today announced financial results for its third quarter fiscal 2027 ended October 31, 2026.\n\"We continued to advance our platform strategy in the third quarter, executing against our key growth pillars: business orchestration and automation technology, industry solutions, and application testing,” said Daniel Dines, UiPath Founder and Chief Executive Officer. \"As AI takes on more complex and high-stakes work, enterprises need exactness, governance, and trust, and that plays directly to UiPath's strengths. We're innovating faster than ever, and the platform we're delivering today, from process orchestration and industry solutions to Cartographer and agentic testing, is the most complete in our history. Thousands of enterprises already trust UiPath with their most critical processes, and by bringing AI agents, deterministic automation, and orchestration together, we're helping them turn AI into measurable outcomes. That positions us well for the significant long-term opportunity ahead.”\nThird Quarter Fiscal 2027 Financial Highlights\n• Revenue of $461 million increased 12 percent year-over-year.\n• ARR of $1.998 billion as of October 31, 2026 increased 12 percent year-over-year.\n• Net new ARR of $60 million.\n• Dollar based net retention rate of 108 percent.\n• GAAP gross margin was 83 percent.\n• Non-GAAP gross margin was 84 percent.\n• GAAP operating income was $80 million.\n• Non-GAAP operating income was $133 million.\n• Net cash flow from operations was $46 million.\n• Non-GAAP adjusted free cash flow was $47 million.\n• Cash, cash equivalents, and marketable securities were $1.406 billion as of October 31, 2026.\n“We are pleased with our execution in the quarter, exceeding guidance across all metrics, delivering revenue and ARR growth of 12% and expanding non-GAAP operating margin by more than 700 basis points year-over-year,” said Hitesh Ramani, UiPath Chief Financial Officer. “Our global footprint is an asset to the business, but it also exposes us to foreign exchange volatility. Our fourth quarter outlook reflects meaningful incremental foreign exchange headwinds since our last earnings call,..."
   },
   "alpaca_e2e_logs": [
+    {
+      "position_id": "SNPS:2026-10-31:aatp_sip:1796763901087191380:binance",
+      "symbol": "SNPS",
+      "side": "BUY",
+      "side_zh": "做多",
+      "venue": "binance",
+      "venue_label": "Binance",
+      "instrument": "SNPSUSDT",
+      "order_id": 9044365,
+      "entry_px": 431.38,
+      "quantity": "0.1",
+      "notional_usd": 43.14,
+      "net_pnl_usd": 0.0,
+      "net_pnl_pct": 0.0,
+      "anchor_px": 419.69,
+      "trigger_px": 426.44,
+      "jump_pct": 1.61,
+      "window_dollar_vol": 477516.0,
+      "trade_count": 10,
+      "remaining_edge_bps": null,
+      "quote_age_ms": 2.5,
+      "t0_sip_bj": "12-09 05:05:01.087",
+      "t0_sip_utc": "2026-12-08T21:05:01.087Z",
+      "t1_us_recv_bj": "12-09 05:05:01.093",
+      "t1_us_recv_utc": "2026-12-08T21:05:01.093Z",
+      "sip_lag_ms": 6.1,
+      "t2_us_send_bj": "",
+      "t2_us_send_utc": "",
+      "t2_delta_ms": null,
+      "relay_one_way_ms": null,
+      "relay_rtt_ms": null,
+      "t3_tokyo_in_bj": "12-09 05:05:01.168",
+      "t3_tokyo_in_utc": "2026-12-08T21:05:01.168Z",
+      "t3_delta_ms": 81.1,
+      "tokyo_proc_ms": null,
+      "t4_exch_fill_bj": "12-09 05:05:01.175",
+      "t4_exch_fill_utc": "2026-12-08T21:05:01.175Z",
+      "ws_order_ms": 8.7,
+      "gateway_rtt_ms": 8.8,
+      "e2e_sip_to_fill_ms": 87.8,
+      "t5_opened_bj": "12-09 05:05:01.177",
+      "t5_opened_utc": "2026-12-08T21:05:01.177Z",
+      "e2e_sip_to_opened_ms": 90.0,
+      "t6_us_ack_bj": "",
+      "t6_us_ack_utc": "",
+      "e2e_sip_to_us_ack_ms": null,
+      "session_lag_p50_ms": null,
+      "session_lag_p95_ms": null,
+      "session_trades_seen": null,
+      "session_trades_accepted": null
+    },
     {
       "position_id": "PATH:2026-10-31:aatp_sip:1796332200029764912:binance",
       "symbol": "PATH",

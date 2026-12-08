@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-08T13:47:03+08:00",
+  "generated_at_beijing": "2026-12-08T13:57:15+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 61.22,
+      "remaining_hours": 61.05,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,7 +27,7 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-08 13:43"
+        "heartbeat_bj": "12-08 13:53"
       },
       {
         "name": "SEC Alpha",
@@ -39,7 +39,7 @@
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-08 13:43"
+        "heartbeat_bj": "12-08 13:56"
       }
     ]
   },
@@ -55,11 +55,11 @@
       "win_count": 1,
       "loss_count": 5,
       "win_rate_pct": 16.7,
-      "realized_pnl_usd": 5.05,
-      "realized_pnl_pct": 2.4,
+      "realized_pnl_usd": 5.01,
+      "realized_pnl_pct": 2.38,
       "open_unrealized_usd": 0,
       "total_notional_usd": 210.71,
-      "total_fee_usd": 0.142,
+      "total_fee_usd": 0.1626,
       "avg_total_slippage_bps": 99.38,
       "avg_pre_drift_bps": 55.86,
       "avg_fill_slip_bps": 43.52
@@ -72,11 +72,11 @@
       "win_count": 1,
       "loss_count": 5,
       "win_rate_pct": 16.7,
-      "realized_pnl_usd": 5.05,
-      "realized_pnl_pct": 2.4,
+      "realized_pnl_usd": 5.01,
+      "realized_pnl_pct": 2.38,
       "open_unrealized_usd": 0,
       "total_notional_usd": 210.71,
-      "total_fee_usd": 0.142,
+      "total_fee_usd": 0.1626,
       "avg_total_slippage_bps": 99.38,
       "avg_pre_drift_bps": 55.86,
       "avg_fill_slip_bps": 43.52
@@ -88,11 +88,11 @@
       "win_count": 1,
       "loss_count": 5,
       "win_rate_pct": 16.7,
-      "realized_pnl_usd": 5.05,
-      "realized_pnl_pct": 2.4,
+      "realized_pnl_usd": 5.01,
+      "realized_pnl_pct": 2.38,
       "open_unrealized_usd": 0,
       "total_notional_usd": 210.71,
-      "total_fee_usd": 0.142,
+      "total_fee_usd": 0.1626,
       "avg_total_slippage_bps": 99.38,
       "avg_pre_drift_bps": 55.86,
       "avg_fill_slip_bps": 43.52
@@ -212,7 +212,7 @@
         "month": "2026-12",
         "label": "12月",
         "is_current": true,
-        "net_pnl_usd": 5.05,
+        "net_pnl_usd": 5.01,
         "trade_count": 6,
         "closed_count": 6,
         "win_count": 1,
@@ -234,7 +234,7 @@
       },
       {
         "date": "2026-12-04",
-        "total_equity_usd": 110.37,
+        "total_equity_usd": 110.36,
         "binance_usdt": null,
         "hyperliquid_usdc": null,
         "day_pnl_usd": 6.73,
@@ -248,7 +248,7 @@
       },
       {
         "date": "2026-12-05",
-        "total_equity_usd": 110.37,
+        "total_equity_usd": 110.36,
         "binance_usdt": null,
         "hyperliquid_usdc": null,
         "day_pnl_usd": 0.0,
@@ -260,7 +260,7 @@
       },
       {
         "date": "2026-12-06",
-        "total_equity_usd": 110.37,
+        "total_equity_usd": 110.36,
         "binance_usdt": null,
         "hyperliquid_usdc": null,
         "day_pnl_usd": 0.0,
@@ -275,8 +275,8 @@
         "total_equity_usd": 109.85,
         "binance_usdt": 59.41,
         "hyperliquid_usdc": 50.43,
-        "day_pnl_usd": -0.52,
-        "cum_pnl_usd": 6.21,
+        "day_pnl_usd": -0.51,
+        "cum_pnl_usd": 6.22,
         "trade_count": 2,
         "win_count": 0,
         "symbols": [
@@ -286,11 +286,11 @@
       },
       {
         "date": "2026-12-08",
-        "total_equity_usd": 50.04,
-        "binance_usdt": 0.0,
+        "total_equity_usd": 108.68,
+        "binance_usdt": 58.63,
         "hyperliquid_usdc": 50.04,
-        "day_pnl_usd": -1.17,
-        "cum_pnl_usd": 5.04,
+        "day_pnl_usd": -1.21,
+        "cum_pnl_usd": 5.01,
         "trade_count": 3,
         "win_count": 0,
         "symbols": [
@@ -335,7 +335,7 @@
         "closed_count": 5,
         "win_rate_pct": 0.0,
         "avg_slippage_bps": 131.6,
-        "net_pnl_usd": -1.69
+        "net_pnl_usd": -1.72
       }
     ],
     "by_venue": [
@@ -346,7 +346,7 @@
         "closed_count": 4,
         "win_rate_pct": 25.0,
         "avg_slippage_bps": 80.65,
-        "net_pnl_usd": 5.68
+        "net_pnl_usd": 5.64
       },
       {
         "key": "hyperliquid",
@@ -359,11 +359,11 @@
       }
     ],
     "account_equity": {
-      "binance_usdt": 0.0,
+      "binance_usdt": 58.6348,
       "hyperliquid_usdc": 50.0428,
-      "total_usd": 50.0428
+      "total_usd": 108.6776
     },
-    "ledger_updated_utc": "2026-12-08T05:38:59.777310+00:00",
+    "ledger_updated_utc": "2026-12-08T05:56:59.896547+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -1100,7 +1100,7 @@
       "pre_signal_anchor_px": 31.45,
       "arrival_mid_px": 31.885,
       "entry_px": 31.91,
-      "exit_px": 31.59,
+      "exit_px": 31.54,
       "pre_signal_drift_bps": 138.31,
       "fill_vs_arrival_mid_bps": 7.84,
       "total_slippage_bps": 146.16,
@@ -1113,14 +1113,13 @@
       "exit_reason_zh": "STAGNATION_STOP",
       "mfe_pct": 0.0,
       "mae_pct": -1.57,
-      "gross_pnl_pct": -1.003,
-      "fee_pct": 0.0795,
-      "fee_usd": 0.0269,
-      "net_pnl_pct": -1.082,
-      "net_pnl_usd": -0.3661,
+      "gross_pnl_pct": -1.159,
+      "fee_pct": 0.1,
+      "fee_usd": 0.0338,
+      "net_pnl_pct": -1.26,
+      "net_pnl_usd": -0.426,
       "realized_partial_pnl_usd": 0.0,
       "hard_sl_pct": -8.0,
-      "pnl_source": "exchange_verified",
       "ai_briefing": {
         "ts_bj": "12-08 05:05:04",
         "track": "non_earnings",
@@ -1161,7 +1160,7 @@
       "pre_signal_anchor_px": 13.625,
       "arrival_mid_px": 13.495,
       "entry_px": 13.48,
-      "exit_px": 13.63,
+      "exit_px": 13.62,
       "pre_signal_drift_bps": 95.41,
       "fill_vs_arrival_mid_bps": 11.12,
       "total_slippage_bps": 106.53,
@@ -1174,14 +1173,13 @@
       "exit_reason_zh": "到期平仓",
       "mfe_pct": 0.89,
       "mae_pct": -1.19,
-      "gross_pnl_pct": -1.113,
-      "fee_pct": 0.0804,
-      "fee_usd": 0.0277,
-      "net_pnl_pct": -1.193,
-      "net_pnl_usd": -0.4117,
+      "gross_pnl_pct": -1.039,
+      "fee_pct": 0.1,
+      "fee_usd": 0.0345,
+      "net_pnl_pct": -1.139,
+      "net_pnl_usd": -0.3929,
       "realized_partial_pnl_usd": 0.0,
       "hard_sl_pct": -8.0,
-      "pnl_source": "exchange_verified",
       "ai_briefing": {
         "ts_bj": "12-08 01:25:27",
         "track": "non_earnings",
@@ -1283,7 +1281,7 @@
       "pre_signal_anchor_px": 46.715,
       "arrival_mid_px": 47.32,
       "entry_px": 47.33,
-      "exit_px": 46.98,
+      "exit_px": 47.0,
       "pre_signal_drift_bps": 129.51,
       "fill_vs_arrival_mid_bps": 2.11,
       "total_slippage_bps": 131.62,
@@ -1296,14 +1294,13 @@
       "exit_reason_zh": "STAGNATION_STOP",
       "mfe_pct": 0.17,
       "mae_pct": -2.92,
-      "gross_pnl_pct": -0.739,
-      "fee_pct": 0.0797,
-      "fee_usd": 0.0272,
-      "net_pnl_pct": -0.819,
-      "net_pnl_usd": -0.2792,
+      "gross_pnl_pct": -0.697,
+      "fee_pct": 0.1,
+      "fee_usd": 0.0341,
+      "net_pnl_pct": -0.797,
+      "net_pnl_usd": -0.2717,
       "realized_partial_pnl_usd": 0.0,
       "hard_sl_pct": -8.0,
-      "pnl_source": "exchange_verified",
       "ai_briefing": {
         "ts_bj": "12-07 21:37:19",
         "track": "non_earnings",

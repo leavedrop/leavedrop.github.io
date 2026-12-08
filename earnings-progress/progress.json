@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T05:43:20+08:00",
+  "generated_at_beijing": "2026-12-09T05:46:57+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 45.28,
+      "remaining_hours": 45.22,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-09 05:42"
+        "heartbeat_bj": "12-09 05:46"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 05:43"
+        "heartbeat_bj": "12-09 05:46"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 05:43"
+        "heartbeat_bj": "12-09 05:46"
       }
     ]
   },
@@ -387,7 +387,7 @@
       "hyperliquid_usdc": 52.7413,
       "total_usd": 113.7105
     },
-    "ledger_updated_utc": "2026-12-08T21:42:35.749957+00:00",
+    "ledger_updated_utc": "2026-12-08T21:45:35.768299+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -1634,10 +1634,10 @@
       "t6_us_ack_bj": "12-09 05:36:00.742",
       "t6_us_ack_utc": "2026-12-08T21:36:00.742Z",
       "e2e_sip_to_us_ack_ms": 682.4,
-      "session_lag_p50_ms": 7.31,
-      "session_lag_p95_ms": 603.2,
-      "session_trades_seen": 53484,
-      "session_trades_accepted": 19684
+      "session_lag_p50_ms": 7.29,
+      "session_lag_p95_ms": 489.11,
+      "session_trades_seen": 56311,
+      "session_trades_accepted": 20319
     },
     {
       "position_id": "SNPS:2026-10-31:aatp_sip:1796763901087191380:binance",
@@ -1685,10 +1685,10 @@
       "t6_us_ack_bj": "12-09 05:05:01.261",
       "t6_us_ack_utc": "2026-12-08T21:05:01.261Z",
       "e2e_sip_to_us_ack_ms": 174.1,
-      "session_lag_p50_ms": 7.31,
-      "session_lag_p95_ms": 603.2,
-      "session_trades_seen": 53484,
-      "session_trades_accepted": 19684
+      "session_lag_p50_ms": 7.29,
+      "session_lag_p95_ms": 489.11,
+      "session_trades_seen": 56311,
+      "session_trades_accepted": 20319
     },
     {
       "position_id": "PATH:2026-10-31:aatp_sip:1796332200029764912:binance",

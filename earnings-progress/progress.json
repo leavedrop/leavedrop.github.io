@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T00:07:09+08:00",
+  "generated_at_beijing": "2026-12-09T00:17:06+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 50.88,
+      "remaining_hours": 50.71,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-09 00:01"
+        "heartbeat_bj": "12-09 00:12"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-08 23:59"
+        "heartbeat_bj": "12-09 00:13"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 00:01"
+        "heartbeat_bj": "12-09 00:13"
       }
     ]
   },
@@ -384,7 +384,7 @@
       "hyperliquid_usdc": 50.0428,
       "total_usd": 108.6776
     },
-    "ledger_updated_utc": "2026-12-08T16:06:32.314194+00:00",
+    "ledger_updated_utc": "2026-12-08T16:15:32.371010+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-08T18:16:59+08:00",
+  "generated_at_beijing": "2026-12-08T18:20:58+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,14 +11,14 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 56.72,
+      "remaining_hours": 56.65,
       "sentinel_present": false
     },
     "ai_configured": true,
     "ne_exec_mode": "aatp_only",
     "universe_counts": {
       "calendar_union": 260,
-      "earnings_watchlist": 162,
+      "earnings_watchlist": 164,
       "buyback_base": 167,
       "ne_universe": 167,
       "sec_universe": 167,
@@ -29,7 +29,7 @@
       {
         "name": "财报主线",
         "mode": "live",
-        "universe": 162,
+        "universe": 164,
         "heartbeat_bj": "按财报窗自动拉起（Alpaca SIP）"
       },
       {
@@ -372,7 +372,7 @@
       "hyperliquid_usdc": 50.0428,
       "total_usd": 108.6776
     },
-    "ledger_updated_utc": "2026-12-08T10:16:54.818593+00:00",
+    "ledger_updated_utc": "2026-12-08T10:18:50.803289+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -380,10 +380,10 @@
     "window_days": 30,
     "start_date": "2026-12-08",
     "end_date": "2027-01-07",
-    "calendar_generated_at_bj": "2026-12-08 12:01:06",
+    "calendar_generated_at_bj": "2026-12-08 18:17:20",
     "earnings_total": 15,
-    "earnings_green": 11,
-    "earnings_red": 4,
+    "earnings_green": 13,
+    "earnings_red": 2,
     "total_winning_signals": 23,
     "live_signal_count": 5,
     "p2_ai_signal_count": 13,
@@ -401,7 +401,7 @@
         "kind": "scheduled_30d",
         "direction_hint": "放量上破做多 · 放量下破做空",
         "execution_rule": "美股盘口毫秒逐笔放量突破主攻 · 单场满仓/多场均分 · -2%硬止损 + 秒推DeepSeek精读辅助止盈",
-        "coverage_label": "未来30日 15 家（11 绿灯就绪）",
+        "coverage_label": "未来30日 15 家（13 绿灯就绪）",
         "items": [
           {
             "date_bj": "2026-12-09",
@@ -418,8 +418,8 @@
             ],
             "metric_primary": "EPS 0.29~0.37",
             "metric_secondary": "营收 $7.72亿",
-            "gate_status": "red",
-            "gate_note": "跨源 EPS 分歧过大 (23.6% > 15%)",
+            "gate_status": "green",
+            "gate_note": "绿灯就绪",
             "is_upcoming": true
           },
           {
@@ -530,7 +530,7 @@
             "metric_primary": "EPS 0.02~0.03",
             "metric_secondary": "营收 $12.5M",
             "gate_status": "red",
-            "gate_note": "跨源 EPS 分歧过大 (26.7% > 15%)",
+            "gate_note": "跨日历财报日期冲突 (7天)",
             "is_upcoming": true
           },
           {
@@ -640,8 +640,8 @@
             ],
             "metric_primary": "EPS --",
             "metric_secondary": "营收 $4.7M",
-            "gate_status": "red",
-            "gate_note": "缺少有效EPS/营收预测",
+            "gate_status": "green",
+            "gate_note": "绿灯就绪",
             "is_upcoming": true
           },
           {
@@ -677,7 +677,7 @@
             "metric_primary": "EPS -0.34~-0.25",
             "metric_secondary": "营收 $1.58亿",
             "gate_status": "red",
-            "gate_note": "跨源 EPS 分歧过大 (33.2% > 15%)",
+            "gate_note": "跨日历财报日期冲突 (6天)",
             "is_upcoming": true
           }
         ]
@@ -1634,7 +1634,7 @@
         "track": "财报主线（第一优先）",
         "status": "live",
         "status_label": "实盘运行",
-        "entry": "日历并集 260 只可交易美股（财报主池 162 家）；盘前/盘后美股 1 秒涨跌 ≥±1.5%（对比前 5 秒基准）且成交 ≥$5万、≥3 笔连续成交即顺势进场",
+        "entry": "日历并集 260 只可交易美股（财报主池 164 家）；盘前/盘后美股 1 秒涨跌 ≥±1.5%（对比前 5 秒基准）且成交 ≥$5万、≥3 笔连续成交即顺势进场",
         "exit": "-2% 硬止损 + 三层抗插针（0 秒极端底线 -5%）；关闭（不设自动上限，开单秒推 DeepSeek 精读由您判断止盈）",
         "sizing": "自动分仓已开：单场近满仓（1x 96% / 2x 90% / 3x 85%），多场跨所均分；面板控制"
       },
@@ -1672,7 +1672,7 @@
         "items": [
           {
             "lead": "财报主线（看美股真金白银，不猜字面）：",
-            "text": "双日历覆盖币安与 HL 合计 260 只可交易美股（财报主池 162 家）。美东节点在财报窗口前 25 分钟自动开机，东京盘口提前 40 分钟让路避免抢流。盘前（美东 04:00:05–09:29:50）与盘后（美东 16:00:02–20:00:00）逐笔监听真实成交（剔除 <$2,000 零碎散单与延迟暗池单），1 秒内涨跌幅 ≥±1.5%（相对前 5 秒基准）、成交额 ≥$5万且至少 3 笔同向成交即顺势开多或开空。"
+            "text": "双日历覆盖币安与 HL 合计 260 只可交易美股（财报主池 164 家）。美东节点在财报窗口前 25 分钟自动开机，东京盘口提前 40 分钟让路避免抢流。盘前（美东 04:00:05–09:29:50）与盘后（美东 16:00:02–20:00:00）逐笔监听真实成交（剔除 <$2,000 零碎散单与延迟暗池单），1 秒内涨跌幅 ≥±1.5%（相对前 5 秒基准）、成交额 ≥$5万且至少 3 笔同向成交即顺势开多或开空。"
           },
           {
             "lead": "非财报 ① 突发公告 + 盘口确认（实盘）：",

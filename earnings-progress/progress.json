@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T05:16:57+08:00",
+  "generated_at_beijing": "2026-12-09T05:26:57+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 45.72,
+      "remaining_hours": 45.55,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-09 04:59"
+        "heartbeat_bj": "12-09 05:23"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 04:57"
+        "heartbeat_bj": "12-09 05:20"
       },
       {
         "name": "公告突发",
-        "mode": "stale",
+        "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 04:59"
+        "heartbeat_bj": "12-09 05:23"
       }
     ]
   },
@@ -386,7 +386,7 @@
       "hyperliquid_usdc": 50.0428,
       "total_usd": 111.012
     },
-    "ledger_updated_utc": "2026-12-08T21:15:35.575905+00:00",
+    "ledger_updated_utc": "2026-12-08T21:24:35.630407+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -1083,6 +1083,18 @@
       "realized_partial_pnl_usd": 0.0,
       "hard_sl_pct": -2.0,
       "pnl_source": "exchange_verified",
+      "ai_briefing": {
+        "ts_bj": "12-09 05:05:10",
+        "track": "earnings",
+        "track_zh": "财报精读",
+        "title": "⚠️[降级]财报精读 SNPS 做多",
+        "subtitle": "开仓均价 $431.3800 · 8.6s · 降级摘要",
+        "body": "[降级摘要] 财报AI精读暂降级（原因：未抓到公告全文(search_auth_403+sec_no_recent_8k)）\n标的：SNPS｜方向：做多(LONG)｜市值：$81.40B(约814.0亿美元)\n提示：未编造任何财务数据，请直接核对盘口量价与原文公告决定离场时机。",
+        "headline": "",
+        "degraded": true,
+        "total_ms": 8588.4,
+        "deepseek_ms": null
+      },
       "news_source": {
         "link_kind": "pending_filing",
         "status": "pending_filing",
@@ -1522,22 +1534,22 @@
       "jump_pct": 1.61,
       "window_dollar_vol": 477516.0,
       "trade_count": 10,
-      "remaining_edge_bps": null,
+      "remaining_edge_bps": -114.5,
       "quote_age_ms": 2.5,
       "t0_sip_bj": "12-09 05:05:01.087",
       "t0_sip_utc": "2026-12-08T21:05:01.087Z",
       "t1_us_recv_bj": "12-09 05:05:01.093",
       "t1_us_recv_utc": "2026-12-08T21:05:01.093Z",
       "sip_lag_ms": 6.1,
-      "t2_us_send_bj": "",
-      "t2_us_send_utc": "",
-      "t2_delta_ms": null,
-      "relay_one_way_ms": null,
-      "relay_rtt_ms": null,
+      "t2_us_send_bj": "12-09 05:05:01.094",
+      "t2_us_send_utc": "2026-12-08T21:05:01.094Z",
+      "t2_delta_ms": 6.7,
+      "relay_one_way_ms": 83.5,
+      "relay_rtt_ms": 167.1,
       "t3_tokyo_in_bj": "12-09 05:05:01.168",
       "t3_tokyo_in_utc": "2026-12-08T21:05:01.168Z",
       "t3_delta_ms": 81.1,
-      "tokyo_proc_ms": null,
+      "tokyo_proc_ms": 15.3,
       "t4_exch_fill_bj": "12-09 05:05:01.175",
       "t4_exch_fill_utc": "2026-12-08T21:05:01.175Z",
       "ws_order_ms": 8.7,
@@ -1546,13 +1558,13 @@
       "t5_opened_bj": "12-09 05:05:01.177",
       "t5_opened_utc": "2026-12-08T21:05:01.177Z",
       "e2e_sip_to_opened_ms": 90.0,
-      "t6_us_ack_bj": "",
-      "t6_us_ack_utc": "",
-      "e2e_sip_to_us_ack_ms": null,
-      "session_lag_p50_ms": null,
-      "session_lag_p95_ms": null,
-      "session_trades_seen": null,
-      "session_trades_accepted": null
+      "t6_us_ack_bj": "12-09 05:05:01.261",
+      "t6_us_ack_utc": "2026-12-08T21:05:01.261Z",
+      "e2e_sip_to_us_ack_ms": 174.1,
+      "session_lag_p50_ms": 7.32,
+      "session_lag_p95_ms": 652.33,
+      "session_trades_seen": 50608,
+      "session_trades_accepted": 18819
     },
     {
       "position_id": "PATH:2026-10-31:aatp_sip:1796332200029764912:binance",

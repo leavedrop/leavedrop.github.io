@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-08T11:56:59+08:00",
+  "generated_at_beijing": "2026-12-08T12:07:01+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 63.05,
+      "remaining_hours": 62.88,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -33,13 +33,13 @@
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-08 11:43"
+        "heartbeat_bj": "12-08 11:58"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-08 11:56"
+        "heartbeat_bj": "12-08 12:02"
       }
     ]
   },
@@ -363,7 +363,7 @@
       "hyperliquid_usdc": 50.0428,
       "total_usd": 108.6776
     },
-    "ledger_updated_utc": "2026-12-08T03:53:58.924071+00:00",
+    "ledger_updated_utc": "2026-12-08T04:05:59.044022+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -371,7 +371,7 @@
     "window_days": 30,
     "start_date": "2026-12-08",
     "end_date": "2027-01-07",
-    "calendar_generated_at_bj": "2026-12-07 12:01:08",
+    "calendar_generated_at_bj": "2026-12-08 12:01:06",
     "earnings_total": 15,
     "earnings_green": 11,
     "earnings_red": 4,
@@ -426,7 +426,7 @@
               "Binance"
             ],
             "metric_primary": "EPS 4.12~4.13",
-            "metric_secondary": "营收 $25.60亿",
+            "metric_secondary": "营收 $25.61亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -463,7 +463,7 @@
               "Hyperliquid"
             ],
             "metric_primary": "EPS 3.83",
-            "metric_secondary": "营收 $348.90亿",
+            "metric_secondary": "营收 $348.92亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -557,7 +557,7 @@
               "Hyperliquid"
             ],
             "metric_primary": "EPS 3.95",
-            "metric_secondary": "营收 $193.72亿",
+            "metric_secondary": "营收 $193.68亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -593,8 +593,8 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 38.19~38.21",
-            "metric_secondary": "营收 $616.91亿",
+            "metric_primary": "EPS 38.26~38.27",
+            "metric_secondary": "营收 $618.90亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true

@@ -1,5 +1,5 @@
 ﻿opened_date_bj,opened_bj,closed_bj,symbol,instrument,signal_label,venue_label,side_zh,state_zh,notional_usd,pre_signal_anchor_px,arrival_mid_px,entry_px,exit_px,pre_signal_drift_bps,fill_vs_arrival_mid_bps,total_slippage_bps,gateway_rtt_ms,hold_duration_s,exit_reason_zh,fee_usd,net_pnl_usd,net_pnl_pct
-2026-12-09,12-09 05:36:15,,GME,xyz:GME,1/2 财报双超/双低,Hyperliquid,做空,持仓中,46.41,25.588,25.5885,25.222,,-0.2,4.1,3.91,522.8,,持仓监控中,0.0,0.0,0.0
+2026-12-09,12-09 05:36:15,12-09 05:39:11,GME,xyz:GME,1/2 财报双超/双低,Hyperliquid,做空,已平仓,46.41,25.588,25.5885,25.222,23.751,-0.2,4.1,3.91,522.8,175.7,手动平仓（交易所同步）,0.0081,2.6985,5.814
 2026-12-09,12-09 05:05:01,12-09 05:08:21,SNPS,SNPSUSDT,1/2 财报双超/双低,Binance,做多,已平仓,43.14,419.275,429.07,431.38,455.078,233.62,53.84,287.45,8.8,200.5,手动平仓（交易所同步）,0.0354,2.3344,5.411
 2026-12-08,12-08 05:05:04,12-08 05:20:04,IONQ,io:IONQ,Non-Earnings News-Armed SIP Burst (ROW7 Max-Profit),Hyperliquid,做多,已平仓,29.22,31.356,31.3765,31.764,31.3444,6.54,123.5,130.04,1601.1,900.0,滞涨止损平仓,0.0052,-0.3912,-1.339
 2026-12-08,12-08 05:05:02,12-08 05:20:02,IONQ,IONQUSDT,Non-Earnings News-Armed SIP Burst (ROW7 Max-Profit),Binance,做多,已平仓,33.82,31.45,31.885,31.91,31.54,138.31,7.84,146.16,22.0,900.1,滞涨止损平仓,0.0338,-0.426,-1.26

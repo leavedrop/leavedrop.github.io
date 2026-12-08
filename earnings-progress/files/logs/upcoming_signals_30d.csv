@@ -14,6 +14,7 @@
 1,正式财报（盘口放量主攻）,实盘运行中,2026-12-31,05:00后,BNC,BNB Standard Corporation,Binance,EPS --,营收 $4.7M,绿灯就绪
 1,正式财报（盘口放量主攻）,实盘运行中,2027-01-06,05:00后,PENG,"Penguin Solutions, Inc.",Binance,EPS 1.04,营收 $5.69亿,绿灯就绪
 1,正式财报（盘口放量主攻）,实盘运行中,2027-01-07,05:00后,APLD,Applied Digital Corporation,Binance,EPS -0.34~-0.25,营收 $1.58亿,跨日历财报日期冲突 (6天)
+4,公司回购授权,模拟观察,2026-12-09,06:08 触发,NU,NU,,新增回购 $20.00亿,占市值 3.4%,回购做多触发
 5,高管与董事买入 (Code P),实盘监听中,2026-12-01,22:30 美股开盘,APLD,APLD,Binance,President 实买 $96.8万,均价 $12.91,干跑期捕获观察
 5,高管与董事买入 (Code P),实盘监听中,2026-12-02,22:30 执行,APLD,APLD,Binance,做多 (Form 4 P),FORM4_CLUSTER_T10,已发东京执行
 5,高管与董事买入 (Code P),实盘监听中,2026-12-03,22:30 执行,BMNR,BMNR,Binance/Hyperliquid,做多 (Form 4 P),FORM4_CLUSTER_T10,已发东京执行

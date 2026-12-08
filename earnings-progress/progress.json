@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T05:26:57+08:00",
+  "generated_at_beijing": "2026-12-09T05:36:57+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 45.55,
+      "remaining_hours": 45.38,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-09 05:23"
+        "heartbeat_bj": "12-09 05:32"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 05:20"
+        "heartbeat_bj": "12-09 05:32"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 05:23"
+        "heartbeat_bj": "12-09 05:33"
       }
     ]
   },
@@ -58,53 +58,53 @@
     "pnl_source": "exchange_real_fills",
     "monthly": {
       "month": "2026-12",
-      "trade_count": 7,
+      "trade_count": 8,
       "closed_count": 7,
-      "open_count": 0,
+      "open_count": 1,
       "win_count": 2,
       "loss_count": 5,
       "win_rate_pct": 28.6,
-      "realized_pnl_usd": 7.35,
-      "realized_pnl_pct": 2.9,
-      "open_unrealized_usd": 0,
+      "realized_pnl_usd": 7.34,
+      "realized_pnl_pct": 2.89,
+      "open_unrealized_usd": 0.0,
       "total_notional_usd": 253.85,
-      "total_fee_usd": 0.198,
-      "avg_total_slippage_bps": 126.25,
-      "avg_pre_drift_bps": 81.25,
-      "avg_fill_slip_bps": 45.0
+      "total_fee_usd": 0.2022,
+      "avg_total_slippage_bps": 110.96,
+      "avg_pre_drift_bps": 71.07,
+      "avg_fill_slip_bps": 39.88
     },
     "yearly": {
       "year": "2026",
-      "trade_count": 7,
+      "trade_count": 8,
       "closed_count": 7,
-      "open_count": 0,
+      "open_count": 1,
       "win_count": 2,
       "loss_count": 5,
       "win_rate_pct": 28.6,
-      "realized_pnl_usd": 7.35,
-      "realized_pnl_pct": 2.9,
-      "open_unrealized_usd": 0,
+      "realized_pnl_usd": 7.34,
+      "realized_pnl_pct": 2.89,
+      "open_unrealized_usd": 0.0,
       "total_notional_usd": 253.85,
-      "total_fee_usd": 0.198,
-      "avg_total_slippage_bps": 126.25,
-      "avg_pre_drift_bps": 81.25,
-      "avg_fill_slip_bps": 45.0
+      "total_fee_usd": 0.2022,
+      "avg_total_slippage_bps": 110.96,
+      "avg_pre_drift_bps": 71.07,
+      "avg_fill_slip_bps": 39.88
     },
     "all_time": {
-      "trade_count": 7,
+      "trade_count": 8,
       "closed_count": 7,
-      "open_count": 0,
+      "open_count": 1,
       "win_count": 2,
       "loss_count": 5,
       "win_rate_pct": 28.6,
-      "realized_pnl_usd": 7.35,
-      "realized_pnl_pct": 2.9,
-      "open_unrealized_usd": 0,
+      "realized_pnl_usd": 7.34,
+      "realized_pnl_pct": 2.89,
+      "open_unrealized_usd": 0.0,
       "total_notional_usd": 253.85,
-      "total_fee_usd": 0.198,
-      "avg_total_slippage_bps": 126.25,
-      "avg_pre_drift_bps": 81.25,
-      "avg_fill_slip_bps": 45.0
+      "total_fee_usd": 0.2022,
+      "avg_total_slippage_bps": 110.96,
+      "avg_pre_drift_bps": 71.07,
+      "avg_fill_slip_bps": 39.88
     },
     "monthly_series": [
       {
@@ -221,11 +221,11 @@
         "month": "2026-12",
         "label": "12月",
         "is_current": true,
-        "net_pnl_usd": 7.35,
-        "trade_count": 7,
+        "net_pnl_usd": 7.34,
+        "trade_count": 8,
         "closed_count": 7,
         "win_count": 2,
-        "avg_slippage_bps": 126.25
+        "avg_slippage_bps": 110.96
       }
     ],
     "daily_equity_series": [
@@ -310,9 +310,9 @@
       },
       {
         "date": "2026-12-09",
-        "total_equity_usd": 111.01,
+        "total_equity_usd": 111.6,
         "binance_usdt": 60.97,
-        "hyperliquid_usdc": 50.04,
+        "hyperliquid_usdc": 50.63,
         "day_pnl_usd": 2.33,
         "cum_pnl_usd": 7.34,
         "trade_count": 1,
@@ -327,10 +327,10 @@
       {
         "key": "earnings",
         "label": "1/2 财报双超/双低",
-        "trade_count": 2,
+        "trade_count": 3,
         "closed_count": 2,
         "win_rate_pct": 100.0,
-        "avg_slippage_bps": 112.87,
+        "avg_slippage_bps": 76.55,
         "net_pnl_usd": 9.07
       },
       {
@@ -374,19 +374,19 @@
       {
         "key": "hyperliquid",
         "label": "Hyperliquid",
-        "trade_count": 2,
+        "trade_count": 3,
         "closed_count": 2,
         "win_rate_pct": 0.0,
-        "avg_slippage_bps": 136.85,
+        "avg_slippage_bps": 92.54,
         "net_pnl_usd": -0.63
       }
     ],
     "account_equity": {
       "binance_usdt": 60.9692,
-      "hyperliquid_usdc": 50.0428,
-      "total_usd": 111.012
+      "hyperliquid_usdc": 50.6274,
+      "total_usd": 111.5966
     },
-    "ledger_updated_utc": "2026-12-08T21:24:35.630407+00:00",
+    "ledger_updated_utc": "2026-12-08T21:36:35.713619+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -1036,6 +1036,59 @@
   },
   "trades": [
     {
+      "position_id": "GME:2026-10-31:aatp_sip:1796765760059499610:hyperliquid",
+      "event_key": "GME:2026-10-31:aatp_sip:1796765760059499610",
+      "source_db": "earnings_19443",
+      "symbol": "GME",
+      "instrument": "xyz:GME",
+      "venue": "hyperliquid",
+      "venue_label": "Hyperliquid",
+      "side": "SELL",
+      "side_zh": "做空",
+      "state": "OPEN",
+      "state_zh": "持仓中",
+      "signal_key": "earnings",
+      "signal_bucket": "earnings",
+      "signal_label": "1/2 财报双超/双低",
+      "opened_utc": "2026-12-08T21:36:15.501485+00:00",
+      "opened_bj": "12-09 05:36:15",
+      "opened_date_bj": "2026-12-09",
+      "closed_utc": "",
+      "closed_bj": "",
+      "month_key": "2026-12",
+      "year_key": "2026",
+      "quantity": "1.84",
+      "notional_usd": 46.41,
+      "pre_signal_anchor_px": 25.588,
+      "arrival_mid_px": 25.5885,
+      "entry_px": 25.222,
+      "exit_px": null,
+      "pre_signal_drift_bps": -0.2,
+      "fill_vs_arrival_mid_bps": 4.1,
+      "total_slippage_bps": 3.91,
+      "slippage_basis": "full",
+      "arrival_spread_bps": 8.21,
+      "gateway_rtt_ms": 522.8,
+      "us_to_signal_ms": 7.3,
+      "hold_duration_s": null,
+      "exit_reason": "",
+      "exit_reason_zh": "持仓监控中",
+      "mfe_pct": 2.21,
+      "mae_pct": 0.0,
+      "gross_pnl_pct": 0.0,
+      "fee_pct": 0.0,
+      "fee_usd": 0.0,
+      "net_pnl_pct": 0.0,
+      "net_pnl_usd": 0.0,
+      "realized_partial_pnl_usd": 0.0,
+      "hard_sl_pct": -2.0,
+      "news_source": {
+        "link_kind": "pending_filing",
+        "status": "pending_filing",
+        "label": "SEC 公告待挂网"
+      }
+    },
+    {
       "position_id": "SNPS:2026-10-31:aatp_sip:1796763901087191380:binance",
       "event_key": "SNPS:2026-10-31:aatp_sip:1796763901087191380",
       "source_db": "earnings_19443",
@@ -1096,9 +1149,14 @@
         "deepseek_ms": null
       },
       "news_source": {
-        "link_kind": "pending_filing",
-        "status": "pending_filing",
-        "label": "SEC 公告待挂网"
+        "link_kind": "direct",
+        "status": "resolved",
+        "label": "原始财报公告 (SEC 8-K EX-99.1)",
+        "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275dex991.htm",
+        "headline": "INVESTOR CONTACT : Tushar Jain",
+        "wire": "sec_edgar",
+        "filing_date": "2026-12-08",
+        "body_ref": "nb_65c0c9ba21"
       }
     },
     {
@@ -1509,12 +1567,64 @@
     }
   ],
   "news_bodies": {
+    "nb_65c0c9ba21": "PRESS RELEASE\nINVESTOR CONTACT :\nTushar Jain\nSynopsys, Inc.\n650-584-4289\nSynopsys-ir@synopsys.com\nEDITORIAL CONTACT :\nCara Walker\nSynopsys, Inc.\n650-584-5000\ncorp-pr@synopsys.com\nSynopsys Posts Financial Results for Fourth Quarter and Fiscal Year 2026\nResults Summary\n•   Outstanding finish with record fourth-quarter revenue of $2.612 billion and record full-year 2026 revenue of $9.774 billion, exceeding high-end of guidance.\n•   Exiting fiscal year 2026 with record backlog of approximately $14 billion up more than $3 billion quarter over quarter, reflecting portfolio strength and durable customer demand.\n•   Expecting a strong first quarter with revenue of $2.850 billion at the midpoint, up approximately 18% year-over-year (YoY); expecting fiscal year 2027 revenue of $11.150 billion at the midpoint, consistent with guidance provided at Investor Day.\nSUNNYVALE, Calif. – December 08, 2026 – Synopsys, Inc . (Nasdaq: SNPS ) today reported results for its fourth quarter and fiscal year 2026. Revenue for the fourth quarter of fiscal year 2026 was $2.612 billion, compared to $2.255 billion for the fourth quarter of fiscal year 2025. Revenue for fiscal year 2026 was $9.774 billion, an increase of approximately 39% from $7.054 billion in fiscal year 2025. Ansys contributed $3.030 billion in revenue for fiscal year 2026.\n“We achieved a record year while positioning Synopsys to capitalize on the AI transformation of engineering. Fiscal 2026 marked the emergence of a new Synopsys, with a differentiated silicon-to-systems portfolio built for this next era of engineering,” said Sassine Ghazi, president and CEO of Synopsys. “AI is accelerating demand for compute, expanding our silicon IP opportunity, and driving greater adoption of simulation and our ground-truth engines. These dynamics reinforce our confidence in Synopsys’ growth strategy and we’re entering fiscal 2027 from a position of strength.”\n“Strong execution and continued AI-driven demand across the business drove fourth-quarter revenue, non-GAAP operating margin and non-GAAP EPS above our expectations,” said Shelagh Glaser, CFO of Synopsys. “Record backlog of approximately $14 billion, up more than $3 billion sequentially, shows our momentum and reinforces our confidence in achieving our growth targets.”\nGAAP Results\nOn a U.S. generally accepted accounting principles (GAAP) basis, net income for the fourth quarter of fiscal year 2026 was $162.0 million, or $0.84 per diluted share, compared to $448.7 million,...",
     "nb_bd957ff6e4": "IonQ announced a three-year strategic investment agreement with Notch Compute, a company based in Lehi, Utah. The partnership includes the purchase of IonQ's quantum technologies, specifically a full-system Tempo quantum computer featuring 100 physical qubits, which is scheduled for on-premises installation at a Notch facility in the second half of 2027. In addition to the hardware, the agreement covers training programs for enterprise, academic, and government users, as well as funding for summer PhD internships and one-year fellowships for early-career researchers. Notch users are granted immediate access to development through IonQ's quantum cloud. IonQ will also provide quantum key distribution, key management systems, and a precision atomic clock as part of the deployment.",
     "nb_4b63c3c987": "Applied Digital Announces Proposed Offering of $1.49 Billion of Senior Secured Notes to Fund\na data center at Delta Forge 1\nDALLAS, December 7, 2026 (GLOBE NEWSWIRE) — Applied Digital Corporation (NASDAQ: APLD) (“Applied Digital” or the “Company”), a U.S. based AI data center infrastructure company specializing in the design, development, ownership and operation of large-scale, purpose-built campuses serving hyperscale off-takers under long-term contracts, today announced that its subsidiary, APLD ComputeCo 4 LLC (“APLD ComputeCo 4”), intends to offer, subject to market conditions and other factors, $1.49 billion aggregate principal amount of senior secured notes due 2031 (the “Notes”), in a private offering to persons reasonably believed to be qualified institutional buyers in reliance on Rule 144A under the Securities Act of 1933, as amended (the “Securities Act”), and outside the United States to non-U.S. persons in reliance on Regulation S under the Securities Act.\nAPLD ComputeCo 4 intends to use the net proceeds from the offering to (i) fund the development and construction of a 150 MW (critical IT load) data center building (the “Facility”) at Delta Forge 1, Applied Digital’s AI Factory campus in Boyce, Louisiana, (ii) repay in full the aggregate principal balance, if any, plus any accrued interest under the secured bridge loan facility entered into on November 20, 2026, (iii) fund the Project Accounts, including but not limited to the Debt Service Reserve Account, each as defined in the indenture governing the Notes and in accordance with the provisions thereof, and (iv) pay related fees and expenses, including transaction expenses.\nThe Notes will be fully and unconditionally guaranteed by the following subsidiaries of APLD ComputeCo 4: APLD AEX-01 HoldCo LLC, APLD AEX-01 LLC and APLD AEX-01 LandCo LLC (collectively, the “Subsidiary Guarantors”). The Notes and related guarantees will be secured by first-priority liens on (i) substantially all assets of APLD ComputeCo 4 and the Subsidiary Guarantors, other than certain excluded property, and (ii) all equity interests of APLD ComputeCo 4 held by APLD AEX Holdings LLC, a Delaware limited liability company and the direct parent company of APLD ComputeCo 4.\nApplied Digital will provide a customary completion guarantee with respect to the construction and completion of the Facility, under which it will fund APLD ComputeCo 4 as necessary to ensure the timely completion of the Facility.\nThe offering is s...",
     "nb_b5df62d8ba": "CoreWeave announced the pricing of a $3.0 billion equity offering, which includes 7 million shares of Class A common stock and 43 million pre-funded warrants, both priced at $60.00 per share. Additionally, the offering includes 50 million detachable warrants exercisable at $95.00 per share. The company stated that the offering is expected to close on December 9, 2026, subject to customary closing conditions. J.P. Morgan is serving as the lead book-running manager for the transaction. The capital raised is intended to fund the company's growing infrastructure backlog.",
     "nb_eb7165def0": "UiPath Reports Third Quarter Fiscal 2027 Financial Results\nRevenue of $461 million increased 12 percent year-over-year\nARR of $1.998 billion increased 12 percent year-over-year\nGAAP operating income of $80 million and non-GAAP operating income of $133 million\nNEW YORK, NY – December 3, 2026 – UiPath, Inc. (NYSE: PATH), a leader in business orchestration and automation, today announced financial results for its third quarter fiscal 2027 ended October 31, 2026.\n\"We continued to advance our platform strategy in the third quarter, executing against our key growth pillars: business orchestration and automation technology, industry solutions, and application testing,” said Daniel Dines, UiPath Founder and Chief Executive Officer. \"As AI takes on more complex and high-stakes work, enterprises need exactness, governance, and trust, and that plays directly to UiPath's strengths. We're innovating faster than ever, and the platform we're delivering today, from process orchestration and industry solutions to Cartographer and agentic testing, is the most complete in our history. Thousands of enterprises already trust UiPath with their most critical processes, and by bringing AI agents, deterministic automation, and orchestration together, we're helping them turn AI into measurable outcomes. That positions us well for the significant long-term opportunity ahead.”\nThird Quarter Fiscal 2027 Financial Highlights\n• Revenue of $461 million increased 12 percent year-over-year.\n• ARR of $1.998 billion as of October 31, 2026 increased 12 percent year-over-year.\n• Net new ARR of $60 million.\n• Dollar based net retention rate of 108 percent.\n• GAAP gross margin was 83 percent.\n• Non-GAAP gross margin was 84 percent.\n• GAAP operating income was $80 million.\n• Non-GAAP operating income was $133 million.\n• Net cash flow from operations was $46 million.\n• Non-GAAP adjusted free cash flow was $47 million.\n• Cash, cash equivalents, and marketable securities were $1.406 billion as of October 31, 2026.\n“We are pleased with our execution in the quarter, exceeding guidance across all metrics, delivering revenue and ARR growth of 12% and expanding non-GAAP operating margin by more than 700 basis points year-over-year,” said Hitesh Ramani, UiPath Chief Financial Officer. “Our global footprint is an asset to the business, but it also exposes us to foreign exchange volatility. Our fourth quarter outlook reflects meaningful incremental foreign exchange headwinds since our last earnings call,..."
   },
   "alpaca_e2e_logs": [
+    {
+      "position_id": "GME:2026-10-31:aatp_sip:1796765760059499610:hyperliquid",
+      "symbol": "GME",
+      "side": "SELL",
+      "side_zh": "做空",
+      "venue": "hyperliquid",
+      "venue_label": "Hyperliquid",
+      "instrument": "xyz:GME",
+      "order_id": null,
+      "entry_px": 25.222,
+      "quantity": "1.84",
+      "notional_usd": 46.41,
+      "net_pnl_usd": 0.0,
+      "net_pnl_pct": 0.0,
+      "anchor_px": 25.6,
+      "trigger_px": 25.21,
+      "jump_pct": -1.52,
+      "window_dollar_vol": 240017.0,
+      "trade_count": 18,
+      "remaining_edge_bps": null,
+      "quote_age_ms": 1168.5,
+      "t0_sip_bj": "12-09 05:36:00.060",
+      "t0_sip_utc": "2026-12-08T21:36:00.060Z",
+      "t1_us_recv_bj": "12-09 05:36:00.067",
+      "t1_us_recv_utc": "2026-12-08T21:36:00.067Z",
+      "sip_lag_ms": 7.3,
+      "t2_us_send_bj": "",
+      "t2_us_send_utc": "",
+      "t2_delta_ms": null,
+      "relay_one_way_ms": null,
+      "relay_rtt_ms": null,
+      "t3_tokyo_in_bj": "12-09 05:36:00.142",
+      "t3_tokyo_in_utc": "2026-12-08T21:36:00.142Z",
+      "t3_delta_ms": 82.9,
+      "tokyo_proc_ms": null,
+      "t4_exch_fill_bj": "12-09 05:36:15.501",
+      "t4_exch_fill_utc": "2026-12-08T21:36:15.501Z",
+      "ws_order_ms": null,
+      "gateway_rtt_ms": 522.8,
+      "e2e_sip_to_fill_ms": 15442.0,
+      "t5_opened_bj": "12-09 05:36:15.501",
+      "t5_opened_utc": "2026-12-08T21:36:15.501Z",
+      "e2e_sip_to_opened_ms": 15442.0,
+      "t6_us_ack_bj": "",
+      "t6_us_ack_utc": "",
+      "e2e_sip_to_us_ack_ms": null,
+      "session_lag_p50_ms": null,
+      "session_lag_p95_ms": null,
+      "session_trades_seen": null,
+      "session_trades_accepted": null
+    },
     {
       "position_id": "SNPS:2026-10-31:aatp_sip:1796763901087191380:binance",
       "symbol": "SNPS",
@@ -1561,10 +1671,10 @@
       "t6_us_ack_bj": "12-09 05:05:01.261",
       "t6_us_ack_utc": "2026-12-08T21:05:01.261Z",
       "e2e_sip_to_us_ack_ms": 174.1,
-      "session_lag_p50_ms": 7.32,
-      "session_lag_p95_ms": 652.33,
-      "session_trades_seen": 50608,
-      "session_trades_accepted": 18819
+      "session_lag_p50_ms": 7.31,
+      "session_lag_p95_ms": 647.52,
+      "session_trades_seen": 51828,
+      "session_trades_accepted": 19171
     },
     {
       "position_id": "PATH:2026-10-31:aatp_sip:1796332200029764912:binance",

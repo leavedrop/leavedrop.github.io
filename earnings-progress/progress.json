@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-08T16:27:07+08:00",
+  "generated_at_beijing": "2026-12-08T16:37:01+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -11,7 +11,7 @@
       "halted": false,
       "reason": "",
       "deadline_utc": "2026-12-10T19:00:00+00:00",
-      "remaining_hours": 58.55,
+      "remaining_hours": 58.38,
       "sentinel_present": false
     },
     "ai_configured": true,
@@ -27,19 +27,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-08 16:13"
+        "heartbeat_bj": "12-08 16:33"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-08 16:13"
+        "heartbeat_bj": "12-08 16:28"
       },
       {
         "name": "公告突发",
         "mode": "live",
-        "universe": 167,
-        "heartbeat_bj": "12-08 16:22"
+        "universe": 168,
+        "heartbeat_bj": "12-08 16:34"
       }
     ]
   },
@@ -363,7 +363,7 @@
       "hyperliquid_usdc": 50.0428,
       "total_usd": 108.6776
     },
-    "ledger_updated_utc": "2026-12-08T08:24:01.705661+00:00",
+    "ledger_updated_utc": "2026-12-08T08:36:01.797565+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -1071,6 +1071,15 @@
         "degraded": false,
         "total_ms": 1949.9,
         "deepseek_ms": 1421.5
+      },
+      "news_source": {
+        "link_kind": "direct",
+        "status": "resolved",
+        "label": "原始新闻稿 (BusinessWire / Moomoo)",
+        "url": "https://www.moomoo.com/news/post/1006892922/ionq-wins-utah-deal-as-notch-compute-commits-to-tempo",
+        "headline": "IonQ and Notch Compute Sign a Multi-Year, Multi-Product Agreement to Bring Quantum Computing, Networking, and Sensing to Utah",
+        "wire": "businesswire",
+        "body_excerpt": "IonQ announced a three-year strategic investment agreement with Notch Compute, a company based in Lehi, Utah. The partnership includes the purchase of IonQ's quantum technologies, specifically a full-system Tempo quantum computer featuring 100 physical qubits, which is scheduled for on-premises installation at a Notch facility in the second half of 2027. In addition to the hardware, the agreement covers training programs for enterprise, academic, and government users, as well as funding for summer PhD internships and one-year fellowships for early-career researchers. Notch users are granted immediate access to development through IonQ's quantum cloud. IonQ will also provide quantum key distribution, key management systems, and a precision atomic clock as part of the deployment."
       }
     },
     {
@@ -1131,6 +1140,15 @@
         "degraded": false,
         "total_ms": 1949.9,
         "deepseek_ms": 1421.5
+      },
+      "news_source": {
+        "link_kind": "direct",
+        "status": "resolved",
+        "label": "原始新闻稿 (BusinessWire / Moomoo)",
+        "url": "https://www.moomoo.com/news/post/1006892922/ionq-wins-utah-deal-as-notch-compute-commits-to-tempo",
+        "headline": "IonQ and Notch Compute Sign a Multi-Year, Multi-Product Agreement to Bring Quantum Computing, Networking, and Sensing to Utah",
+        "wire": "businesswire",
+        "body_excerpt": "IonQ announced a three-year strategic investment agreement with Notch Compute, a company based in Lehi, Utah. The partnership includes the purchase of IonQ's quantum technologies, specifically a full-system Tempo quantum computer featuring 100 physical qubits, which is scheduled for on-premises installation at a Notch facility in the second half of 2027. In addition to the hardware, the agreement covers training programs for enterprise, academic, and government users, as well as funding for summer PhD internships and one-year fellowships for early-career researchers. Notch users are granted immediate access to development through IonQ's quantum cloud. IonQ will also provide quantum key distribution, key management systems, and a precision atomic clock as part of the deployment."
       }
     },
     {
@@ -1191,6 +1209,15 @@
         "degraded": false,
         "total_ms": 24249.4,
         "deepseek_ms": 1170.8
+      },
+      "news_source": {
+        "link_kind": "direct",
+        "status": "resolved",
+        "label": "原始新闻稿 (GlobeNewswire / Nasdaq)",
+        "url": "https://www.nasdaq.com/articles/applied-digital-announces-proposed-offering-149-billion-senior-secured-notes-fund-data",
+        "headline": "Applied Digital Announces Proposed Offering of $1.49 Billion of Senior Secured Notes to Fund a data center at Delta Forge 1",
+        "wire": "globenewswire",
+        "body_excerpt": "Applied Digital Corporation has announced that its subsidiary, APLD ComputeCo 4 LLC, plans to conduct a private offering of $1.49 billion in senior secured notes due 2031. The company intends to use the net proceeds to fund the development and construction of a 150 MW critical IT load data center at its Delta Forge 1 AI Factory campus in Boyce, Louisiana. Additionally, the funds will be used to repay in full the principal and accrued interest on a secured bridge loan facility entered into on November 20, 2026, as well as to fund project accounts and cover transaction fees. The notes will be guaranteed by certain subsidiaries and secured by first-priority liens on substantially all assets of the issuer and guarantors, with Applied Digital providing a completion guarantee for the facility construction."
       }
     },
     {
@@ -1252,6 +1279,15 @@
         "degraded": false,
         "total_ms": 5339.1,
         "deepseek_ms": 1117.2
+      },
+      "news_source": {
+        "link_kind": "direct",
+        "status": "resolved",
+        "label": "原始新闻稿 (BusinessWire)",
+        "url": "https://www.businesswire.com/news/home/20261207654119/en/CoreWeave-Announces-the-Pricing-of-a-%243.0-Billion-Equity-Offering",
+        "headline": "CoreWeave Announces the Pricing of a $3.0 Billion Equity Offering",
+        "wire": "businesswire",
+        "body_excerpt": "CoreWeave announced the pricing of a $3.0 billion equity offering, which includes 7 million shares of Class A common stock and 43 million pre-funded warrants, both priced at $60.00 per share. Additionally, the offering includes 50 million detachable warrants exercisable at $95.00 per share. The company stated that the offering is expected to close on December 9, 2026, subject to customary closing conditions. J.P. Morgan is serving as the lead book-running manager for the transaction. The capital raised is intended to fund the company's growing infrastructure backlog."
       }
     },
     {
@@ -1312,6 +1348,15 @@
         "degraded": false,
         "total_ms": 5339.1,
         "deepseek_ms": 1117.2
+      },
+      "news_source": {
+        "link_kind": "direct",
+        "status": "resolved",
+        "label": "原始新闻稿 (BusinessWire)",
+        "url": "https://www.businesswire.com/news/home/20261207654119/en/CoreWeave-Announces-the-Pricing-of-a-%243.0-Billion-Equity-Offering",
+        "headline": "CoreWeave Announces the Pricing of a $3.0 Billion Equity Offering",
+        "wire": "businesswire",
+        "body_excerpt": "CoreWeave announced the pricing of a $3.0 billion equity offering, which includes 7 million shares of Class A common stock and 43 million pre-funded warrants, both priced at $60.00 per share. Additionally, the offering includes 50 million detachable warrants exercisable at $95.00 per share. The company stated that the offering is expected to close on December 9, 2026, subject to customary closing conditions. J.P. Morgan is serving as the lead book-running manager for the transaction. The capital raised is intended to fund the company's growing infrastructure backlog."
       }
     },
     {
@@ -1360,7 +1405,17 @@
       "net_pnl_pct": 13.54,
       "net_pnl_usd": 6.7327,
       "realized_partial_pnl_usd": 0.0,
-      "hard_sl_pct": -2.0
+      "hard_sl_pct": -2.0,
+      "news_source": {
+        "link_kind": "direct",
+        "status": "resolved",
+        "label": "原始财报公告 (SEC 8-K EX-99.1)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1734722/000173472226000053/path-20261031xex991.htm",
+        "headline": "UiPath Reports Third Quarter Fiscal 2027 Financial Results",
+        "wire": "sec_edgar",
+        "filing_date": "2026-12-03",
+        "body_excerpt": "UiPath Reports Third Quarter Fiscal 2027 Financial Results\nRevenue of $461 million increased 12 percent year-over-year\nARR of $1.998 billion increased 12 percent year-over-year\nGAAP operating income of $80 million and non-GAAP operating income of $133 million\nNEW YORK, NY – December 3, 2026 – UiPath, Inc. (NYSE: PATH), a leader in business orchestration and automation, today announced financial results for its third quarter fiscal 2027 ended October 31, 2026.\n\"We continued to advance our platform strategy in the third quarter, executing against our key growth pillars: business orchestration and automation technology, industry solutions, and application testing,” said Daniel Dines, UiPath Founder and Chief Executive Officer. \"As AI takes on more complex and high-stakes work, enterprises need exactness, governance, and trust, and that plays directly to UiPath's strengths. We're innovating faster than ever, and the platform we're delivering today, from process orchestration and industry solutions to Cartographer and agentic testing, is the most complete in our history. Thousands of enterprises already trust UiPath with their most critical processes, and by bringing AI agents, deterministic automation, and orchestration together, we're helping them turn AI into measurable outcomes. That positions us well for the significant long-term opportunity ahead.”\nThird Quarter Fiscal 2027 Financial Highlights\n• Revenue of $461 million increased 12 percent year-over-year.\n• ARR of $1.998 billion as of October 31, 2026 increased 12 percent year-over-year.\n• Net new ARR of $60 million.\n• Dollar based net retention rate of 108 percent.\n• GAAP gross margin was 83 percent.\n• Non-GAAP gross margin was 84 percent.\n• GAAP operating income was $80 million.\n• Non-GAAP operating income was $133 million.\n• Net cash flow from operations was $46 million.\n• Non-GAAP adjusted free cash flow was $47 million.\n• Cash, cash equivalents, and marketable securities were $1.406 billion as of October 31, 2026.\n“We are pleased with our execution in the quarter, exceeding guidance across all metrics, delivering revenue and ARR growth of 12% and expanding non-GAAP operating margin by more than 700 basis points year-over-year,” said Hitesh Ramani, UiPath Chief Financial Officer. “Our global footprint is an asset to the business, but it also exposes us to foreign exchange volatility. Our fourth quarter outlook reflects meaningful incremental foreign exchange headwinds since our last earnings call,..."
+      }
     }
   ],
   "alpaca_e2e_logs": [
@@ -1495,145 +1550,288 @@
     }
   },
   "trading_rules": {
-    "version": "V1.0 · 实盘冻结版",
-    "frozen_note": "本页规则已与东京实盘引擎对齐并定版固化，平时严格按规则自动执行、不随意微调参数；仅在阶段样本复盘后按需升级大版本。",
+    "version": "V1.0 · 实盘运行全规则",
+    "frozen_note": "本页参数由当前线上实盘配置实时生成。网页面板仅控制「财报主线」；「非财报主线」运行在独立隔离通道，不受面板设置覆盖。",
     "live_params": [
       {
-        "label": "财报当前杠杆",
+        "label": "财报当前杠杆（面板控制）",
         "value": "BN 1x / HL 1x（硬上限 3x）"
       },
       {
-        "label": "财报硬止损",
-        "value": "-2% 自动强平兜底"
+        "label": "财报硬止损 + 防插针",
+        "value": "-2%（0秒极端底线 -5%）"
       },
       {
         "label": "财报分仓模式",
-        "value": "动态满仓 + 多场均分"
+        "value": "自动满仓与多场均分（96%/96%）"
       },
       {
-        "label": "非财报仓位红线",
-        "value": "单笔 30%×2x · 总占用上限 80%"
+        "label": "非财报独立锁定规则",
+        "value": "单笔 30%×2x · 总上限 80% · -8%止损 / 60m到期"
       }
     ],
+    "panel_scope": {
+      "title": "实盘操作仓（网页面板）控制范围对照表",
+      "subtitle": "一眼解惑：为什么非财报单不会按面板里的 -2% / 1x / 固定美元金额执行",
+      "why_note": "实盘采用双通道严格隔离：① 您在「实盘操作仓」保存的所有设置，保存后 10 秒自动同步，且仅作用于「财报主线」；「非财报主线」（突发公告与 SEC 高管/增发）采用独立锁定的仓位、2x 杠杆与出场规则，系统禁止面板跨线覆盖。② 在财报主线内，只要「启用财报自动分仓」保持勾选，系统会自动按单场近满仓或同场多家均分下单，不会按上方手填的固定保证金金额下单。",
+      "rows": [
+        {
+          "param": "杠杆倍率",
+          "earnings": "受面板控制：当前 BN 1x / HL 1x（硬上限 3x）",
+          "non_earnings": "独立锁定 2x（与面板无关；跨进程共享账本防串改）",
+          "hot_sync": "仅对新开财报单生效"
+        },
+        {
+          "param": "开仓资金 / 分仓方式",
+          "earnings": "受面板控制：自动分仓已开（单场用 96%/96%，多场均分）；面板手填 BN $12.5/HL $25 仅在关闭自动分仓或余额读取异常时生效",
+          "non_earnings": "独立锁定：实时可用保证金 30%×2x，单仓上限 35%，非财报总占用上限 80%（无余额读数时兜底 $15×2x）",
+          "hot_sync": "仅对新开财报单生效"
+        },
+        {
+          "param": "硬止损与防插针",
+          "earnings": "受面板控制：当前 -2% + 三层抗插针保护（前 5 秒防扫损 + 1.5 秒确认，0 秒极端底线 -5% 立即强平）",
+          "non_earnings": "独立锁定：突发公告 -8%（无抗插针，触及即平）；SEC ATM -15%；Form 4 高管 -10% / 集群与百万董事 -12%",
+          "hot_sync": "已持仓财报 10 秒热更新"
+        },
+        {
+          "param": "固定止盈 / 保本 / 移动止盈",
+          "earnings": "受面板控制：止盈 关 · 保本 关 · 移动止盈 关",
+          "non_earnings": "独立锁定：突发公告不设自动止盈上限（防提前卖飞，配合 DeepSeek 精读手动止盈）",
+          "hot_sync": "已持仓财报 10 秒热更新"
+        },
+        {
+          "param": "滞涨撤退与超时平仓",
+          "earnings": "超时平仓受面板控制（当前：不限时（关闭））；财报不启用 15 分钟滞涨止损",
+          "non_earnings": "独立锁定：突发公告 15 分钟浮盈 <+0.5% 先撤、60 分钟到期清仓；SEC 按当日收盘 / T+1 / T+10 收盘平",
+          "hot_sync": "财报超时 10 秒热更新（带固定收盘时间单除外）"
+        },
+        {
+          "param": "滑点上限与防接飞刀",
+          "earnings": "受面板控制：BN 180bps / HL 180bps，防接飞刀反向 ≥0.5% 拒单，同公司单季首发锁开",
+          "non_earnings": "独立锁定：突发公告滑点上限 120bps、防反向 0.75%、已涨跌 >5% 不追高、30 分钟同标的冷却",
+          "hot_sync": "仅对新开财报单生效"
+        }
+      ]
+    },
     "overview_rows": [
       {
-        "track": "财报主线（最高优先）",
+        "track": "财报主线（第一优先）",
         "status": "live",
         "status_label": "实盘运行",
-        "entry": "财报窗口内美股盘口 1 秒涨跌 ≥1.5%（对比前 5 秒基准）且成交 ≥$5万（≥3 笔大单）顺势进场",
-        "exit": "-2% 硬止损兜底；不设自动天花板，开单秒推 DeepSeek 精读由您决定止盈",
-        "sizing": "单场近满仓（1x 96% / 2x 90% / 3x 85%）；多场按两所总资金均分"
+        "entry": "260 只币安/HL 可交易美股绿灯日历；盘前/盘后美股 1 秒涨跌 ≥±1.5%（对比前 5 秒基准）且成交 ≥$5万、≥3 笔连续成交即顺势进场",
+        "exit": "-2% 硬止损 + 三层抗插针（0 秒极端底线 -5%）；关闭（不设自动上限，开单秒推 DeepSeek 精读由您判断止盈）",
+        "sizing": "自动分仓已开：单场近满仓（1x 96% / 2x 90% / 3x 85%），多场跨所均分；面板控制"
       },
       {
         "track": "非财报 · 突发公告 + 盘口确认",
         "status": "live",
         "status_label": "实盘运行",
-        "entry": "71 家中大盘币股（$4B–$100B）发正规商业通稿后，30 秒内美股盘口 5 秒放量突破 1.2%–5.0%（≥$5万/5 笔）顺势进场；23/5 含夜盘",
-        "exit": "-8% 极端硬止损；15 分钟浮盈不足 +0.5% 先撤；最长拿 60 分钟自动平；开单秒推 AI 精读可提前手动止盈",
-        "sizing": "单笔可用保证金 30% × 2 倍杠杆（单笔上限 35%）；非财报总占用上限 80%"
+        "entry": "71 家 $4B–$100B 中大盘币股在 5 大正规商业通讯社发稿后武装 30 秒，美股 5 秒同向突破 ±1.2%–5.0% 且 ≥$5万/5 笔进场（23/5 含夜盘）；状态：实盘运行中（12月11日 03:00 BJ 试用到期后无替代源自动转纯影子）",
+        "exit": "-8% 硬止损（无抗插针）；持仓满 15 分钟浮盈 <+0.5% 滞涨先撤；最长拿 60 分钟到期清仓；遇财报让位可提前平",
+        "sizing": "独立锁定：单笔实时可用保证金 30%×2x（单仓上限 35%），非财报总占用上限 80%"
       },
       {
         "track": "非财报 · SEC 高管实买 / 增发空",
         "status": "live",
         "status_label": "实盘运行",
-        "entry": "直连美国 SEC 公告（排除自动定投计划），不追薄盘，统一排队次日美股开盘 09:30–09:35 ET 执行，错过不追",
-        "exit": "ATM 增发做空当日收盘平（-15% 宽止损）；高管核心实买拿 T+1 收盘，多人集群或百万美元以上买盘拿 T+10 收盘",
-        "sizing": "走非财报独立通道，受总仓位 80% 与财报优先权约束"
+        "entry": "100% 免费直连美国 SEC（不受 NewsWare 到期影响），覆盖 167 家币股，排队至次日美股开盘 09:30:05–09:35:00 ET 执行，过窗作废绝不追薄盘",
+        "exit": "ATM 增发做空当日收盘平（15:55 ET / 半日市 12:55 ET，-15% 止损）；Form 4 核心高管 T+1（-10%）、集群或百万董事 T+10（-12%）",
+        "sizing": "独立锁定：走非财报动态资金池（30%×2x，总上限 80%），受财报优先权约束"
       },
       {
-        "track": "公司回购 / 极端肥尾爆发",
+        "track": "公司回购 / 8-K 重大事件 / 极端脉冲",
         "status": "shadow",
         "status_label": "仅模拟观察",
-        "entry": "回购观察净新增 ≥3% 市值；极端肥尾观察盘前/盘后 30 秒暴动 ≥8% 且成交 ≥$100万 的黑马行情（2 周验证）",
-        "exit": "仅记模拟账本供复盘胜率，绝不动用真实资金、不发实盘委托",
+        "entry": "回购观察净新增 ≥3% 市值；8-K/6-K 重大公告归档；极端脉冲观察盘前/盘后 30 秒涨跌 8%–30% 且成交 ≥$100万（≥40 笔、含超千亿大盘股）",
+        "exit": "仅记模拟账本供策略验证与复盘，严禁动用真实资金、不下任何实盘委托",
         "sizing": "0 实盘资金占用"
       }
     ],
     "cards": [
       {
-        "kicker": "规则 01 · 财报主线（第一优先）",
-        "title": "财报怎么开单、怎么防踩坑、谁管止盈？",
-        "badge": "实盘主线",
+        "kicker": "维度 01 · 怎么开仓",
+        "title": "财报、突发公告、SEC 与纯观察分别如何触发？",
+        "badge": "触发条件",
         "tone": "live",
         "items": [
           {
-            "lead": "看盘口真金白银，不猜新闻字面：",
-            "text": "只在目标公司财报窗口监听美股真实成交（剔除零碎散单）。1 秒内涨跌幅 ≥1.5%（对比前 5 秒基准）、成交额 ≥$5万且至少 3 笔连续成交，才顺势开多或开空。"
+            "lead": "财报主线（看美股真金白银，不猜字面）：",
+            "text": "双日历合并筛选币安与 HL 合计 260 只可交易美股。美东节点在财报窗口前 25 分钟自动开机，东京盘口提前 40 分钟让路避免抢流。盘前（美东 04:00–09:30）与盘后（美东 16:00–20:00）逐笔监听真实成交（剔除 <$2,000 零碎散单与延迟暗池单），1 秒内涨跌幅 ≥±1.5%（相对前 5 秒基准）、成交额 ≥$5万且至少 3 笔同向成交即顺势开多或开空。"
           },
           {
-            "lead": "只抢第一波，绝不二次接飞刀：",
-            "text": "每家公司当季只允许触发一次，自动封杀延迟新闻二次追单；开单前若盘口已反向波动 ≥0.5%、交易所滑点超过设定上限、或行情延迟 >150ms，一律自动放弃。"
+            "lead": "非财报 ① 突发公告 + 盘口确认（实盘）：",
+            "text": "仅覆盖 71 家 $4B–$100B 中大盘币股，只认 BusinessWire、PR Newswire、GlobeNewswire、ACCESSWIRE、Newsfile 五大正规商业通讯社。收到有效通稿后武装 30 秒（含发稿前 1.5 秒回溯防刚发即动），若 5 秒内美股顺向突破 ±1.2%–5.0%、同向成交 ≥$5万且 ≥5 笔即顺势开单；23/5 运行覆盖美股盘前、正盘、盘后与夜盘。"
           },
           {
-            "lead": "机器管止损，老板管止盈：",
-            "text": "系统每 0.25 秒盯盘，跌破 -2% 立即自动市价止损锁死最大亏损；向上不设死上限，开单秒推 Bark 通知和 DeepSeek 财报精读（含业绩拆解与止盈参考位），由您决定落袋时机。"
+            "lead": "非财报 ② SEC 高管实买与 ATM 增发空（实盘）：",
+            "text": "免费直连美国 SEC EDGAR 监听 167 家币股（独立于 NewsWare，永不受试用到期影响）。Form 4 公开市场真金白银买入（核心高管 ≥$25万、3 日内 ≥2 人且合计 ≥$10万集群、单董事 ≥$100万）做多；424B5 ATM 随市增发（稀释 0.5%–150%）做空。全部排队在次日美股正式开盘 09:30:05–09:35:00 ET 执行，错过 09:35 自动过期不追单。"
+          },
+          {
+            "lead": "纯模拟观察（0 真实下单）：",
+            "text": "「公司回购」「SEC 8-K/6-K 重大事件观察」「盘前/盘后极端肥尾爆发（30 秒 8%–30%、≥$100万、≥40 笔、大盘齐涨跌 ≤2 家熔断，含超千亿美元大盘股）」均强制处于模拟观察模式，绝不发实盘委托。"
           }
         ]
       },
       {
-        "kicker": "规则 02 · 非财报线（实盘与观察严格分开）",
-        "title": "平时没财报时，系统做哪些单、不做哪些单？",
-        "badge": "23/5 运行",
-        "tone": "info",
-        "items": [
-          {
-            "lead": "实盘 ① 突发官方公告 + 盘口二次确认：",
-            "text": "覆盖 71 家中大盘币股，只认 PRN / Business Wire 等正规商业通稿，自动屏蔽律所诉讼、研报广告和财报新闻。公告后 30 秒内美股盘口 5 秒放量突破 1.2%–5.0% 才进场；已拉飞超 5% 绝不追高。"
-          },
-          {
-            "lead": "实盘 ① 三道自动出场：",
-            "text": "-8% 极端止损兜底；持仓满 15 分钟若浮盈不到 +0.5% 说明没走出趋势、先平仓离场；最长拿 60 分钟自动清仓不过久拖，同时开单即推 DeepSeek 非财报精读便于您提前手动止盈。"
-          },
-          {
-            "lead": "实盘 ② SEC 高管实买与增发空：",
-            "text": "直连美国 SEC 官方披露，统一在次日美股正式开盘 5 分钟内进场，不碰盘前盘后薄盘；高管真金白银买入做多（禁自动定投），随市增发做空且当日收盘平仓。"
-          },
-          {
-            "lead": "纯模拟观察（不下真单）：",
-            "text": "「公司回购」与新开启两周观察的「极端肥尾盘前/盘后爆发（30 秒 ≥8% 且 ≥$100万，带大盘齐涨跌熔断）」目前只记录模拟成绩，零真实资金风险。"
-          }
-        ]
-      },
-      {
-        "kicker": "规则 03 · 资金分配与分仓铁律",
-        "title": "每笔下多少钱？多家同时发财报怎么分钱？",
-        "badge": "自动分仓",
+        "kicker": "维度 02 · 仓位怎么分配",
+        "title": "单场与多场怎么分钱？财报如何优先抢占资金？",
+        "badge": "资金与让位",
         "tone": "warn",
         "items": [
           {
-            "lead": "铁律：财报永远第一优先：",
-            "text": "财报前后自动三层避让：新闻前 30 分钟至后 1 小时暂停同标的非财报、美股盘口提前 40 分钟让路、账户资金提前 4 小时起优先预留给财报主线，绝不抢钱撞仓。"
+            "lead": "财报自动分仓（当前已开启）：",
+            "text": "同一盘前或盘后仅剩 1 家财报时，自动近满仓动用两所实时可用余额（1x 用 96% / 2x 用 90% / 3x 用 85%）。同场有 2 家及以上时，按剩余未触发家数在币安和 HL 总购买力间拉平：先给「仅币安上市」标的留足币安额度，双所标的优先走盘口更深的币安、不够平滑补 HL；单只集中度上限 55%，不足交易所最低下单额（币安 $5 / HL $10）自动合并到一侧防碎单；前面仓位平掉后释放的保证金立刻回流给本场后续公司。"
           },
           {
-            "lead": "单场只有 1 家财报 → 自动近满仓：",
-            "text": "当前盘前或盘后只有 1 家公司发财报时，系统自动动用两所可用资金打满（1x 用 96%、2x 用 90%、3x 用 85%，预留安全保证金防强平）。"
+            "lead": "财报手动固定模式（关自动分仓或兜底）：",
+            "text": "关闭自动分仓开关、为单家公司单独设过覆盖、或实时余额读取异常时，退回面板手动金额（当前 BN $12.5×1x / HL $25×1x）；HL 单票名义上限当前设为「不限（填 0，适合当前中小资金）」。"
           },
           {
-            "lead": "同一晚多家财报 → 两所自动拉平 + 平仓回流：",
-            "text": "若同一盘后有 2–4 家发财报，系统按本场还剩几家把币安和 HL 的总资金均分；优先把币安留给“只在币安上市”的票，双所都有的票优先吃更深的币安、不够自动补 HL；前面有票平仓或止损，释放的钱立刻回流给后面还没发的票。"
+            "lead": "非财报动态资金池（不受面板控制）：",
+            "text": "每笔自动取各所实时可用保证金的 30% × 2 倍杠杆（单仓保证金硬帽 35%，全部非财报在持仓保证金合计硬帽 80%；余额不可读时兜底 $15×2x = $30）。轻仓系数（≤0.5x）优先单走币安，防止 HL $10 最低门槛把轻仓意外放大。"
           },
           {
-            "lead": "非财报独立限额 + 全局杠杆封顶：",
-            "text": "非财报单笔最多用可用保证金 30% × 2 倍杠杆，全部非财报同时持仓保证金合计不超过 80%；全系统杠杆硬上限永久锁死在 3 倍以内，小额不足最低下单量自动合并防碎单。"
+            "lead": "财报绝对优先三层让位 + 杠杆防撞：",
+            "text": "① 同标的硬互斥（绝不跨通道同时持有）；② 盘口连接提前 40 分钟让路给美东财报；③ 资金优先预留：财报窗口前 95 分钟起（日内上限提前 4 小时）拦截非财报新开单，窗口前 35 分钟或财报已持仓且保证金不足时自动提前平仓非财报持仓释放保证金；双通道共享跨进程杠杆账本，确保财报（1x–3x）与非财报（2x）下单前各自校验重设杠杆互不串改。"
           }
         ]
+      },
+      {
+        "kicker": "维度 03 · 全部过滤与拒单条件",
+        "title": "什么情况坚决不开单？哪些噪音与风险自动拦截？",
+        "badge": "风控闸门",
+        "tone": "info",
+        "items": [
+          {
+            "lead": "财报日历红绿灯与执行硬闸门：",
+            "text": "非美元财报、缺 EPS/营收预期、机构分歧过大（EPS >15% 或营收 >10%）、分析师 ≤2 人、季营收 <$5000万一律标红灯不入绿灯池。发单前若美股行情延迟 >150ms、报价过期（HL >2.5 秒 / 币安 >10 秒）、HL 盘口点差 >1.0%、HL 与币安基差偏离 >1.2%、滑点超面板设定（当前 BN 180bps / HL 180bps）、已拉飞超防追高阈值（盘口 3.0% / 新闻 4.0%–6.0%）、或近 15 秒反向急走 ≥0.5% 一律拒单；端到端超 SLA（币安 >500ms / HL >600ms）直接放弃。"
+          },
+          {
+            "lead": "防重复追单锁与冷却期：",
+            "text": "财报开启单公司当季唯一首发锁（当前已开启，18 小时/当季只做最快第一波，封杀慢新闻二次追单）；备用文本通道门槛当前 1%（盘口放量主攻模式跳过该项）。非财报同标的设 30 分钟冷却期，且持仓未平前绝不重复加仓。"
+          },
+          {
+            "lead": "非财报垃圾稿过滤与危险时段避让：",
+            "text": "自动剔除律所集体诉讼广告、市场研报推广、续篇及财报关联新闻；仅限 71 家 $4B–$100B 中大盘币股；严格避开美股开盘集合竞价前后（美东 09:29–09:35）、夜盘开盘前 5 分钟（美东 21:00–21:05）及每日盘口维护期（美东 20:00–21:00）；公告后已涨跌超 5% 绝不追高；SEC Form 4 硬排除 10b5-1 自动定投及 24 小时内 8-K 干扰，ATM 排除 MSTR 与财报前后 ±3 个交易日。"
+          },
+          {
+            "lead": "NewsWare 12月11日试用到期自动保护：",
+            "text": "NewsWare 商用试用将于北京时间 2026 年 12 月 11 日 03:00 到期。到期瞬间若未配置替代商用源，非财报突发公告自动锁死为「纯影子零实盘」安全模式，绝不因断流发错单；同时财报主线（付费 Alpaca SIP）与 SEC 高管/增发（免费直连 SEC）完全不受影响继续实盘运行。"
+          }
+        ]
+      },
+      {
+        "kicker": "维度 04 · 什么时候自动平 & 止盈止损",
+        "title": "系统何时替您自动平仓？手动平仓多久同步？",
+        "badge": "0.25秒盯盘",
+        "tone": "live",
+        "items": [
+          {
+            "lead": "财报止损 + 三层抗插针防扫损（每 0.25 秒盯盘）：",
+            "text": "硬止损按面板设定（当前 -2%）执行。为防开单头 5 秒薄盘插针误扫，财报开启三层抗插针保护：① 开仓前 5 秒免误扫保护 + 持续跌破 1.5 秒才确认；② 优先看标记价与中间价，避免买一卖一瞬间空档；③ 同步比对美股正股实时价（需偏离 ≥+0.5%）与另一交易所同标的价（≥+0.3%）交叉裁判。但若瞬间暴跌触及 0 秒极端灾难底线（当前 -5%），无视 5 秒保护立刻市价强平！"
+          },
+          {
+            "lead": "财报止盈、保本、移动止盈与超时兜底：",
+            "text": "全部由操作仓控制（填 0 即关闭）：固定止盈【关闭（不设自动上限，开单秒推 DeepSeek 精读由您判断止盈）】；保本止损【关闭】；移动止盈【关闭】；超时平仓【不限时（关闭）】。默认不设自动止盈上限，开单后数秒内推送 Bark 与 DeepSeek 财报精读由您把握落袋时机。"
+          },
+          {
+            "lead": "非财报全自动出场（不受面板控制）：",
+            "text": "突发公告（23/5）设三道独立出场：① -8% 极端硬止损（不启用抗插针，触及即市价平）；② 持满 15 分钟若浮盈仍不足 +0.5% 说明无趋势延续、立刻滞涨先撤；③ 最长持有 60 分钟自动到期清仓。SEC ATM 增发做空设 -15% 宽止损并于当日收盘前（美东 15:55 / 半日市 12:55）平仓；SEC Form 4 核心高管拿至 T+1 收盘（-10% 止损），多人集群或百万美元董事拿至 T+10 收盘（-12% 止损）。"
+          },
+          {
+            "lead": "交易所手动平仓 25 秒自动同步 + 异常重试报警：",
+            "text": "您随时可在 Hyperliquid 或币安 App（直接登录或切换至实盘对应的普通邮箱子账号 → 合约 → 持仓 → 市价平仓）提前手动止盈/止损；东京每 25 秒自动核对交易所真实持仓（开仓满 25 秒后连续两次确认归零，约 25–50 秒自动记为「手动平仓同步」，停止自动止损并刷新看板盈亏）。若自动平仓遇交易所异常，按 1s/2s/4s/8s/15s 退避重试并在第 1 次与第 3 次失败时推送强提醒 Bark。"
+          }
+        ]
+      }
+    ],
+    "param_matrix": [
+      {
+        "name": "杠杆倍率",
+        "live_val": "BN 1x / HL 1x（启用：BN+HL）",
+        "default_val": "BN 1x / HL 1x（硬上限 3x）",
+        "ne_val": "独立锁定 2x",
+        "scope": "财报由面板控制；非财报独立锁定"
+      },
+      {
+        "name": "财报自动分仓开关",
+        "live_val": "已开启（单场 96%/96%，多场均分）",
+        "default_val": "开启（单场满仓 + 多场均分）",
+        "ne_val": "不适用（固定动态 30%×2x）",
+        "scope": "财报由面板控制（开启时覆盖固定美元栏）"
+      },
+      {
+        "name": "手动固定单笔保证金",
+        "live_val": "BN $12.5 / HL $25（兜底备用）",
+        "default_val": "BN $51 / HL $50",
+        "ne_val": "实时可用 30%（单仓帽 35%，总帽 80%，兜底 $15）",
+        "scope": "关闭财报自动分仓或余额异常时才启用"
+      },
+      {
+        "name": "HL 单票名义上限",
+        "live_val": "不限（填 0，适合当前中小资金）",
+        "default_val": "0（不限）",
+        "ne_val": "按 35% 单仓保证金帽控制",
+        "scope": "财报由面板控制（大资金防滑点用）"
+      },
+      {
+        "name": "硬止损（Hard SL）",
+        "live_val": "-2%（0 秒极端底线 -5%）",
+        "default_val": "-2%（0 秒极端底线 -5%）",
+        "ne_val": "突发公告 -8% / ATM -15% / Form 4 -10%~-12%",
+        "scope": "财报由面板控制且 10 秒热更新在持仓位"
+      },
+      {
+        "name": "固定止盈 / 保本 / 移动止盈",
+        "live_val": "止盈 关 · 保本 关 · 移动 关",
+        "default_val": "全部关闭（0 · 手动结合 AI 精读止盈）",
+        "ne_val": "突发公告无固定止盈上限（配合 AI 精读手动平）",
+        "scope": "财报由面板控制且 10 秒热更新在持仓位"
+      },
+      {
+        "name": "超时 / 滞涨自动平仓",
+        "live_val": "不限时（关闭）",
+        "default_val": "0（不限时）",
+        "ne_val": "突发公告 15m <+0.5% 撤 / 60m 到期；SEC 当日/T+1/T+10",
+        "scope": "财报超时由面板热更新；非财报独立锁定"
+      },
+      {
+        "name": "最大滑点与 HL 优先费",
+        "live_val": "BN 180bps / HL 180bps · HL 优先费 8bps",
+        "default_val": "BN 180bps / HL 180bps · HL 优先费 8bps",
+        "ne_val": "突发公告 120bps · SEC 180bps",
+        "scope": "财报由面板控制（HL 优先费需 Standard 模式生效）"
+      },
+      {
+        "name": "防接飞刀反向熔断",
+        "live_val": "近 15 秒反向 ≥0.5% 熔断放弃",
+        "default_val": "0.5%（15 秒反向熔断）",
+        "ne_val": "突发公告 0.75% · SEC 5.0%",
+        "scope": "财报由面板控制（仅对新仓生效）"
+      },
+      {
+        "name": "首发防重锁与文本门槛",
+        "live_val": "首发锁开 · 备用文本门槛 1%（盘口主攻跳过）",
+        "default_val": "首发锁开 · 备用文本门槛 0%",
+        "ne_val": "同标的 30 分钟冷却 + 持仓互斥",
+        "scope": "财报由面板控制（仅对新仓生效）"
       }
     ],
     "daily_workflow": [
       {
         "step": "1",
         "title": "平时免盯盘",
-        "desc": "系统按本页定版规则 24 小时自动监听、分仓与风控，规则定版后默认长期固定不随意微调。"
+        "desc": "系统按本页规则 24 小时自动监听、分仓、避让与风控；财报与非财报通道严格隔离互不串改。"
       },
       {
         "step": "2",
-        "title": "收推送判止盈",
-        "desc": "每次实盘开单秒推手机 Bark + DeepSeek 精读（同时写入「交易记录与滑点」对应明细），结合目标位决定拿还是平。"
+        "title": "收推送看原文与精读",
+        "desc": "每次实盘开单秒推 Bark + DeepSeek 精读，并在「交易记录与滑点」自动挂上原始公告/新闻稿链接与原文展开，辅助您判断止盈。"
       },
       {
         "step": "3",
-        "title": "仅大调进操作仓",
-        "desc": "只有增减账户资金、调整财报杠杆（1–3x）或开关自动止盈时，才到「实盘操作仓」保存，10 秒直达东京生效。"
+        "title": "调财报参数进操作仓",
+        "desc": "需调整财报杠杆（1–3x）、自动分仓开关或止盈止损时，进「实盘操作仓」点保存，10 秒热同步东京；随时可在交易所手动平仓，25 秒自动同步账本。"
       }
     ]
   },

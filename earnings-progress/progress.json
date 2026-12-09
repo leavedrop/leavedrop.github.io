@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T13:47:22+08:00",
+  "generated_at_beijing": "2026-12-09T13:57:54+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-09 13:41"
+        "heartbeat_bj": "12-09 13:51"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 168,
-        "heartbeat_bj": "12-09 13:36"
+        "heartbeat_bj": "12-09 13:51"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 172,
-        "heartbeat_bj": "12-09 13:45"
+        "heartbeat_bj": "12-09 13:54"
       }
     ]
   },

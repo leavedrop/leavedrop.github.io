@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T20:57:15+08:00",
+  "generated_at_beijing": "2026-12-09T21:07:16+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-09 20:52"
+        "heartbeat_bj": "12-09 21:02"
       },
       {
         "name": "美国证监会公告",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 20:53"
+        "heartbeat_bj": "12-09 21:03"
       },
       {
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 171,
-        "heartbeat_bj": "12-09 20:54"
+        "heartbeat_bj": "12-09 21:03"
       }
     ]
   },
@@ -387,7 +387,7 @@
       "hyperliquid_usdc": 52.7413,
       "total_usd": 113.7105
     },
-    "ledger_updated_utc": "2026-12-09T12:54:44.239266+00:00",
+    "ledger_updated_utc": "2026-12-09T13:06:44.357083+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -405,8 +405,8 @@
     "p2_ai_signal_count": 13,
     "t4_equity_signal_count": 5,
     "active_signal_count": 4,
-    "total_dated_items": 18,
-    "within_30d_items": 18,
+    "total_dated_items": 19,
+    "within_30d_items": 19,
     "groups": [
       {
         "id": "sig_1",
@@ -724,6 +724,22 @@
         "execution_rule": "免费直连美国证监会 · 排除提前设好的自动定投 · 核心高管拿 1 天 (-10% 止损) / 多人或百万买盘拿 10 天 (-12% 止损) · 约 8.8 次/年",
         "coverage_label": "监听 167 家美股合约 · 次日开盘执行",
         "items": [
+          {
+            "date_bj": "2026-12-09",
+            "date_label": "12月9日 周三",
+            "time_label": "22:30 执行",
+            "scheduled_at": "2026-12-09T22:30:05+08:00",
+            "symbol": "FRHC",
+            "company": "FRHC",
+            "venues": [
+              "Binance"
+            ],
+            "metric_primary": "做多（高管自购）",
+            "metric_secondary": "FORM4_DIRECTOR_1M_T10",
+            "gate_status": "green",
+            "gate_note": "待美股开盘自动下单",
+            "is_upcoming": true
+          },
           {
             "date_bj": "2026-12-01",
             "date_label": "12月1日 周二",

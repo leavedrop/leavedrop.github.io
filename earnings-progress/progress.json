@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T05:26:43+08:00",
+  "generated_at_beijing": "2026-12-10T05:37:11+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-10 05:26"
+        "heartbeat_bj": "12-10 05:36"
       },
       {
         "name": "美国证监会公告",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-10 05:25"
+        "heartbeat_bj": "12-10 05:34"
       },
       {
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 171,
-        "heartbeat_bj": "12-10 05:26"
+        "heartbeat_bj": "12-10 05:36"
       }
     ]
   },
@@ -402,7 +402,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 112.1568
     },
-    "ledger_updated_utc": "2026-12-09T21:24:49.263153+00:00",
+    "ledger_updated_utc": "2026-12-09T21:36:49.575522+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -1784,10 +1784,10 @@
       "t6_us_ack_bj": "12-10 05:15:02.377",
       "t6_us_ack_utc": "2026-12-09T21:15:02.377Z",
       "e2e_sip_to_us_ack_ms": 1565.6,
-      "session_lag_p50_ms": 6.42,
-      "session_lag_p95_ms": 60.14,
-      "session_trades_seen": 276384,
-      "session_trades_accepted": 123134
+      "session_lag_p50_ms": 6.39,
+      "session_lag_p95_ms": 35.29,
+      "session_trades_seen": 279600,
+      "session_trades_accepted": 124779
     },
     {
       "position_id": "GME:2026-10-31:aatp_sip:1796765760059499610:hyperliquid",

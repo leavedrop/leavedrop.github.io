@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T13:19:11+08:00",
+  "generated_at_beijing": "2026-12-09T13:27:25+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
-    "tokyo_online": false,
-    "tokyo_label": "东京待命（配额释放即自动上线）",
+    "tokyo_online": true,
+    "tokyo_label": "东京 :19443/:19444 在线",
     "api_expiry": {
       "halted": false,
       "reason": "",
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-09 13:01"
+        "heartbeat_bj": "12-09 13:21"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 168,
-        "heartbeat_bj": "12-09 13:06"
+        "heartbeat_bj": "12-09 13:21"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 172,
-        "heartbeat_bj": "12-09 13:08"
+        "heartbeat_bj": "12-09 13:23"
       }
     ]
   },

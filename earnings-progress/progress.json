@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T11:17:02+08:00",
+  "generated_at_beijing": "2026-12-09T11:20:22+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -21,7 +21,7 @@
       "earnings_watchlist": 164,
       "buyback_base": 167,
       "ne_universe": 168,
-      "sec_universe": 167,
+      "sec_universe": 168,
       "aatp_eligible": 67
     },
     "active_signals_count": 5,
@@ -41,14 +41,14 @@
       {
         "name": "SEC Alpha",
         "mode": "live",
-        "universe": 167,
-        "heartbeat_bj": "12-09 11:01"
+        "universe": 168,
+        "heartbeat_bj": "12-09 11:16"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 168,
-        "heartbeat_bj": "12-09 11:13"
+        "heartbeat_bj": "12-09 11:18"
       }
     ]
   },
@@ -387,7 +387,7 @@
       "hyperliquid_usdc": 52.7413,
       "total_usd": 113.7105
     },
-    "ledger_updated_utc": "2026-12-09T03:15:36.544748+00:00",
+    "ledger_updated_utc": "2026-12-09T03:18:36.594163+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -719,7 +719,7 @@
         "kind": "event_driven",
         "direction_hint": "仅观察（不下实单）",
         "execution_rule": "当前纯模拟观察不占资金 · 净新增回购≥3%市值触发记录（硬排除银行定期授权与综述）",
-        "coverage_label": "监听 167 家币股 · 模拟观察",
+        "coverage_label": "监听 168 家币股 · 模拟观察",
         "items": [
           {
             "date_bj": "2026-12-09",
@@ -746,7 +746,7 @@
         "kind": "queued_next_open",
         "direction_hint": "次日开盘做空",
         "execution_rule": "免费 SEC 直连 · 次日开盘 09:30–09:35 ET 空 · 当日收盘平 · -15% 止损 · 约11.6次/年",
-        "coverage_label": "监听 167 家币股 · 次日开盘执行",
+        "coverage_label": "监听 168 家币股 · 次日开盘执行",
         "items": []
       },
       {
@@ -758,7 +758,7 @@
         "kind": "queued_next_open",
         "direction_hint": "次日开盘做多",
         "execution_rule": "免费 SEC XML · 禁 10b5-1 · C-Suite T+1 (-10%) / 集群与$1M+ T+10 (-12%) · 约8.8次/年",
-        "coverage_label": "监听 167 家币股 · 次日开盘执行",
+        "coverage_label": "监听 168 家币股 · 次日开盘执行",
         "items": [
           {
             "date_bj": "2026-12-01",
@@ -1926,7 +1926,7 @@
         "track": "非财报 · SEC 高管实买 / 增发空",
         "status": "live",
         "status_label": "实盘运行",
-        "entry": "100% 免费直连美国 SEC（独立于 NewsWare 订阅通道），覆盖 167 家币股，排队至次日美股开盘 09:30:05–09:35:00 ET 执行，过窗作废绝不追薄盘",
+        "entry": "100% 免费直连美国 SEC（独立于 NewsWare 订阅通道），覆盖 168 家（本地基库 167 家）币股，排队至次日美股开盘 09:30:05–09:35:00 ET 执行，过窗作废绝不追薄盘",
         "exit": "ATM 增发做空当日收盘平（15:55 ET / 半日市 12:55 ET，-15% 止损）；Form 4 核心高管 T+1（-10%）、集群或百万董事 T+10（-12%）",
         "sizing": "独立锁定：走非财报动态资金池（30%×2x，总上限 80%），受财报优先权约束（跨日单提前 16 小时预留）"
       },
@@ -1956,7 +1956,7 @@
           },
           {
             "lead": "非财报 ② SEC 高管实买与 ATM 增发空（实盘）：",
-            "text": "免费直连美国 SEC EDGAR 监听 167 家币股（独立于 NewsWare 商业通稿通道）。Form 4 公开市场真金白银买入（核心高管 ≥$25万、3 日内 ≥2 人且合计 ≥$10万集群、单董事 ≥$100万）做多；424B5 ATM 随市增发（稀释 0.5%–150%）做空。全部排队在次日美股正式开盘 09:30:05–09:35:00 ET 执行，错过 09:35 自动过期不追单。"
+            "text": "免费直连美国 SEC EDGAR 监听 168 家（本地基库 167 家）币股（独立于 NewsWare 商业通稿通道）。Form 4 公开市场真金白银买入（核心高管 ≥$25万、3 日内 ≥2 人且合计 ≥$10万集群、单董事 ≥$100万）做多；424B5 ATM 随市增发（稀释 0.5%–150%）做空。全部排队在次日美股正式开盘 09:30:05–09:35:00 ET 执行，错过 09:35 自动过期不追单。"
           },
           {
             "lead": "纯模拟观察（0 真实下单）：",

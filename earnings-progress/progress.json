@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T13:01:30+08:00",
+  "generated_at_beijing": "2026-12-09T13:07:30+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
-    "tokyo_online": false,
-    "tokyo_label": "东京待命（配额释放即自动上线）",
+    "tokyo_online": true,
+    "tokyo_label": "东京 :19443/:19444 在线",
     "api_expiry": {
       "halted": false,
       "reason": "",

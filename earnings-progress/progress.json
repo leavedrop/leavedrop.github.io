@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T15:57:17+08:00",
+  "generated_at_beijing": "2026-12-09T16:08:03+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -46,7 +46,7 @@
       },
       {
         "name": "公告突发",
-        "mode": "live",
+        "mode": "stale",
         "universe": 172,
         "heartbeat_bj": "12-09 15:44"
       }

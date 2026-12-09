@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T23:56:56+08:00",
+  "generated_at_beijing": "2026-12-10T00:07:11+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-09 23:55"
+        "heartbeat_bj": "12-10 00:04"
       },
       {
         "name": "美国证监会公告",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 23:53"
+        "heartbeat_bj": "12-10 00:03"
       },
       {
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 171,
-        "heartbeat_bj": "12-09 23:56"
+        "heartbeat_bj": "12-10 00:05"
       }
     ]
   },
@@ -323,6 +323,18 @@
           "SNPS"
         ],
         "source": "live_snapshot"
+      },
+      {
+        "date": "2026-12-10",
+        "total_equity_usd": 112.22,
+        "binance_usdt": 59.48,
+        "hyperliquid_usdc": 52.74,
+        "day_pnl_usd": 0.0,
+        "cum_pnl_usd": 8.55,
+        "trade_count": 0,
+        "win_count": 0,
+        "symbols": [],
+        "source": "live_snapshot"
       }
     ],
     "by_signal": [
@@ -388,14 +400,14 @@
       "hyperliquid_usdc": 52.7413,
       "total_usd": 112.2195
     },
-    "ledger_updated_utc": "2026-12-09T15:54:45.987780+00:00",
+    "ledger_updated_utc": "2026-12-09T16:06:46.194919+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
   "signals_calendar": {
     "window_days": 30,
-    "start_date": "2026-12-09",
-    "end_date": "2027-01-08",
+    "start_date": "2026-12-10",
+    "end_date": "2027-01-09",
     "calendar_generated_at_bj": "2026-12-09 12:01:10",
     "earnings_total": 13,
     "earnings_green": 12,

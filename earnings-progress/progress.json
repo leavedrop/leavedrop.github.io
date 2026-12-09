@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T19:37:11+08:00",
+  "generated_at_beijing": "2026-12-09T19:47:13+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-09 19:33"
+        "heartbeat_bj": "12-09 19:43"
       },
       {
         "name": "美国证监会公告",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 19:32"
+        "heartbeat_bj": "12-09 19:41"
       },
       {
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 171,
-        "heartbeat_bj": "12-09 19:34"
+        "heartbeat_bj": "12-09 19:44"
       }
     ]
   },
@@ -387,7 +387,7 @@
       "hyperliquid_usdc": 52.7413,
       "total_usd": 113.7105
     },
-    "ledger_updated_utc": "2026-12-09T11:36:43.551465+00:00",
+    "ledger_updated_utc": "2026-12-09T11:45:43.620538+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },

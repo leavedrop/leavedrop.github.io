@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T05:46:57+08:00",
+  "generated_at_beijing": "2026-12-10T05:56:57+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-10 05:45"
+        "heartbeat_bj": "12-10 05:53"
       },
       {
         "name": "美国证监会公告",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-10 05:44"
+        "heartbeat_bj": "12-10 05:53"
       },
       {
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 171,
-        "heartbeat_bj": "12-10 05:45"
+        "heartbeat_bj": "12-10 05:54"
       }
     ]
   },
@@ -402,7 +402,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 112.1568
     },
-    "ledger_updated_utc": "2026-12-09T21:45:49.661086+00:00",
+    "ledger_updated_utc": "2026-12-09T21:54:49.745418+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -1107,10 +1107,14 @@
         "deepseek_ms": 2007.8
       },
       "news_source": {
-        "link_kind": "pending_filing",
-        "status": "pending_filing",
-        "label": "SEC 公告待挂网",
-        "headline": "Broadcom Inc. Announces Fourth Quarter and Fiscal Year 2026 Financial Results and Quarterly Dividend"
+        "link_kind": "direct",
+        "status": "resolved",
+        "label": "原始财报公告 (SEC 8-K EX-99)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+        "headline": "Broadcom Inc. Announces Fourth Quarter and Fiscal Year 2026 Financial Results and Quarterly Dividend",
+        "wire": "sec_edgar",
+        "filing_date": "2026-12-09",
+        "body_ref": "nb_42d7f25cc2"
       }
     },
     {
@@ -1730,6 +1734,7 @@
     }
   ],
   "news_bodies": {
+    "nb_42d7f25cc2": "Broadcom Inc. Announces Fourth Quarter and Fiscal Year 2026 Financial Results and Quarterly Dividend\n• Revenue of $35.4 billion for the fourth quarter, up 97 percent from the prior year period\n• GAAP operating income of $19.4 billion for the fourth quarter; Non-GAAP operating income of $23.6 billion for the fourth quarter\n• GAAP diluted EPS of $3.22 for the fourth quarter; Non-GAAP diluted EPS of $3.91 for the fourth quarter\n• Cash from operations of $14.3 billion for the fourth quarter, less capital expenditures of $0.9 billion, resulted in $13.3 billion of free cash flow, or 38 percent of revenue\n• Quarterly common stock dividend increased by 11 percent from the prior quarter to $0.72 per share\n• First quarter fiscal year 2027 revenue guidance of approximately $38.7 billion, an increase of 100 percent from the prior year period\n• First quarter fiscal year 2027 Non-GAAP operating income guidance of approximately 66 percent of projected revenue (1)\nPALO ALTO, Calif. – December 9, 2026 – Broadcom Inc. (Nasdaq: AVGO), a global technology leader that designs, develops and supplies semiconductor and infrastructure software solutions, today reported financial results for its fourth quarter and fiscal year ended November 1, 2026, provided guidance for its first quarter of fiscal year 2027 and announced its quarterly dividend.\n“The fundamentals of our AI business continue to be strong. In Q4, AI semiconductor revenue of $22.3 billion increased 245% year-over-year,” said Hock Tan, President and CEO of Broadcom Inc. “The robust growth continues in Q1 2027, and we expect AI semiconductor revenue of $26.0 billion.”\n“Broadcom achieved record revenue and operating profit in Q4. Consolidated revenue grew 97% year-over-year to $35.4 billion, and non-GAAP EPS grew 100% year-over-year to $3.91,” said Amie Thuener, CFO of Broadcom Inc. “We expect Q1 2027 consolidated revenue of $38.7 billion, an increase of 100% year-over-year, and we expect to maintain our non-GAAP operating margin at 66%.”\n________________________________\n(1) The Company is not readily able to provide a reconciliation of projected non-GAAP financial measures presented to the relevant projected GAAP measures without unreasonable effort.\nFourth Quarter Fiscal Year 2026 Financial Highlights\nGAAP Non-GAAP\n(Dollars in millions, except per share data) Q4 26 Q4 25 Change Q4 26 Q4 25 Change\nRevenue $ 35,442  $ 18,015  +97 % $ 35,442  $ 18,015  +97 %\nOperating income $ 19,436  $ 7,508  +159 % $ 23,551  $ 11,921...",
     "nb_cd79b4f074": "GameStop Discloses Third Quarter 2026 Results\nGRAPEVINE, Texas, December 8, 2026 (BUSINESS WIRE) — GameStop Corp. (NYSE: GME) (“GameStop” or the “Company”) today released financial results for the third quarter ended October 31, 2026.\nTHIRD QUARTER HIGHLIGHTS\n• Operating income rose to a third-quarter record of $163.7 million from $41.3 million a year earlier. Gross profit rose $ 68.8 million as sales shifted towards higher-margin products. Selling, general and administrative expenses fell $ 42.2 million, or 19.1%. Operating margin increased to 21.9% from 5.0% .\n• Net sales fell 9.1% year over year to $746.0 million, primarily reflecting planned store closures and the sale of the French business.\n• European sales were zero, compared with $93.8 million a year earlier. U.S. net sales grew 3.7% to $639.6 million .\n• Collectibles sales rose 47% to $376.6 million and accounted for just over half of net sales.\n• GAAP net income fell to $33.3 million from $77.1 million a year earlier as higher income tax expense offset the increase in pretax income. Items outside operating income included a $ 430.5 million loss on the convertible note exchange, which generated no net tax benefit, and a $ 330.7 million unrealized gain on shares of eBay Inc. (“eBay”).\n◦ Adjusted net income rose to $175.3 million from $139.3 million a year earlier. See Schedule II.\n• As of October 31, 2026, GameStop held $5.2 billion in cash, cash equivalents and short-term debt securities, plus $5.3 billion in eBay common stock ( 43.4 million shares).\nNON-GAAP MEASURES AND OTHER METRICS\nAs a supplement to the Company’s financial results presented in accordance with U.S. generally accepted accounting principles (\"GAAP\"), GameStop may use certain non-GAAP measures, such as adjusted SG&A expenses, adjusted operating income (loss), adjusted net income (loss), adjusted net income (loss) per share, adjusted EBITDA and free cash flow. The Company believes these non-GAAP financial measures provide useful information to investors in evaluating the Company’s core operating performance. Schedule II and Schedule III demonstrate the adjustments used for each performance measure. For example, GameStop deducts dividend income from its equity investment when calculating adjusted EBITDA and retains that income when calculating adjusted net income. Free cash flow is net cash provided by (used in) operating activities less capital expenditures, which are investing cash flows, and measures cash remaining after thos...",
     "nb_65c0c9ba21": "PRESS RELEASE\nINVESTOR CONTACT :\nTushar Jain\nSynopsys, Inc.\n650-584-4289\nSynopsys-ir@synopsys.com\nEDITORIAL CONTACT :\nCara Walker\nSynopsys, Inc.\n650-584-5000\ncorp-pr@synopsys.com\nSynopsys Posts Financial Results for Fourth Quarter and Fiscal Year 2026\nResults Summary\n•   Outstanding finish with record fourth-quarter revenue of $2.612 billion and record full-year 2026 revenue of $9.774 billion, exceeding high-end of guidance.\n•   Exiting fiscal year 2026 with record backlog of approximately $14 billion up more than $3 billion quarter over quarter, reflecting portfolio strength and durable customer demand.\n•   Expecting a strong first quarter with revenue of $2.850 billion at the midpoint, up approximately 18% year-over-year (YoY); expecting fiscal year 2027 revenue of $11.150 billion at the midpoint, consistent with guidance provided at Investor Day.\nSUNNYVALE, Calif. – December 08, 2026 – Synopsys, Inc . (Nasdaq: SNPS ) today reported results for its fourth quarter and fiscal year 2026. Revenue for the fourth quarter of fiscal year 2026 was $2.612 billion, compared to $2.255 billion for the fourth quarter of fiscal year 2025. Revenue for fiscal year 2026 was $9.774 billion, an increase of approximately 39% from $7.054 billion in fiscal year 2025. Ansys contributed $3.030 billion in revenue for fiscal year 2026.\n“We achieved a record year while positioning Synopsys to capitalize on the AI transformation of engineering. Fiscal 2026 marked the emergence of a new Synopsys, with a differentiated silicon-to-systems portfolio built for this next era of engineering,” said Sassine Ghazi, president and CEO of Synopsys. “AI is accelerating demand for compute, expanding our silicon IP opportunity, and driving greater adoption of simulation and our ground-truth engines. These dynamics reinforce our confidence in Synopsys’ growth strategy and we’re entering fiscal 2027 from a position of strength.”\n“Strong execution and continued AI-driven demand across the business drove fourth-quarter revenue, non-GAAP operating margin and non-GAAP EPS above our expectations,” said Shelagh Glaser, CFO of Synopsys. “Record backlog of approximately $14 billion, up more than $3 billion sequentially, shows our momentum and reinforces our confidence in achieving our growth targets.”\nGAAP Results\nOn a U.S. generally accepted accounting principles (GAAP) basis, net income for the fourth quarter of fiscal year 2026 was $162.0 million, or $0.84 per diluted share, compared to $448.7 million,...",
     "nb_bd957ff6e4": "IonQ announced a three-year strategic investment agreement with Notch Compute, a company based in Lehi, Utah. The partnership includes the purchase of IonQ's quantum technologies, specifically a full-system Tempo quantum computer featuring 100 physical qubits, which is scheduled for on-premises installation at a Notch facility in the second half of 2027. In addition to the hardware, the agreement covers training programs for enterprise, academic, and government users, as well as funding for summer PhD internships and one-year fellowships for early-career researchers. Notch users are granted immediate access to development through IonQ's quantum cloud. IonQ will also provide quantum key distribution, key management systems, and a precision atomic clock as part of the deployment.",

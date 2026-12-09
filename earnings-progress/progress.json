@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T11:57:00+08:00",
+  "generated_at_beijing": "2026-12-09T12:07:14+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -17,8 +17,8 @@
     "ai_configured": true,
     "ne_exec_mode": "aatp_only",
     "universe_counts": {
-      "calendar_union": 260,
-      "earnings_watchlist": 164,
+      "calendar_union": 265,
+      "earnings_watchlist": 165,
       "buyback_base": 167,
       "ne_universe": 167,
       "sec_universe": 167,
@@ -29,26 +29,26 @@
       {
         "name": "财报主线",
         "mode": "live",
-        "universe": 164,
+        "universe": 165,
         "heartbeat_bj": "按财报窗自动拉起（Alpaca SIP）"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-09 11:53"
+        "heartbeat_bj": "12-09 11:57"
       },
       {
         "name": "SEC Alpha",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 11:53"
+        "heartbeat_bj": "12-09 11:57"
       },
       {
         "name": "公告突发",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 11:53"
+        "heartbeat_bj": "12-09 12:01"
       }
     ]
   },
@@ -387,7 +387,7 @@
       "hyperliquid_usdc": 52.7413,
       "total_usd": 113.7105
     },
-    "ledger_updated_utc": "2026-12-09T03:55:17.721578+00:00",
+    "ledger_updated_utc": "2026-12-09T04:04:23.307409+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -395,17 +395,18 @@
     "window_days": 30,
     "start_date": "2026-12-09",
     "end_date": "2027-01-08",
-    "calendar_generated_at_bj": "2026-12-08 18:17:20",
-    "earnings_total": 15,
-    "earnings_green": 13,
-    "earnings_red": 2,
+    "calendar_generated_at_bj": "2026-12-09 12:01:10",
+    "earnings_total": 13,
+    "earnings_green": 12,
+    "earnings_red": 1,
     "total_winning_signals": 23,
-    "live_signal_count": 5,
+    "live_signal_count": 4,
+    "shadow_signal_count": 1,
     "p2_ai_signal_count": 13,
     "t4_equity_signal_count": 5,
-    "active_signal_count": 5,
-    "total_dated_items": 20,
-    "within_30d_items": 20,
+    "active_signal_count": 4,
+    "total_dated_items": 18,
+    "within_30d_items": 18,
     "groups": [
       {
         "id": "sig_1",
@@ -416,45 +417,8 @@
         "kind": "scheduled_30d",
         "direction_hint": "放量上破做多 · 放量下破做空",
         "execution_rule": "美股盘口毫秒逐笔放量突破主攻 · 单场满仓/多场均分 · -2%硬止损 + 秒推DeepSeek精读辅助止盈",
-        "coverage_label": "未来30日 15 家（13 绿灯就绪）",
+        "coverage_label": "未来30日 13 家（12 绿灯就绪）",
         "items": [
-          {
-            "date_bj": "2026-12-09",
-            "date_label": "12月9日 周三",
-            "time_label": "05:00后",
-            "et_label": "美东 12/08 盘后",
-            "scheduled_at": "2026-12-09T05:05:00+08:00",
-            "symbol": "GME",
-            "company": "游戏驿站 (GameStop)",
-            "quarter_label": "FY2027 Q3",
-            "venues": [
-              "Binance",
-              "Hyperliquid"
-            ],
-            "metric_primary": "EPS 0.29~0.37",
-            "metric_secondary": "营收 $7.72亿",
-            "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
-          },
-          {
-            "date_bj": "2026-12-09",
-            "date_label": "12月9日 周三",
-            "time_label": "05:00后",
-            "et_label": "美东 12/08 盘后",
-            "scheduled_at": "2026-12-09T05:05:00+08:00",
-            "symbol": "SNPS",
-            "company": "新思科技 (Synopsys)",
-            "quarter_label": "FY2026 Q4",
-            "venues": [
-              "Binance"
-            ],
-            "metric_primary": "EPS 4.12~4.13",
-            "metric_secondary": "营收 $25.61亿",
-            "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
-          },
           {
             "date_bj": "2026-12-10",
             "date_label": "12月10日 周四",
@@ -506,7 +470,7 @@
               "Hyperliquid"
             ],
             "metric_primary": "EPS 2.08",
-            "metric_secondary": "营收 $17.60亿",
+            "metric_secondary": "营收 $17.59亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -524,28 +488,10 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 4.91~4.94",
-            "metric_secondary": "营收 $748.20亿",
+            "metric_primary": "EPS 4.93~4.95",
+            "metric_secondary": "营收 $749.45亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
-            "is_upcoming": true
-          },
-          {
-            "date_bj": "2026-12-11",
-            "date_label": "12月11日 周五",
-            "time_label": "05:00后",
-            "et_label": "美东 12/10 盘后",
-            "scheduled_at": "2026-12-11T05:05:00+08:00",
-            "symbol": "FWDI",
-            "company": "Forward Industries",
-            "quarter_label": "FY2026 Q4",
-            "venues": [
-              "Binance"
-            ],
-            "metric_primary": "EPS 0.02~0.03",
-            "metric_secondary": "营收 $12.5M",
-            "gate_status": "red",
-            "gate_note": "跨日历财报日期冲突 (7天)",
             "is_upcoming": true
           },
           {
@@ -562,7 +508,7 @@
               "Hyperliquid"
             ],
             "metric_primary": "EPS 1.89",
-            "metric_secondary": "营收 $213.27亿",
+            "metric_secondary": "营收 $213.25亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -580,8 +526,8 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 3.95",
-            "metric_secondary": "营收 $193.68亿",
+            "metric_primary": "EPS 3.94~3.95",
+            "metric_secondary": "营收 $193.64亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -600,6 +546,24 @@
             ],
             "metric_primary": "EPS 0.05",
             "metric_secondary": "营收 $1.50亿",
+            "gate_status": "green",
+            "gate_note": "绿灯就绪",
+            "is_upcoming": true
+          },
+          {
+            "date_bj": "2026-12-18",
+            "date_label": "12月18日 周五",
+            "time_label": "05:00后",
+            "et_label": "美东 12/17 盘后",
+            "scheduled_at": "2026-12-18T05:05:00+08:00",
+            "symbol": "FWDI",
+            "company": "Forward Industries",
+            "quarter_label": "FY2026 Q4",
+            "venues": [
+              "Binance"
+            ],
+            "metric_primary": "EPS 0.02~0.03",
+            "metric_secondary": "营收 $12.5M",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -636,7 +600,7 @@
               "Binance"
             ],
             "metric_primary": "EPS 0.37~0.38",
-            "metric_secondary": "营收 $111.11亿",
+            "metric_secondary": "营收 $111.15亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -706,15 +670,15 @@
         "kind": "co_released",
         "direction_hint": "随 1 号财报合并判向",
         "execution_rule": "盘口价格已即时消化当季业绩与指引，开单后由 DeepSeek 精读拆解指引强弱供止盈参考",
-        "coverage_label": "同 1 号覆盖未来30日 15 家",
-        "shared_note": "随 1 号同批 15 家财报合并执行",
+        "coverage_label": "同 1 号覆盖未来30日 13 家",
+        "shared_note": "随 1 号同批 13 家财报合并执行",
         "items": []
       },
       {
         "id": "sig_4",
         "code": "4",
         "name": "公司回购授权",
-        "tier": "live",
+        "tier": "shadow",
         "tier_label": "模拟观察",
         "kind": "event_driven",
         "direction_hint": "仅观察（不下实单）",
@@ -1910,7 +1874,7 @@
         "track": "财报主线（第一优先）",
         "status": "live",
         "status_label": "实盘运行",
-        "entry": "日历并集 260 只可交易美股（财报主池 164 家）；盘前/盘后美股 1 秒涨跌 ≥±1.5%（对比前 5 秒基准）且成交 ≥$5万、≥3 笔连续成交即顺势进场",
+        "entry": "日历并集 265 只可交易美股（财报主池 165 家）；盘前/盘后美股 1 秒涨跌 ≥±1.5%（对比前 5 秒基准）且成交 ≥$5万、≥3 笔连续成交即顺势进场",
         "exit": "-2% 硬止损 + 三层抗插针（0 秒极端底线 -5%）；关闭（不设自动上限，开单秒推 DeepSeek 精读由您判断止盈）",
         "sizing": "自动分仓已开：单场近满仓（1x 96% / 2x 90% / 3x 85%），多场跨所均分；面板控制"
       },
@@ -1948,7 +1912,7 @@
         "items": [
           {
             "lead": "财报主线（看美股真金白银，不猜字面）：",
-            "text": "双日历覆盖币安与 HL 合计 260 只可交易美股（财报主池 164 家）。美东节点在财报窗口前 25 分钟自动开机，东京盘口提前 40 分钟让路避免抢流。盘前（美东 04:00:05–09:29:50）与盘后（美东 16:00:02–20:00:00）逐笔监听真实成交（剔除 <$2,000 零碎散单与延迟暗池单），1 秒内涨跌幅 ≥±1.5%（相对前 5 秒基准）、成交额 ≥$5万且至少 3 笔同向成交即顺势开多或开空。"
+            "text": "双日历覆盖币安与 HL 合计 265 只可交易美股（财报主池 165 家）。美东节点在财报窗口前 25 分钟自动开机，东京盘口提前 40 分钟让路避免抢流。盘前（美东 04:00:05–09:29:50）与盘后（美东 16:00:02–20:00:00）逐笔监听真实成交（剔除 <$2,000 零碎散单与延迟暗池单），1 秒内涨跌幅 ≥±1.5%（相对前 5 秒基准）、成交额 ≥$5万且至少 3 笔同向成交即顺势开多或开空。"
           },
           {
             "lead": "非财报 ① 突发公告 + 盘口确认（实盘）：",

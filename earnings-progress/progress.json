@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T12:39:38+08:00",
+  "generated_at_beijing": "2026-12-09T13:01:30+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -46,7 +46,7 @@
       },
       {
         "name": "公告突发",
-        "mode": "live",
+        "mode": "stale",
         "universe": 171,
         "heartbeat_bj": "12-09 12:28"
       }
@@ -387,7 +387,7 @@
       "hyperliquid_usdc": 52.7413,
       "total_usd": 113.7105
     },
-    "ledger_updated_utc": "2026-12-09T04:26:16.945703+00:00",
+    "ledger_updated_utc": "2026-12-09T04:48:18.260743+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-09T22:27:17+08:00",
+  "generated_at_beijing": "2026-12-09T22:32:58+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-09 22:22"
+        "heartbeat_bj": "12-09 22:31"
       },
       {
         "name": "美国证监会公告",
         "mode": "live",
         "universe": 167,
-        "heartbeat_bj": "12-09 22:20"
+        "heartbeat_bj": "12-09 22:29"
       },
       {
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 171,
-        "heartbeat_bj": "12-09 22:22"
+        "heartbeat_bj": "12-09 22:32"
       }
     ]
   },
@@ -58,53 +58,53 @@
     "pnl_source": "exchange_real_fills",
     "monthly": {
       "month": "2026-12",
-      "trade_count": 8,
+      "trade_count": 9,
       "closed_count": 8,
-      "open_count": 0,
+      "open_count": 1,
       "win_count": 3,
       "loss_count": 5,
       "win_rate_pct": 37.5,
-      "realized_pnl_usd": 10.05,
-      "realized_pnl_pct": 3.35,
-      "open_unrealized_usd": 0,
+      "realized_pnl_usd": 10.03,
+      "realized_pnl_pct": 3.34,
+      "open_unrealized_usd": 0.0,
       "total_notional_usd": 300.26,
-      "total_fee_usd": 0.2061,
-      "avg_total_slippage_bps": 110.96,
-      "avg_pre_drift_bps": 71.07,
-      "avg_fill_slip_bps": 39.88
+      "total_fee_usd": 0.2195,
+      "avg_total_slippage_bps": 101.22,
+      "avg_pre_drift_bps": 64.95,
+      "avg_fill_slip_bps": 36.27
     },
     "yearly": {
       "year": "2026",
-      "trade_count": 8,
+      "trade_count": 9,
       "closed_count": 8,
-      "open_count": 0,
+      "open_count": 1,
       "win_count": 3,
       "loss_count": 5,
       "win_rate_pct": 37.5,
-      "realized_pnl_usd": 10.05,
-      "realized_pnl_pct": 3.35,
-      "open_unrealized_usd": 0,
+      "realized_pnl_usd": 10.03,
+      "realized_pnl_pct": 3.34,
+      "open_unrealized_usd": 0.0,
       "total_notional_usd": 300.26,
-      "total_fee_usd": 0.2061,
-      "avg_total_slippage_bps": 110.96,
-      "avg_pre_drift_bps": 71.07,
-      "avg_fill_slip_bps": 39.88
+      "total_fee_usd": 0.2195,
+      "avg_total_slippage_bps": 101.22,
+      "avg_pre_drift_bps": 64.95,
+      "avg_fill_slip_bps": 36.27
     },
     "all_time": {
-      "trade_count": 8,
+      "trade_count": 9,
       "closed_count": 8,
-      "open_count": 0,
+      "open_count": 1,
       "win_count": 3,
       "loss_count": 5,
       "win_rate_pct": 37.5,
-      "realized_pnl_usd": 10.05,
-      "realized_pnl_pct": 3.35,
-      "open_unrealized_usd": 0,
+      "realized_pnl_usd": 10.03,
+      "realized_pnl_pct": 3.34,
+      "open_unrealized_usd": 0.0,
       "total_notional_usd": 300.26,
-      "total_fee_usd": 0.2061,
-      "avg_total_slippage_bps": 110.96,
-      "avg_pre_drift_bps": 71.07,
-      "avg_fill_slip_bps": 39.88
+      "total_fee_usd": 0.2195,
+      "avg_total_slippage_bps": 101.22,
+      "avg_pre_drift_bps": 64.95,
+      "avg_fill_slip_bps": 36.27
     },
     "monthly_series": [
       {
@@ -221,11 +221,11 @@
         "month": "2026-12",
         "label": "12月",
         "is_current": true,
-        "net_pnl_usd": 10.05,
-        "trade_count": 8,
+        "net_pnl_usd": 10.03,
+        "trade_count": 9,
         "closed_count": 8,
         "win_count": 3,
-        "avg_slippage_bps": 110.96
+        "avg_slippage_bps": 101.22
       }
     ],
     "daily_equity_series": [
@@ -310,8 +310,8 @@
       },
       {
         "date": "2026-12-09",
-        "total_equity_usd": 113.71,
-        "binance_usdt": 60.97,
+        "total_equity_usd": 113.7,
+        "binance_usdt": 60.96,
         "hyperliquid_usdc": 52.74,
         "day_pnl_usd": 5.03,
         "cum_pnl_usd": 10.04,
@@ -346,11 +346,11 @@
       {
         "key": "sec_alpha",
         "label": "20.2 ATM / 5 Form 4",
-        "trade_count": 0,
+        "trade_count": 1,
         "closed_count": 0,
         "win_rate_pct": null,
-        "avg_slippage_bps": null,
-        "net_pnl_usd": 0
+        "avg_slippage_bps": 23.35,
+        "net_pnl_usd": 0.0
       },
       {
         "key": "non_earnings",
@@ -366,11 +366,11 @@
       {
         "key": "binance",
         "label": "Binance",
-        "trade_count": 5,
+        "trade_count": 6,
         "closed_count": 5,
         "win_rate_pct": 40.0,
-        "avg_slippage_bps": 122.01,
-        "net_pnl_usd": 7.98
+        "avg_slippage_bps": 105.57,
+        "net_pnl_usd": 7.96
       },
       {
         "key": "hyperliquid",
@@ -383,11 +383,11 @@
       }
     ],
     "account_equity": {
-      "binance_usdt": 60.9692,
+      "binance_usdt": 60.9558,
       "hyperliquid_usdc": 52.7413,
-      "total_usd": 113.7105
+      "total_usd": 113.6971
     },
-    "ledger_updated_utc": "2026-12-09T14:24:45.155718+00:00",
+    "ledger_updated_utc": "2026-12-09T14:30:45.218886+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -725,22 +725,6 @@
         "coverage_label": "监听 167 家美股合约 · 次日开盘执行",
         "items": [
           {
-            "date_bj": "2026-12-09",
-            "date_label": "12月9日 周三",
-            "time_label": "22:30 执行",
-            "scheduled_at": "2026-12-09T22:30:05+08:00",
-            "symbol": "FRHC",
-            "company": "FRHC",
-            "venues": [
-              "Binance"
-            ],
-            "metric_primary": "做多（高管自购）",
-            "metric_secondary": "FORM4_DIRECTOR_1M_T10",
-            "gate_status": "green",
-            "gate_note": "待美股开盘自动下单",
-            "is_upcoming": true
-          },
-          {
             "date_bj": "2026-12-01",
             "date_label": "12月1日 周二",
             "time_label": "22:30 美股开盘",
@@ -785,6 +769,22 @@
             ],
             "metric_primary": "做多（高管自购）",
             "metric_secondary": "FORM4_CLUSTER_T10",
+            "gate_status": "green",
+            "gate_note": "已发东京执行",
+            "is_upcoming": false
+          },
+          {
+            "date_bj": "2026-12-09",
+            "date_label": "12月9日 周三",
+            "time_label": "22:30 执行",
+            "scheduled_at": "2026-12-09T22:30:05+08:00",
+            "symbol": "FRHC",
+            "company": "FRHC",
+            "venues": [
+              "Binance"
+            ],
+            "metric_primary": "做多（高管自购）",
+            "metric_secondary": "FORM4_DIRECTOR_1M_T10",
             "gate_status": "green",
             "gate_note": "已发东京执行",
             "is_upcoming": false
@@ -1031,6 +1031,72 @@
     ]
   },
   "trades": [
+    {
+      "position_id": "FORM4:FORM4_DIRECTOR_1M_T10:FRHC:0000929638-26-004586:binance",
+      "event_key": "FORM4:FORM4_DIRECTOR_1M_T10:FRHC:0000929638-26-004586",
+      "source_db": "non_earnings_19444",
+      "symbol": "FRHC",
+      "instrument": "FRHCUSDT",
+      "venue": "binance",
+      "venue_label": "Binance",
+      "side": "BUY",
+      "side_zh": "做多",
+      "state": "OPEN",
+      "state_zh": "持仓中",
+      "signal_key": "sec_alpha_form4",
+      "signal_bucket": "sec_alpha",
+      "signal_label": "5 Form 4 高管实买",
+      "opened_utc": "2026-12-09T14:30:05.079457+00:00",
+      "opened_bj": "12-09 22:30:05",
+      "opened_date_bj": "2026-12-09",
+      "closed_utc": "",
+      "closed_bj": "",
+      "month_key": "2026-12",
+      "year_key": "2026",
+      "quantity": "0.19",
+      "notional_usd": 34.03,
+      "pre_signal_anchor_px": 175.51,
+      "arrival_mid_px": 175.79,
+      "entry_px": 179.09,
+      "exit_px": null,
+      "pre_signal_drift_bps": 15.95,
+      "fill_vs_arrival_mid_bps": 7.39,
+      "total_slippage_bps": 23.35,
+      "slippage_basis": "full",
+      "arrival_spread_bps": 14.79,
+      "gateway_rtt_ms": 24.2,
+      "us_to_signal_ms": null,
+      "hold_duration_s": null,
+      "exit_reason": "",
+      "exit_reason_zh": "持仓监控中",
+      "mfe_pct": 0.0,
+      "mae_pct": -5.4,
+      "gross_pnl_pct": 0.0,
+      "fee_pct": 0.0,
+      "fee_usd": 0.0,
+      "net_pnl_pct": 0.0,
+      "net_pnl_usd": 0.0,
+      "realized_partial_pnl_usd": 0.0,
+      "hard_sl_pct": -12.0,
+      "ai_briefing": {
+        "ts_bj": "12-09 22:30:07",
+        "track": "non_earnings",
+        "track_zh": "非财报精读",
+        "title": "⚠️[降级]非财报精读 FRHC 做多",
+        "subtitle": "开仓均价 $179.0900 · 1.8s · 降级摘要",
+        "body": "[降级摘要] 非财报AI精读暂降级（原因：未抓到公告全文(nw_cache_miss+alpaca_no_recent_match+sec_no_recent_8k)）\n标的：FRHC｜方向：做多(LONG)｜市值：$10.80B(约108.0亿美元)\n提示：未编造任何财务数据，请直接核对盘口量价与原文公告决定离场时机。",
+        "headline": "",
+        "degraded": true,
+        "total_ms": 1772.5,
+        "deepseek_ms": null
+      },
+      "news_source": {
+        "link_kind": "search_fallback",
+        "status": "not_found",
+        "label": "精准标题检索",
+        "url": "https://www.google.com/search?q=FRHC+press+release"
+      }
+    },
     {
       "position_id": "GME:2026-10-31:aatp_sip:1796765760059499610:hyperliquid",
       "event_key": "GME:2026-10-31:aatp_sip:1796765760059499610",

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T19:27:35+08:00",
+  "generated_at_beijing": "2026-12-10T19:37:14+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-10 19:21"
+        "heartbeat_bj": "12-10 19:30"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-10 19:21"
+        "heartbeat_bj": "12-10 19:30"
       },
       {
         "name": "美国证监会公告",
@@ -3393,7 +3393,7 @@
   ],
   "strategy_presets": {
     "max_leverage": 3,
-    "updated_at_utc": "2026-12-10T11:16:22.933329+00:00",
+    "updated_at_utc": "2026-12-10T11:32:00.000000+00:00",
     "default": {
       "solo_full_position_enabled": true,
       "hl_max_single_notional_usd": 0.0,
@@ -3428,8 +3428,8 @@
         "breakeven_lock_pct": 0.0,
         "trailing_activate_pct": 0.0,
         "trailing_offset_pct": 0.0,
-        "max_hold_minutes": 0,
-        "max_hold_seconds": 0,
+        "max_hold_minutes": 60,
+        "max_hold_seconds": 3600,
         "adverse_impulse_guard_pct": 0.5,
         "min_surprise_score": 0.0,
         "entry_slippage_bps": 180,
@@ -3521,7 +3521,7 @@
         },
         {
           "param": "15 分钟不涨先走 / 超时平仓",
-          "earnings": "超时平仓由操作仓控制（当前：不限时（关闭））；财报不用「15 分钟不涨先走」",
+          "earnings": "超时平仓由操作仓控制（当前：持满 60 分钟自动平仓）；财报不用「15 分钟不涨先走」",
           "non_earnings": "独立固定：突发新闻拿满 15 分钟盈利不到 +0.5% 自动先走；持满 120 分钟自动平仓（避开尾盘与隔夜回吐；遇财报临近按前 155 分钟停新单 / 前 35 分钟强平让位）",
           "hot_sync": "财报超时 10 秒同步"
         },
@@ -3652,7 +3652,7 @@
           },
           {
             "lead": "财报止盈、保本、移动止盈与超时平仓：",
-            "text": "全部由「实盘操作仓」控制（填 0 就是关闭）：固定止盈【关闭（不设自动上限，开单后秒推 DeepSeek 精读由您判断何时卖）】；保本止损【关闭】；移动止盈【关闭】；超时平仓【不限时（关闭）】。默认不设自动止盈上限，开单后几秒内推送完整 4 块中文 AI 报道摘要与多/空方向判定，由您判断落袋时机。"
+            "text": "全部由「实盘操作仓」控制（填 0 就是关闭）：固定止盈【关闭（不设自动上限，开单后秒推 DeepSeek 精读由您判断何时卖）】；保本止损【关闭】；移动止盈【关闭】；超时平仓【持满 60 分钟自动平仓】。默认不设自动止盈上限，开单后几秒内推送完整 4 块中文 AI 报道摘要与多/空方向判定，由您判断落袋时机。"
           },
           {
             "lead": "非财报突发新闻 V2.0 三道自动出场（不受操作仓影响）：",
@@ -3758,7 +3758,7 @@
       },
       {
         "name": "超时 / 15 分钟不涨先走",
-        "live_val": "不限时（关闭）",
+        "live_val": "持满 60 分钟自动平仓",
         "default_val": "0（不限时）",
         "ne_val": "突发新闻满 15 分钟盈利 <+0.5% 先走 / 持满 120 分钟自动平仓（财报前 155 分钟停新单 / 35 分钟强平）",
         "scope": "财报超时 10 秒同步；非财报独立固定"

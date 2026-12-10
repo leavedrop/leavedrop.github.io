@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-11T05:36:52+08:00",
+  "generated_at_beijing": "2026-12-11T05:46:52+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-11 05:36"
+        "heartbeat_bj": "12-11 05:45"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-11 05:35"
+        "heartbeat_bj": "12-11 05:45"
       },
       {
         "name": "美国证监会公告",
@@ -878,11 +878,13 @@
         "source_note": "newsware_cache_ok"
       },
       "news_source": {
-        "link_kind": "pending_filing",
-        "status": "pending_filing",
-        "label": "SEC 公告待挂网",
+        "link_kind": "direct",
+        "status": "resolved",
+        "label": "原始财报公告 (SEC 8-K EX-99)",
+        "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000181/costex9918-k121026.htm",
         "headline": "Costco Wholesale Corporation Reports First Quarter Fiscal Year 2027 Operating Results",
-        "wire": "globenewswire",
+        "wire": "sec_edgar",
+        "filing_date": "2026-12-10",
         "body_ref": "nb_5b1ff7563b"
       }
     },
@@ -3260,7 +3262,7 @@
     }
   ],
   "news_bodies": {
-    "nb_5b1ff7563b": "ISSAQUAH, Wash., Dec. 10, 2026 (GLOBE NEWSWIRE) -- Costco Wholesale Corporation (“Costco” or the “Company”) (Nasdaq: COST) today announced its operating results for the first quarter of fiscal 2027 (twelve weeks), ended November 22, 2026.\nNet sales for the first quarter increased 12.7 percent, to $74.36 billion from $65.98 billion last year.\nComparable sales for the first quarter fiscal 2027 were as follows:\n12 Weeks\nU.S. 12.2%\nCanada 5.9%\nOther International 9.9%\nTotal Company 11.0%\nComparable sales excluding the impacts from changes in gasoline prices and foreign exchange were as follows:\n12 Weeks\nU.S. 8.3%\nCanada 4.8%\nOther International 7.3%\nTotal Company 7.7%\nDigitally-enabled sales, which are sales initiated through a digital device, whether fulfilled through a warehouse, distribution center or Costco Travel, increased year-over-year as follows:\n12 Weeks\nReported 19.6%\nExcluding Foreign Exchange 19.7%\nNet income for the quarter was $2,514 million, $5.66 per diluted share, compared to $2,001 million, $4.50 per diluted share, last year. This year’s results include tax benefits of $56 million, $0.13 per diluted share, relating to stock-based compensation, and $153 million, $0.34 per diluted share, due to the deductibility of the $30 per share special dividend, to the extent received by our 401(k) plan participants. Additionally, we had a benefit of $0.26 per diluted share from IEEPA tariff refunds received in the quarter, less partial investment of those refunds in increased member values. Last year’s results included a tax benefit of $72 million, $0.16 per diluted share, also related to stock-based compensation.\nCostco currently operates 951 warehouses, including 655 in the United States and Puerto Rico, 118 in Canada, 44 in Mexico, 37 in Japan, 29 in the United Kingdom, 20 in Korea, 15 in Australia, 14 in Taiwan, seven in China, five in Spain, three in France, two in Sweden, and one each in Iceland, and New Zealand. Costco also operates e-commerce sites in the U.S., Canada, the U.K., Mexico, Korea, Taiwan, Japan, Australia, and China. A conference call to discuss these results is scheduled for 2:00 p.m. (PT) today, December 10, 2026, and is available via a webcast on investor.costco.com (click “Events & Presentations”).\nCertain statements contained in this document constitute forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995. For these purposes, forward-looking statements are statements that address",
+    "nb_5b1ff7563b": "Press Release\nCOSTCO WHOLESALE CORPORATION REPORTS FIRST QUARTER\nFISCAL YEAR 2027 OPERATING RESULTS\nISSAQUAH, Wash., December 10, 2026 - Costco Wholesale Corporation (“Costco” or the “Company”) (Nasdaq: COST) today announced its operating results for the first quarter of fiscal 2027 (twelve weeks), ended November 22, 2026.\nNet sales for the first quarter increased 12.7 percent, to $74.36 billion from $65.98 billion last year.\nComparable sales for the first quarter fiscal 2027 were as follows:\n12 Weeks\nU.S. 12.2%\nCanada 5.9%\nOther International 9.9%\nTotal Company 11.0%\nComparable sales excluding the impacts from changes in gasoline prices and foreign exchange were as follows:\n12 Weeks\nU.S. 8.3%\nCanada 4.8%\nOther International 7.3%\nTotal Company 7.7%\nDigitally-enabled sales, which are sales initiated through a digital device, whether fulfilled through a warehouse, distribution center or Costco Travel, increased year-over-year as follows:\n12 Weeks\nReported 19.6%\nExcluding Foreign Exchange 19.7%\nNet income for the quarter was $2,514 million, $5.66 per diluted share, compared to $2,001 million, $4.50 per diluted share, last year. This year’s results include tax benefits of $56 million, $0.13 per diluted share, relating to stock-based compensation, and $153 million, $0.34 per diluted share, due to the deductibility of the $30 per share special dividend, to the extent received by our 401(k) plan participants. Additionally, we had a benefit of $0.26 per diluted share from IEEPA tariff refunds received in the quarter, less partial investment of those refunds in increased member values. Last year’s results included a tax benefit of $72 million, $0.16 per diluted share, also related to stock-based compensation.\nCostco currently operates 951 warehouses, including 655 in the United States and Puerto Rico, 118 in Canada, 44 in Mexico, 37 in Japan, 29 in the United Kingdom, 20 in Korea, 15 in Australia, 14 in Taiwan, seven in China, five in Spain, three in France, two in Sweden, and one each in Iceland, and New Zealand. Costco also operates e-commerce sites in the U.S., Canada, the U.K., Mexico, Korea, Taiwan, Japan, Australia, and China.\nPress Release\nA conference call to discuss these results is scheduled for 2:00 p.m. (PT) today, December 10, 2026, and is available via a webcast on investor.costco.com (click “Events & Presentations”).\nCertain statements contained in this document constitute forward-looking statements within the meaning of the Private Securities Lit...",
     "nb_42d7f25cc2": "Broadcom Inc. Announces Fourth Quarter and Fiscal Year 2026 Financial Results and Quarterly Dividend\n• Revenue of $35.4 billion for the fourth quarter, up 97 percent from the prior year period\n• GAAP operating income of $19.4 billion for the fourth quarter; Non-GAAP operating income of $23.6 billion for the fourth quarter\n• GAAP diluted EPS of $3.22 for the fourth quarter; Non-GAAP diluted EPS of $3.91 for the fourth quarter\n• Cash from operations of $14.3 billion for the fourth quarter, less capital expenditures of $0.9 billion, resulted in $13.3 billion of free cash flow, or 38 percent of revenue\n• Quarterly common stock dividend increased by 11 percent from the prior quarter to $0.72 per share\n• First quarter fiscal year 2027 revenue guidance of approximately $38.7 billion, an increase of 100 percent from the prior year period\n• First quarter fiscal year 2027 Non-GAAP operating income guidance of approximately 66 percent of projected revenue (1)\nPALO ALTO, Calif. – December 9, 2026 – Broadcom Inc. (Nasdaq: AVGO), a global technology leader that designs, develops and supplies semiconductor and infrastructure software solutions, today reported financial results for its fourth quarter and fiscal year ended November 1, 2026, provided guidance for its first quarter of fiscal year 2027 and announced its quarterly dividend.\n“The fundamentals of our AI business continue to be strong. In Q4, AI semiconductor revenue of $22.3 billion increased 245% year-over-year,” said Hock Tan, President and CEO of Broadcom Inc. “The robust growth continues in Q1 2027, and we expect AI semiconductor revenue of $26.0 billion.”\n“Broadcom achieved record revenue and operating profit in Q4. Consolidated revenue grew 97% year-over-year to $35.4 billion, and non-GAAP EPS grew 100% year-over-year to $3.91,” said Amie Thuener, CFO of Broadcom Inc. “We expect Q1 2027 consolidated revenue of $38.7 billion, an increase of 100% year-over-year, and we expect to maintain our non-GAAP operating margin at 66%.”\n________________________________\n(1) The Company is not readily able to provide a reconciliation of projected non-GAAP financial measures presented to the relevant projected GAAP measures without unreasonable effort.\nFourth Quarter Fiscal Year 2026 Financial Highlights\nGAAP Non-GAAP\n(Dollars in millions, except per share data) Q4 26 Q4 25 Change Q4 26 Q4 25 Change\nRevenue $ 35,442  $ 18,015  +97 % $ 35,442  $ 18,015  +97 %\nOperating income $ 19,436  $ 7,508  +159 % $ 23,551  $ 11,921...",
     "nb_7239d1c290": "标的：FRHC；类型：SEC Form 4 内部人实买；申报人：Lukyanov Sergey；实买金额：$1,645,904；申报时间：2026-12-09T12:59:10+00:00；SEC 编号：0000929638-26-004586",
     "nb_cd79b4f074": "GameStop Discloses Third Quarter 2026 Results\nGRAPEVINE, Texas, December 8, 2026 (BUSINESS WIRE) — GameStop Corp. (NYSE: GME) (“GameStop” or the “Company”) today released financial results for the third quarter ended October 31, 2026.\nTHIRD QUARTER HIGHLIGHTS\n• Operating income rose to a third-quarter record of $163.7 million from $41.3 million a year earlier. Gross profit rose $ 68.8 million as sales shifted towards higher-margin products. Selling, general and administrative expenses fell $ 42.2 million, or 19.1%. Operating margin increased to 21.9% from 5.0% .\n• Net sales fell 9.1% year over year to $746.0 million, primarily reflecting planned store closures and the sale of the French business.\n• European sales were zero, compared with $93.8 million a year earlier. U.S. net sales grew 3.7% to $639.6 million .\n• Collectibles sales rose 47% to $376.6 million and accounted for just over half of net sales.\n• GAAP net income fell to $33.3 million from $77.1 million a year earlier as higher income tax expense offset the increase in pretax income. Items outside operating income included a $ 430.5 million loss on the convertible note exchange, which generated no net tax benefit, and a $ 330.7 million unrealized gain on shares of eBay Inc. (“eBay”).\n◦ Adjusted net income rose to $175.3 million from $139.3 million a year earlier. See Schedule II.\n• As of October 31, 2026, GameStop held $5.2 billion in cash, cash equivalents and short-term debt securities, plus $5.3 billion in eBay common stock ( 43.4 million shares).\nNON-GAAP MEASURES AND OTHER METRICS\nAs a supplement to the Company’s financial results presented in accordance with U.S. generally accepted accounting principles (\"GAAP\"), GameStop may use certain non-GAAP measures, such as adjusted SG&A expenses, adjusted operating income (loss), adjusted net income (loss), adjusted net income (loss) per share, adjusted EBITDA and free cash flow. The Company believes these non-GAAP financial measures provide useful information to investors in evaluating the Company’s core operating performance. Schedule II and Schedule III demonstrate the adjustments used for each performance measure. For example, GameStop deducts dividend income from its equity investment when calculating adjusted EBITDA and retains that income when calculating adjusted net income. Free cash flow is net cash provided by (used in) operating activities less capital expenditures, which are investing cash flows, and measures cash remaining after thos...",
@@ -3317,10 +3319,10 @@
       "t6_us_ack_bj": "12-11 05:15:00.841",
       "t6_us_ack_utc": "2026-12-10T21:15:00.841Z",
       "e2e_sip_to_us_ack_ms": 836.3,
-      "session_lag_p50_ms": 6.56,
-      "session_lag_p95_ms": 247.68,
-      "session_trades_seen": 37140,
-      "session_trades_accepted": 15510
+      "session_lag_p50_ms": 6.55,
+      "session_lag_p95_ms": 246.92,
+      "session_trades_seen": 37562,
+      "session_trades_accepted": 15758
     },
     {
       "position_id": "CIEN:2026-10-31:aatp_sip:1796900442848344199:binance",

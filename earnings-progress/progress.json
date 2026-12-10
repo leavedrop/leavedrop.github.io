@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-11T04:56:52+08:00",
+  "generated_at_beijing": "2026-12-11T05:06:52+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-11 04:52"
+        "heartbeat_bj": "12-11 04:57"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-11 04:53"
+        "heartbeat_bj": "12-11 04:57"
       },
       {
         "name": "美国证监会公告",

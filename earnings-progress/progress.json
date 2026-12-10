@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T16:37:12+08:00",
+  "generated_at_beijing": "2026-12-10T16:39:36+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -464,7 +464,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 112.1568
     },
-    "ledger_updated_utc": "2026-12-10T08:36:59.878775+00:00",
+    "ledger_updated_utc": "2026-12-10T08:37:42.093534+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -3323,7 +3323,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-10 16:36 BJ）"
+        "status_note": "实时同步余额（12-10 16:37 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3333,7 +3333,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-10 16:36 BJ）"
+        "status_note": "实时同步余额（12-10 16:37 BJ）"
       },
       "okx": {
         "venue": "okx",

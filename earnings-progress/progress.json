@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T15:37:16+08:00",
+  "generated_at_beijing": "2026-12-10T15:47:13+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -35,7 +35,7 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-10 15:35"
+        "heartbeat_bj": "12-10 15:42"
       },
       {
         "name": "回购监控",
@@ -464,7 +464,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 112.1568
     },
-    "ledger_updated_utc": "2026-12-10T07:36:59.423519+00:00",
+    "ledger_updated_utc": "2026-12-10T07:45:59.484041+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -2943,6 +2943,30 @@
       "detail": ""
     }
   ],
+  "non_earnings_winrate_summary": {
+    "real_count": 5,
+    "real_wins": 0,
+    "real_win_rate_pct": 0.0,
+    "real_net_usd": -1.7202,
+    "blocked_count": 0,
+    "blocked_settled_count": 0,
+    "blocked_pending_count": 0,
+    "blocked_replay_failed_count": 0,
+    "blocked_degraded_count": 0,
+    "blocked_wins": 0,
+    "blocked_win_rate_pct": null,
+    "blocked_sum_pct_1x": 0.0,
+    "blocked_sum_pct_2x": 0.0,
+    "by_reason": {
+      "BLOCKED_EARNINGS_YIELD": 0,
+      "BLOCKED_MARGIN_OR_CAP": 0,
+      "BLOCKED_CROSS_LOCK": 0,
+      "BLOCKED_EXEC_OTHER": 0
+    },
+    "combined_settled_count": 5,
+    "combined_wins": 0,
+    "combined_win_rate_pct": 0.0
+  },
   "recent_non_earnings_briefings": [
     {
       "ts_bj": "12-10 12:27:14",
@@ -3299,7 +3323,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-10 15:36 BJ）"
+        "status_note": "实时同步余额（12-10 15:45 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3309,7 +3333,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-10 15:36 BJ）"
+        "status_note": "实时同步余额（12-10 15:45 BJ）"
       },
       "okx": {
         "venue": "okx",

@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T19:17:19+08:00",
+  "generated_at_beijing": "2026-12-10T19:27:35+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
-    "tokyo_online": false,
-    "tokyo_label": "东京待命（空位后自动上线）",
+    "tokyo_online": true,
+    "tokyo_label": "东京实盘双通道在线",
     "api_expiry": {
       "halted": false,
       "reason": "",
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-10 19:09"
+        "heartbeat_bj": "12-10 19:21"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-10 19:09"
+        "heartbeat_bj": "12-10 19:21"
       },
       {
         "name": "美国证监会公告",
@@ -465,7 +465,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 110.9481
     },
-    "ledger_updated_utc": "2026-12-10T11:17:14.990699+00:00",
+    "ledger_updated_utc": "2026-12-10T11:25:29.241228+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -3181,10 +3181,10 @@
       "t6_us_ack_bj": "12-10 19:00:43.082",
       "t6_us_ack_utc": "2026-12-10T11:00:43.082Z",
       "e2e_sip_to_us_ack_ms": 233.8,
-      "session_lag_p50_ms": 6.42,
-      "session_lag_p95_ms": 8.28,
-      "session_trades_seen": 955,
-      "session_trades_accepted": 284
+      "session_lag_p50_ms": null,
+      "session_lag_p95_ms": null,
+      "session_trades_seen": null,
+      "session_trades_accepted": null
     },
     {
       "position_id": "AVGO:2026-11-01:aatp_sip:1796850900811660944:hyperliquid",
@@ -3445,7 +3445,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-10 19:17 BJ）"
+        "status_note": "实时同步余额（12-10 19:25 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3455,7 +3455,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-10 19:17 BJ）"
+        "status_note": "实时同步余额（12-10 19:25 BJ）"
       },
       "okx": {
         "venue": "okx",

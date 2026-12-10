@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-11T00:17:13+08:00",
+  "generated_at_beijing": "2026-12-11T00:27:12+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-11 00:15"
+        "heartbeat_bj": "12-11 00:23"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-11 00:15"
+        "heartbeat_bj": "12-11 00:23"
       },
       {
         "name": "美国证监会公告",
@@ -480,7 +480,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 110.9481
     },
-    "ledger_updated_utc": "2026-12-10T16:16:15.441042+00:00",
+    "ledger_updated_utc": "2026-12-10T16:25:15.627605+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -3442,7 +3442,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-11 00:16 BJ）"
+        "status_note": "实时同步余额（12-11 00:25 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3452,7 +3452,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-11 00:16 BJ）"
+        "status_note": "实时同步余额（12-11 00:25 BJ）"
       },
       "okx": {
         "venue": "okx",

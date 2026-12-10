@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-11T05:46:52+08:00",
+  "generated_at_beijing": "2026-12-11T05:56:52+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-11 05:45"
+        "heartbeat_bj": "12-11 05:55"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-11 05:45"
+        "heartbeat_bj": "12-11 05:54"
       },
       {
         "name": "美国证监会公告",
@@ -1702,6 +1702,27 @@
   ],
   "failed_cases": [
     {
+      "id": "ne:FRHC:48a05bd8b7668a1d993e2f57903d5ec283a44932b271f02fdad20d5fa8f380e0:yield",
+      "ts_utc": "2026-12-10T21:46:56.118062+00:00",
+      "ts_bj": "12-11 05:46:56",
+      "symbol": "FRHC",
+      "track": "non_earnings",
+      "signal_label": "非财报新闻",
+      "venue": "system",
+      "venue_label": "系统拦截",
+      "side": "",
+      "side_zh": "待定",
+      "ref_px": null,
+      "limit_px": null,
+      "notional_usd": null,
+      "latency_ms": null,
+      "category": "yield",
+      "category_zh": "财报让路",
+      "reason_zh": "为财报窗口让路跳过（行情连接优先保障财报主线）",
+      "headline": "S&P Affirms International Credit Ratings of Freedom Holding Corp. and Its Key Subsidiaries",
+      "detail": ""
+    },
+    {
       "id": "intent:COST:2026-11-22:aatp_sip:1796937300004714109:hyperliquid",
       "ts_utc": "2026-12-10T21:15:00.089259+00:00",
       "ts_bj": "12-11 05:15:00",
@@ -3320,9 +3341,9 @@
       "t6_us_ack_utc": "2026-12-10T21:15:00.841Z",
       "e2e_sip_to_us_ack_ms": 836.3,
       "session_lag_p50_ms": 6.55,
-      "session_lag_p95_ms": 246.92,
-      "session_trades_seen": 37562,
-      "session_trades_accepted": 15758
+      "session_lag_p95_ms": 246.89,
+      "session_trades_seen": 37755,
+      "session_trades_accepted": 15823
     },
     {
       "position_id": "CIEN:2026-10-31:aatp_sip:1796900442848344199:binance",

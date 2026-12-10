@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T18:46:52+08:00",
+  "generated_at_beijing": "2026-12-10T18:56:52+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
-    "tokyo_online": true,
-    "tokyo_label": "东京实盘双通道在线",
+    "tokyo_online": false,
+    "tokyo_label": "东京待命（空位后自动上线）",
     "api_expiry": {
       "halted": false,
       "reason": "",
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-10 18:46"
+        "heartbeat_bj": "12-10 18:56"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-10 18:45"
+        "heartbeat_bj": "12-10 18:56"
       },
       {
         "name": "美国证监会公告",

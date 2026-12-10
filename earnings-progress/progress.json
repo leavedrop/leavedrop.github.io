@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-11T05:26:52+08:00",
+  "generated_at_beijing": "2026-12-11T05:36:52+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-11 05:25"
+        "heartbeat_bj": "12-11 05:36"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-11 05:26"
+        "heartbeat_bj": "12-11 05:35"
       },
       {
         "name": "美国证监会公告",
@@ -3318,9 +3318,9 @@
       "t6_us_ack_utc": "2026-12-10T21:15:00.841Z",
       "e2e_sip_to_us_ack_ms": 836.3,
       "session_lag_p50_ms": 6.56,
-      "session_lag_p95_ms": 251.98,
-      "session_trades_seen": 36450,
-      "session_trades_accepted": 15262
+      "session_lag_p95_ms": 247.68,
+      "session_trades_seen": 37140,
+      "session_trades_accepted": 15510
     },
     {
       "position_id": "CIEN:2026-10-31:aatp_sip:1796900442848344199:binance",

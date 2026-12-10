@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T23:57:14+08:00",
+  "generated_at_beijing": "2026-12-11T00:07:11+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-10 23:54"
+        "heartbeat_bj": "12-11 00:05"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-10 23:54"
+        "heartbeat_bj": "12-11 00:05"
       },
       {
         "name": "美国证监会公告",
@@ -396,6 +396,21 @@
           "AVGO"
         ],
         "source": "live_snapshot"
+      },
+      {
+        "date": "2026-12-11",
+        "total_equity_usd": 110.95,
+        "trading_equity_usd": 110.95,
+        "day_transfer_usd": 0.0,
+        "cum_transfer_usd": 0.0,
+        "binance_usdt": 58.27,
+        "hyperliquid_usdc": 52.68,
+        "day_pnl_usd": 0.0,
+        "cum_pnl_usd": 7.28,
+        "trade_count": 0,
+        "win_count": 0,
+        "symbols": [],
+        "source": "live_snapshot"
       }
     ],
     "by_signal": [
@@ -465,17 +480,17 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 110.9481
     },
-    "ledger_updated_utc": "2026-12-10T15:55:14.912802+00:00",
+    "ledger_updated_utc": "2026-12-10T16:04:15.339306+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
   "signals_calendar": {
     "window_days": 30,
-    "start_date": "2026-12-10",
-    "end_date": "2027-01-09",
+    "start_date": "2026-12-11",
+    "end_date": "2027-01-10",
     "calendar_generated_at_bj": "2026-12-10 12:01:11",
-    "earnings_total": 11,
-    "earnings_green": 10,
+    "earnings_total": 10,
+    "earnings_green": 9,
     "earnings_red": 1,
     "total_winning_signals": 3,
     "live_signal_count": 2,
@@ -483,8 +498,8 @@
     "p2_ai_signal_count": 0,
     "t4_equity_signal_count": 0,
     "active_signal_count": 2,
-    "total_dated_items": 15,
-    "within_30d_items": 15,
+    "total_dated_items": 14,
+    "within_30d_items": 14,
     "groups": [
       {
         "id": "live_earnings",
@@ -495,29 +510,9 @@
         "kind": "scheduled_30d",
         "direction_hint": "1s 放量上破做多 · 下破做空",
         "execution_rule": "盘前/盘后美股 1 秒涨跌 ≥1.5% 且成交 ≥5 万美元（≥3 笔同向）顺势进场 · 单场近满仓 / 多场均分 · 交易所原生止损 + 秒推 AI 精读",
-        "coverage_label": "未来30日 11 家（10 盘口就绪）",
+        "coverage_label": "未来30日 10 家（9 盘口就绪）",
         "empty_note": "未来 30 日暂无财报排期，系统按日历每日自动刷新。",
         "items": [
-          {
-            "date_bj": "2026-12-10",
-            "date_label": "12月10日 周四",
-            "time_label": "22:30前",
-            "et_label": "美东 12/10 盘前",
-            "scheduled_at": "2026-12-10T20:00:00+08:00",
-            "symbol": "CIEN",
-            "company": "Ciena",
-            "quarter_label": "FY2026 Q4",
-            "venues": [
-              "Binance",
-              "Hyperliquid"
-            ],
-            "metric_primary": "盘口 1s 放量主攻 · 双所分仓（优先BN）",
-            "metric_secondary": "美东盘前 · 盯盘 17:00–23:00 BJ",
-            "gate_status": "green",
-            "gate_note": "盘口就绪",
-            "is_upcoming": true,
-            "within_30d": true
-          },
           {
             "date_bj": "2026-12-11",
             "date_label": "12月11日 周五",
@@ -3447,7 +3442,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-10 23:55 BJ）"
+        "status_note": "实时同步余额（12-11 00:04 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3457,7 +3452,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-10 23:55 BJ）"
+        "status_note": "实时同步余额（12-11 00:04 BJ）"
       },
       "okx": {
         "venue": "okx",

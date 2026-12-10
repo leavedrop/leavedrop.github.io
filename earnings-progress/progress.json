@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T16:07:12+08:00",
+  "generated_at_beijing": "2026-12-10T16:27:13+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-10 16:05"
+        "heartbeat_bj": "12-10 16:24"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-10 16:03"
+        "heartbeat_bj": "12-10 16:23"
       },
       {
         "name": "美国证监会公告",
@@ -464,7 +464,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 112.1568
     },
-    "ledger_updated_utc": "2026-12-10T08:06:59.670537+00:00",
+    "ledger_updated_utc": "2026-12-10T08:24:59.797530+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -1578,7 +1578,7 @@
       "detail": ""
     },
     {
-      "id": "ne:cbc004c89010900b1ee992678da5e209166871121c910de29e21928b9bfd1fbd:yield",
+      "id": "ne:FRHC:cbc004c89010900b1ee992678da5e209166871121c910de29e21928b9bfd1fbd:yield",
       "ts_utc": "2026-12-08T23:00:01.261760+00:00",
       "ts_bj": "12-09 07:00:01",
       "symbol": "FRHC",
@@ -1599,7 +1599,7 @@
       "detail": ""
     },
     {
-      "id": "ne:914fafbc504e22ac83382b2b027edc2fee2739a500145df8215f3ae20dfba536:yield",
+      "id": "ne:NU:914fafbc504e22ac83382b2b027edc2fee2739a500145df8215f3ae20dfba536:yield",
       "ts_utc": "2026-12-08T22:41:00.141023+00:00",
       "ts_bj": "12-09 06:41:00",
       "symbol": "NU",
@@ -1620,7 +1620,7 @@
       "detail": ""
     },
     {
-      "id": "ne:d897cef92aeb5a9486d723d8ac91d1dfd66638bfff239ba5e8c641d7100f1fa4:yield",
+      "id": "ne:RKLB:d897cef92aeb5a9486d723d8ac91d1dfd66638bfff239ba5e8c641d7100f1fa4:yield",
       "ts_utc": "2026-12-08T22:16:12.130131+00:00",
       "ts_bj": "12-09 06:16:12",
       "symbol": "RKLB",
@@ -1641,7 +1641,7 @@
       "detail": ""
     },
     {
-      "id": "ne:6b47221bb1a4d98195373ec29a7ff0f052ff23431b809c21688d7855f38105ba:yield",
+      "id": "ne:APLD:6b47221bb1a4d98195373ec29a7ff0f052ff23431b809c21688d7855f38105ba:yield",
       "ts_utc": "2026-12-08T21:40:00.136111+00:00",
       "ts_bj": "12-09 05:40:00",
       "symbol": "APLD",
@@ -1662,7 +1662,7 @@
       "detail": ""
     },
     {
-      "id": "ne:ac02c396794213b33df72098d08e61b915e19a682e8452eafcabc331073f132d:yield",
+      "id": "ne:FRHC:ac02c396794213b33df72098d08e61b915e19a682e8452eafcabc331073f132d:yield",
       "ts_utc": "2026-12-08T21:37:29.133858+00:00",
       "ts_bj": "12-09 05:37:29",
       "symbol": "FRHC",
@@ -1704,7 +1704,7 @@
       "detail": ""
     },
     {
-      "id": "ne:e54dcb834237e474455f1b6185a7e510ad256cacb624012c179141a380a6e36d:yield",
+      "id": "ne:NOW:e54dcb834237e474455f1b6185a7e510ad256cacb624012c179141a380a6e36d:yield",
       "ts_utc": "2026-12-08T21:21:00.138859+00:00",
       "ts_bj": "12-09 05:21:00",
       "symbol": "NOW",
@@ -1725,7 +1725,7 @@
       "detail": ""
     },
     {
-      "id": "ne:6bbf75fca258b8a2f7648ba7e08140f4fda3f3d9fc7ee5071799735db309a49d:yield",
+      "id": "ne:QNT:6bbf75fca258b8a2f7648ba7e08140f4fda3f3d9fc7ee5071799735db309a49d:yield",
       "ts_utc": "2026-12-08T21:14:00.150320+00:00",
       "ts_bj": "12-09 05:14:00",
       "symbol": "QNT",
@@ -1746,7 +1746,7 @@
       "detail": ""
     },
     {
-      "id": "ne:9818dffe8bd54c935243581ea1706c23acbc19fd3529bf6617bcc8aaa9834dfe:yield",
+      "id": "ne:TEAM:9818dffe8bd54c935243581ea1706c23acbc19fd3529bf6617bcc8aaa9834dfe:yield",
       "ts_utc": "2026-12-08T21:05:00.494014+00:00",
       "ts_bj": "12-09 05:05:00",
       "symbol": "TEAM",
@@ -3323,7 +3323,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-10 16:06 BJ）"
+        "status_note": "实时同步余额（12-10 16:24 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3333,7 +3333,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-10 16:06 BJ）"
+        "status_note": "实时同步余额（12-10 16:24 BJ）"
       },
       "okx": {
         "venue": "okx",

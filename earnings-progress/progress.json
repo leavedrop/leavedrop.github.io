@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T21:16:52+08:00",
+  "generated_at_beijing": "2026-12-10T21:26:52+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -39,7 +39,7 @@
       },
       {
         "name": "回购监控",
-        "mode": "dry-run",
+        "mode": "stale",
         "universe": 167,
         "heartbeat_bj": "12-10 20:19"
       },

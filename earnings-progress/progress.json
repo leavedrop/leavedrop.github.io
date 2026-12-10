@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T19:09:06+08:00",
+  "generated_at_beijing": "2026-12-10T19:17:19+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-10 19:08"
+        "heartbeat_bj": "12-10 19:09"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-10 19:07"
+        "heartbeat_bj": "12-10 19:09"
       },
       {
         "name": "美国证监会公告",
@@ -59,24 +59,24 @@
     "monthly": {
       "month": "2026-12",
       "trade_count": 11,
-      "closed_count": 10,
+      "closed_count": 11,
       "open_count": 0,
       "win_count": 3,
-      "loss_count": 7,
+      "loss_count": 8,
       "flat_count": 0,
-      "win_rate_pct": 30.0,
-      "realized_pnl_usd": 8.49,
-      "realized_pnl_pct": 8.19,
-      "account_return_pct": 8.19,
+      "win_rate_pct": 27.3,
+      "realized_pnl_usd": 7.28,
+      "realized_pnl_pct": 7.03,
+      "account_return_pct": 7.03,
       "period_start_equity_usd": 103.63,
-      "period_end_equity_usd": 112.16,
+      "period_end_equity_usd": 110.95,
       "open_unrealized_usd": 0.0,
       "has_open_positions": false,
       "total_notional_usd": 434.79,
-      "total_fee_usd": 0.2409,
-      "profit_factor": 3.59,
+      "total_fee_usd": 0.2828,
+      "profit_factor": 2.62,
       "gross_profit_usd": 11.7656,
-      "gross_loss_usd": 3.274,
+      "gross_loss_usd": 4.4827,
       "estimated_count": 4,
       "slippage_sample_count": 11,
       "avg_total_slippage_bps": 101.4,
@@ -86,24 +86,24 @@
     "yearly": {
       "year": "2026",
       "trade_count": 11,
-      "closed_count": 10,
+      "closed_count": 11,
       "open_count": 0,
       "win_count": 3,
-      "loss_count": 7,
+      "loss_count": 8,
       "flat_count": 0,
-      "win_rate_pct": 30.0,
-      "realized_pnl_usd": 8.49,
-      "realized_pnl_pct": 8.19,
-      "account_return_pct": 8.19,
+      "win_rate_pct": 27.3,
+      "realized_pnl_usd": 7.28,
+      "realized_pnl_pct": 7.03,
+      "account_return_pct": 7.03,
       "period_start_equity_usd": 103.63,
-      "period_end_equity_usd": 112.16,
+      "period_end_equity_usd": 110.95,
       "open_unrealized_usd": 0.0,
       "has_open_positions": false,
       "total_notional_usd": 434.79,
-      "total_fee_usd": 0.2409,
-      "profit_factor": 3.59,
+      "total_fee_usd": 0.2828,
+      "profit_factor": 2.62,
       "gross_profit_usd": 11.7656,
-      "gross_loss_usd": 3.274,
+      "gross_loss_usd": 4.4827,
       "estimated_count": 4,
       "slippage_sample_count": 11,
       "avg_total_slippage_bps": 101.4,
@@ -114,24 +114,24 @@
     },
     "all_time": {
       "trade_count": 11,
-      "closed_count": 10,
+      "closed_count": 11,
       "open_count": 0,
       "win_count": 3,
-      "loss_count": 7,
+      "loss_count": 8,
       "flat_count": 0,
-      "win_rate_pct": 30.0,
-      "realized_pnl_usd": 8.49,
-      "realized_pnl_pct": 8.19,
-      "account_return_pct": 8.19,
+      "win_rate_pct": 27.3,
+      "realized_pnl_usd": 7.28,
+      "realized_pnl_pct": 7.03,
+      "account_return_pct": 7.03,
       "period_start_equity_usd": 103.63,
-      "period_end_equity_usd": 112.16,
+      "period_end_equity_usd": 110.95,
       "open_unrealized_usd": 0.0,
       "has_open_positions": false,
       "total_notional_usd": 434.79,
-      "total_fee_usd": 0.2409,
-      "profit_factor": 3.59,
+      "total_fee_usd": 0.2828,
+      "profit_factor": 2.62,
       "gross_profit_usd": 11.7656,
-      "gross_loss_usd": 3.274,
+      "gross_loss_usd": 4.4827,
       "estimated_count": 4,
       "slippage_sample_count": 11,
       "avg_total_slippage_bps": 101.4,
@@ -255,9 +255,9 @@
         "month": "2026-12",
         "label": "12月",
         "is_current": true,
-        "net_pnl_usd": 8.49,
+        "net_pnl_usd": 7.28,
         "trade_count": 11,
-        "closed_count": 10,
+        "closed_count": 11,
         "win_count": 3,
         "avg_slippage_bps": 101.4
       }
@@ -381,17 +381,18 @@
       },
       {
         "date": "2026-12-10",
-        "total_equity_usd": 112.16,
-        "trading_equity_usd": 112.16,
+        "total_equity_usd": 110.95,
+        "trading_equity_usd": 110.95,
         "day_transfer_usd": 0.0,
         "cum_transfer_usd": 0.0,
-        "binance_usdt": 59.48,
+        "binance_usdt": 58.27,
         "hyperliquid_usdc": 52.68,
-        "day_pnl_usd": -0.06,
-        "cum_pnl_usd": 8.49,
-        "trade_count": 1,
+        "day_pnl_usd": -1.27,
+        "cum_pnl_usd": 7.28,
+        "trade_count": 2,
         "win_count": 0,
         "symbols": [
+          "CIEN",
           "AVGO"
         ],
         "source": "live_snapshot"
@@ -401,11 +402,11 @@
       {
         "key": "earnings",
         "label": "财报主线（盘口放量）",
-        "trade_count": 4,
-        "closed_count": 4,
-        "win_rate_pct": 75.0,
-        "avg_slippage_bps": 84.02,
-        "net_pnl_usd": 11.7
+        "trade_count": 5,
+        "closed_count": 5,
+        "win_rate_pct": 60.0,
+        "avg_slippage_bps": 86.8,
+        "net_pnl_usd": 10.49
       },
       {
         "key": "non_earnings",
@@ -440,12 +441,12 @@
         "key": "binance",
         "label": "Binance",
         "trade_count": 7,
-        "closed_count": 6,
+        "closed_count": 7,
         "win_count": 2,
-        "loss_count": 4,
-        "win_rate_pct": 33.3,
+        "loss_count": 5,
+        "win_rate_pct": 28.6,
         "avg_slippage_bps": 104.47,
-        "net_pnl_usd": 6.48
+        "net_pnl_usd": 5.28
       },
       {
         "key": "hyperliquid",
@@ -456,15 +457,15 @@
         "loss_count": 3,
         "win_rate_pct": 25.0,
         "avg_slippage_bps": 96.02,
-        "net_pnl_usd": 2.01
+        "net_pnl_usd": 2.0
       }
     ],
     "account_equity": {
-      "binance_usdt": 59.4782,
+      "binance_usdt": 58.2695,
       "hyperliquid_usdc": 52.6786,
-      "total_usd": 112.1568
+      "total_usd": 110.9481
     },
-    "ledger_updated_utc": "2026-12-10T08:55:42.233328+00:00",
+    "ledger_updated_utc": "2026-12-10T11:17:14.990699+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -857,13 +858,13 @@
       "mfe_pct": 0.52,
       "mae_pct": -2.19,
       "gross_pnl_pct": -2.203,
-      "fee_pct": 0.079,
+      "fee_pct": 0.0791,
       "fee_usd": 0.0419,
       "net_pnl_pct": -2.282,
       "net_pnl_usd": -1.2087,
       "realized_partial_pnl_usd": 0.0,
       "hard_sl_pct": -2.0,
-      "pnl_source": "exchange_real_fills",
+      "pnl_source": "exchange_verified",
       "ai_briefing": {
         "ts_bj": "12-10 19:01:18",
         "track": "earnings",
@@ -3180,10 +3181,10 @@
       "t6_us_ack_bj": "12-10 19:00:43.082",
       "t6_us_ack_utc": "2026-12-10T11:00:43.082Z",
       "e2e_sip_to_us_ack_ms": 233.8,
-      "session_lag_p50_ms": 6.43,
-      "session_lag_p95_ms": 8.32,
-      "session_trades_seen": 795,
-      "session_trades_accepted": 252
+      "session_lag_p50_ms": 6.42,
+      "session_lag_p95_ms": 8.28,
+      "session_trades_seen": 955,
+      "session_trades_accepted": 284
     },
     {
       "position_id": "AVGO:2026-11-01:aatp_sip:1796850900811660944:hyperliquid",
@@ -3392,7 +3393,7 @@
   ],
   "strategy_presets": {
     "max_leverage": 3,
-    "updated_at_utc": "2026-12-08T10:50:43.999153+00:00",
+    "updated_at_utc": "2026-12-10T11:16:22.933329+00:00",
     "default": {
       "solo_full_position_enabled": true,
       "hl_max_single_notional_usd": 0.0,
@@ -3440,11 +3441,11 @@
         "venue": "binance",
         "label": "币安 Binance (U本位合约/现货)",
         "currency": "USDT",
-        "available_usd": 59.48,
+        "available_usd": 58.27,
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-10 16:55 BJ）"
+        "status_note": "实时同步余额（12-10 19:17 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3454,7 +3455,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-10 16:55 BJ）"
+        "status_note": "实时同步余额（12-10 19:17 BJ）"
       },
       "okx": {
         "venue": "okx",

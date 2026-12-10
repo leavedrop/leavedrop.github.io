@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-11T05:16:31+08:00",
+  "generated_at_beijing": "2026-12-11T05:26:52+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-11 05:15"
+        "heartbeat_bj": "12-11 05:25"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-11 05:15"
+        "heartbeat_bj": "12-11 05:26"
       },
       {
         "name": "美国证监会公告",
@@ -3290,22 +3290,22 @@
       "jump_pct": 1.5,
       "window_dollar_vol": 1535190.0,
       "trade_count": 67,
-      "remaining_edge_bps": null,
+      "remaining_edge_bps": 108.9,
       "quote_age_ms": 2.8,
       "t0_sip_bj": "12-11 05:15:00.005",
       "t0_sip_utc": "2026-12-10T21:15:00.005Z",
       "t1_us_recv_bj": "12-11 05:15:00.015",
       "t1_us_recv_utc": "2026-12-10T21:15:00.015Z",
       "sip_lag_ms": 10.3,
-      "t2_us_send_bj": "",
-      "t2_us_send_utc": "",
-      "t2_delta_ms": null,
-      "relay_one_way_ms": null,
-      "relay_rtt_ms": null,
+      "t2_us_send_bj": "12-11 05:15:00.016",
+      "t2_us_send_utc": "2026-12-10T21:15:00.016Z",
+      "t2_delta_ms": 10.9,
+      "relay_one_way_ms": 412.5,
+      "relay_rtt_ms": 825.1,
       "t3_tokyo_in_bj": "12-11 05:15:00.090",
       "t3_tokyo_in_utc": "2026-12-10T21:15:00.090Z",
       "t3_delta_ms": 85.1,
-      "tokyo_proc_ms": null,
+      "tokyo_proc_ms": 682.5,
       "t4_exch_fill_bj": "12-11 05:15:00.132",
       "t4_exch_fill_utc": "2026-12-10T21:15:00.132Z",
       "ws_order_ms": 44.0,
@@ -3314,13 +3314,13 @@
       "t5_opened_bj": "12-11 05:15:00.246",
       "t5_opened_utc": "2026-12-10T21:15:00.246Z",
       "e2e_sip_to_opened_ms": 241.0,
-      "t6_us_ack_bj": "",
-      "t6_us_ack_utc": "",
-      "e2e_sip_to_us_ack_ms": null,
-      "session_lag_p50_ms": null,
-      "session_lag_p95_ms": null,
-      "session_trades_seen": null,
-      "session_trades_accepted": null
+      "t6_us_ack_bj": "12-11 05:15:00.841",
+      "t6_us_ack_utc": "2026-12-10T21:15:00.841Z",
+      "e2e_sip_to_us_ack_ms": 836.3,
+      "session_lag_p50_ms": 6.56,
+      "session_lag_p95_ms": 251.98,
+      "session_trades_seen": 36450,
+      "session_trades_accepted": 15262
     },
     {
       "position_id": "CIEN:2026-10-31:aatp_sip:1796900442848344199:binance",

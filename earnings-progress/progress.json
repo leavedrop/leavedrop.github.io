@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T12:17:18+08:00",
+  "generated_at_beijing": "2026-12-10T12:27:19+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -24,13 +24,19 @@
       "sec_universe": 167,
       "aatp_eligible": 71
     },
-    "active_signals_count": 3,
+    "active_signals_count": 2,
     "monitors": [
       {
         "name": "财报主线",
         "mode": "live",
         "universe": 165,
         "heartbeat_bj": "按财报窗口自动开启美股盘口监听"
+      },
+      {
+        "name": "突发新闻公告",
+        "mode": "live",
+        "universe": 71,
+        "heartbeat_bj": "12-10 12:22"
       },
       {
         "name": "回购监控",
@@ -40,15 +46,9 @@
       },
       {
         "name": "美国证监会公告",
-        "mode": "dry-run",
-        "universe": 167,
-        "heartbeat_bj": "12-10 12:03"
-      },
-      {
-        "name": "突发新闻公告",
-        "mode": "live",
-        "universe": 171,
-        "heartbeat_bj": "12-10 12:13"
+        "mode": "retired",
+        "universe": 0,
+        "heartbeat_bj": "已停用下线（不再运行）"
       }
     ]
   },
@@ -56,6 +56,7 @@
     "current_month_key": "2026-12",
     "current_year_key": "2026",
     "pnl_source": "exchange_real_fills",
+    "estimated_count": 4,
     "monthly": {
       "month": "2026-12",
       "trade_count": 10,
@@ -63,12 +64,22 @@
       "open_count": 0,
       "win_count": 3,
       "loss_count": 7,
+      "flat_count": 0,
       "win_rate_pct": 30.0,
       "realized_pnl_usd": 8.49,
-      "realized_pnl_pct": 2.22,
-      "open_unrealized_usd": 0,
+      "realized_pnl_pct": 8.19,
+      "account_return_pct": 8.19,
+      "period_start_equity_usd": 103.63,
+      "period_end_equity_usd": 112.16,
+      "open_unrealized_usd": 0.0,
+      "has_open_positions": false,
       "total_notional_usd": 382.44,
       "total_fee_usd": 0.2409,
+      "profit_factor": 3.59,
+      "gross_profit_usd": 11.7656,
+      "gross_loss_usd": 3.274,
+      "estimated_count": 4,
+      "slippage_sample_count": 10,
       "avg_total_slippage_bps": 101.74,
       "avg_pre_drift_bps": 58.36,
       "avg_fill_slip_bps": 43.38
@@ -80,15 +91,27 @@
       "open_count": 0,
       "win_count": 3,
       "loss_count": 7,
+      "flat_count": 0,
       "win_rate_pct": 30.0,
       "realized_pnl_usd": 8.49,
-      "realized_pnl_pct": 2.22,
-      "open_unrealized_usd": 0,
+      "realized_pnl_pct": 8.19,
+      "account_return_pct": 8.19,
+      "period_start_equity_usd": 103.63,
+      "period_end_equity_usd": 112.16,
+      "open_unrealized_usd": 0.0,
+      "has_open_positions": false,
       "total_notional_usd": 382.44,
       "total_fee_usd": 0.2409,
+      "profit_factor": 3.59,
+      "gross_profit_usd": 11.7656,
+      "gross_loss_usd": 3.274,
+      "estimated_count": 4,
+      "slippage_sample_count": 10,
       "avg_total_slippage_bps": 101.74,
       "avg_pre_drift_bps": 58.36,
-      "avg_fill_slip_bps": 43.38
+      "avg_fill_slip_bps": 43.38,
+      "max_drawdown_usd": 1.68,
+      "max_drawdown_pct": 1.52
     },
     "all_time": {
       "trade_count": 10,
@@ -96,15 +119,27 @@
       "open_count": 0,
       "win_count": 3,
       "loss_count": 7,
+      "flat_count": 0,
       "win_rate_pct": 30.0,
       "realized_pnl_usd": 8.49,
-      "realized_pnl_pct": 2.22,
-      "open_unrealized_usd": 0,
+      "realized_pnl_pct": 8.19,
+      "account_return_pct": 8.19,
+      "period_start_equity_usd": 103.63,
+      "period_end_equity_usd": 112.16,
+      "open_unrealized_usd": 0.0,
+      "has_open_positions": false,
       "total_notional_usd": 382.44,
       "total_fee_usd": 0.2409,
+      "profit_factor": 3.59,
+      "gross_profit_usd": 11.7656,
+      "gross_loss_usd": 3.274,
+      "estimated_count": 4,
+      "slippage_sample_count": 10,
       "avg_total_slippage_bps": 101.74,
       "avg_pre_drift_bps": 58.36,
-      "avg_fill_slip_bps": 43.38
+      "avg_fill_slip_bps": 43.38,
+      "max_drawdown_usd": 1.68,
+      "max_drawdown_pct": 1.52
     },
     "monthly_series": [
       {
@@ -342,7 +377,7 @@
     "by_signal": [
       {
         "key": "earnings",
-        "label": "1/2 财报双超/双低",
+        "label": "财报主线（盘口放量）",
         "trade_count": 4,
         "closed_count": 4,
         "win_rate_pct": 75.0,
@@ -350,31 +385,31 @@
         "net_pnl_usd": 11.7
       },
       {
-        "key": "buyback",
-        "label": "4 股票回购",
-        "trade_count": 0,
-        "closed_count": 0,
-        "win_rate_pct": null,
-        "avg_slippage_bps": null,
-        "net_pnl_usd": 0
-      },
-      {
-        "key": "sec_alpha",
-        "label": "20.2 ATM / 5 Form 4",
-        "trade_count": 1,
-        "closed_count": 1,
-        "win_rate_pct": 0.0,
-        "avg_slippage_bps": 23.35,
-        "net_pnl_usd": -1.49
-      },
-      {
         "key": "non_earnings",
-        "label": "21.2/20.1/32/25/26 公告突发",
+        "label": "突发新闻（NewsWare）",
         "trade_count": 5,
         "closed_count": 5,
         "win_rate_pct": 0.0,
         "avg_slippage_bps": 131.6,
         "net_pnl_usd": -1.72
+      },
+      {
+        "key": "sec_alpha",
+        "label": "已停用 · 历史 SEC 单",
+        "trade_count": 1,
+        "closed_count": 1,
+        "win_rate_pct": 0.0,
+        "avg_slippage_bps": 23.34,
+        "net_pnl_usd": -1.49
+      },
+      {
+        "key": "buyback",
+        "label": "公司回购（模拟）",
+        "trade_count": 0,
+        "closed_count": 0,
+        "win_rate_pct": null,
+        "avg_slippage_bps": null,
+        "net_pnl_usd": 0.0
       }
     ],
     "by_venue": [
@@ -383,17 +418,21 @@
         "label": "Binance",
         "trade_count": 6,
         "closed_count": 6,
+        "win_count": 2,
+        "loss_count": 4,
         "win_rate_pct": 33.3,
-        "avg_slippage_bps": 105.57,
-        "net_pnl_usd": 6.49
+        "avg_slippage_bps": 105.56,
+        "net_pnl_usd": 6.48
       },
       {
         "key": "hyperliquid",
         "label": "Hyperliquid",
         "trade_count": 4,
         "closed_count": 4,
+        "win_count": 1,
+        "loss_count": 3,
         "win_rate_pct": 25.0,
-        "avg_slippage_bps": 96.01,
+        "avg_slippage_bps": 96.02,
         "net_pnl_usd": 2.01
       }
     ],
@@ -414,25 +453,26 @@
     "earnings_total": 11,
     "earnings_green": 10,
     "earnings_red": 1,
-    "total_winning_signals": 23,
+    "total_winning_signals": 3,
     "live_signal_count": 2,
-    "shadow_signal_count": 3,
-    "p2_ai_signal_count": 13,
-    "t4_equity_signal_count": 5,
+    "shadow_signal_count": 1,
+    "p2_ai_signal_count": 0,
+    "t4_equity_signal_count": 0,
     "active_signal_count": 2,
-    "total_dated_items": 17,
-    "within_30d_items": 17,
+    "total_dated_items": 15,
+    "within_30d_items": 15,
     "groups": [
       {
-        "id": "sig_1",
-        "code": "1",
-        "name": "正式财报（盘口放量主攻）",
+        "id": "live_earnings",
+        "code": "主线①",
+        "name": "未来 30 日财报排期（盘口放量主攻）",
         "tier": "live",
-        "tier_label": "实盘运行中",
+        "tier_label": "实盘主线",
         "kind": "scheduled_30d",
-        "direction_hint": "放量上破做多 · 放量下破做空",
-        "execution_rule": "美股盘口毫秒逐笔放量突破主攻 · 单场满仓/多场均分 · -2%硬止损 + 秒推DeepSeek精读辅助止盈",
-        "coverage_label": "未来30日 11 家（10 绿灯就绪）",
+        "direction_hint": "1s 放量上破做多 · 下破做空",
+        "execution_rule": "盘前/盘后美股 1 秒涨跌 ≥1.5% 且成交 ≥5 万美元（≥3 笔同向）顺势进场 · 单场近满仓 / 多场均分 · 交易所原生止损 + 秒推 AI 精读",
+        "coverage_label": "未来30日 11 家（10 盘口就绪）",
+        "empty_note": "未来 30 日暂无财报排期，系统按日历每日自动刷新。",
         "items": [
           {
             "date_bj": "2026-12-10",
@@ -447,11 +487,12 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 2.08",
-            "metric_secondary": "营收 $17.59亿",
+            "metric_primary": "盘口 1s 放量主攻 · 双所分仓（优先BN）",
+            "metric_secondary": "美东盘前 · 盯盘 17:00–23:00 BJ",
             "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
+            "gate_note": "盘口就绪",
+            "is_upcoming": true,
+            "within_30d": true
           },
           {
             "date_bj": "2026-12-11",
@@ -466,11 +507,12 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 4.93~4.95",
-            "metric_secondary": "营收 $749.87亿",
+            "metric_primary": "盘口 1s 放量主攻 · 双所分仓（优先BN）",
+            "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
+            "gate_note": "盘口就绪",
+            "is_upcoming": true,
+            "within_30d": true
           },
           {
             "date_bj": "2026-12-15",
@@ -485,11 +527,12 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 1.89",
-            "metric_secondary": "营收 $213.22亿",
+            "metric_primary": "盘口 1s 放量主攻 · 双所分仓（优先BN）",
+            "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
+            "gate_note": "盘口就绪",
+            "is_upcoming": true,
+            "within_30d": true
           },
           {
             "date_bj": "2026-12-17",
@@ -504,11 +547,12 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 3.94",
-            "metric_secondary": "营收 $193.65亿",
+            "metric_primary": "盘口 1s 放量主攻 · 双所分仓（优先BN）",
+            "metric_secondary": "美东盘前 · 盯盘 17:00–23:00 BJ",
             "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
+            "gate_note": "盘口就绪",
+            "is_upcoming": true,
+            "within_30d": true
           },
           {
             "date_bj": "2026-12-17",
@@ -522,11 +566,12 @@
             "venues": [
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 0.05",
-            "metric_secondary": "营收 $1.50亿",
+            "metric_primary": "盘口 1s 放量主攻 · 仅HL单所满仓",
+            "metric_secondary": "美东盘前 · 盯盘 17:00–23:00 BJ",
             "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
+            "gate_note": "盘口就绪",
+            "is_upcoming": true,
+            "within_30d": true
           },
           {
             "date_bj": "2026-12-18",
@@ -540,11 +585,12 @@
             "venues": [
               "Binance"
             ],
-            "metric_primary": "EPS 0.02~0.03",
-            "metric_secondary": "营收 $12.5M",
+            "metric_primary": "盘口 1s 放量主攻 · 仅BN单所满仓",
+            "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
+            "gate_note": "盘口就绪",
+            "is_upcoming": true,
+            "within_30d": true
           },
           {
             "date_bj": "2026-12-18",
@@ -559,11 +605,12 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 38.26~38.27",
-            "metric_secondary": "营收 $618.90亿",
+            "metric_primary": "盘口 1s 放量主攻 · 双所分仓（优先BN）",
+            "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
+            "gate_note": "盘口就绪",
+            "is_upcoming": true,
+            "within_30d": true
           },
           {
             "date_bj": "2026-12-18",
@@ -577,11 +624,12 @@
             "venues": [
               "Binance"
             ],
-            "metric_primary": "EPS 0.37~0.39",
-            "metric_secondary": "营收 $111.17亿",
+            "metric_primary": "盘口 1s 放量主攻 · 仅BN单所满仓",
+            "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
+            "gate_note": "盘口就绪",
+            "is_upcoming": true,
+            "within_30d": true
           },
           {
             "date_bj": "2026-12-31",
@@ -595,11 +643,12 @@
             "venues": [
               "Binance"
             ],
-            "metric_primary": "EPS --",
-            "metric_secondary": "营收 $4.7M",
+            "metric_primary": "盘口 1s 放量主攻 · 仅BN单所满仓",
+            "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
+            "gate_note": "盘口就绪",
+            "is_upcoming": true,
+            "within_30d": true
           },
           {
             "date_bj": "2027-01-06",
@@ -613,11 +662,12 @@
             "venues": [
               "Binance"
             ],
-            "metric_primary": "EPS 1.04",
-            "metric_secondary": "营收 $5.69亿",
+            "metric_primary": "盘口 1s 放量主攻 · 仅BN单所满仓",
+            "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
+            "gate_note": "盘口就绪",
+            "is_upcoming": true,
+            "within_30d": true
           },
           {
             "date_bj": "2027-01-07",
@@ -631,380 +681,111 @@
             "venues": [
               "Binance"
             ],
-            "metric_primary": "EPS -0.34~-0.25",
-            "metric_secondary": "营收 $1.58亿",
+            "metric_primary": "盘口 1s 放量主攻 · 仅BN单所满仓",
+            "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "red",
-            "gate_note": "跨日历财报日期冲突 (6天)",
-            "is_upcoming": true
-          }
-        ]
-      },
-      {
-        "id": "sig_2",
-        "code": "2",
-        "name": "随财报披露的未来指引",
-        "tier": "live",
-        "tier_label": "实盘运行中",
-        "kind": "co_released",
-        "direction_hint": "随 1 号财报合并判向",
-        "execution_rule": "盘口价格已即时消化当季业绩与指引，开单后由 DeepSeek 精读拆解指引强弱供止盈参考",
-        "coverage_label": "同 1 号覆盖未来30日 11 家",
-        "shared_note": "随 1 号同批 11 家财报合并执行",
-        "items": []
-      },
-      {
-        "id": "sig_4",
-        "code": "4",
-        "name": "公司回购授权",
-        "tier": "shadow",
-        "tier_label": "模拟观察",
-        "kind": "event_driven",
-        "direction_hint": "仅观察（不下实单）",
-        "execution_rule": "当前纯模拟观察不占资金 · 净新增回购≥3%市值触发记录（硬排除银行定期授权与综述）",
-        "coverage_label": "监听 167 家币股 · 模拟观察",
-        "items": [
-          {
-            "date_bj": "2026-12-09",
-            "date_label": "12月9日 周三",
-            "time_label": "06:08 触发",
-            "scheduled_at": "2026-12-09T06:08:21.027188+08:00",
-            "symbol": "NU",
-            "company": "NU",
-            "venues": [],
-            "metric_primary": "新增回购 $20.00亿",
-            "metric_secondary": "占市值 3.4%",
-            "gate_status": "green",
-            "gate_note": "回购做多触发",
-            "is_upcoming": false
-          }
-        ]
-      },
-      {
-        "id": "sig_20_2",
-        "code": "20.2",
-        "name": "公司随市增发新股（SEC 公告）",
-        "tier": "shadow",
-        "tier_label": "模拟观察",
-        "kind": "queued_next_open",
-        "direction_hint": "仅模拟观察（0实盘资金）",
-        "execution_rule": "当前纯模拟观察（0 实盘资金）· 免费直连美国证监会仅记录次日开盘模拟表现，绝不向实盘通道发单",
-        "coverage_label": "监听 167 家美股合约 · 纯模拟观察",
-        "items": []
-      },
-      {
-        "id": "sig_5",
-        "code": "5",
-        "name": "高管与董事真金白银自购（SEC 公告）",
-        "tier": "shadow",
-        "tier_label": "模拟观察",
-        "kind": "queued_next_open",
-        "direction_hint": "仅模拟观察（0实盘资金）",
-        "execution_rule": "当前纯模拟观察（0 实盘资金）· 免费直连美国证监会仅记录模拟价差与申报滞后，绝不向实盘通道发单",
-        "coverage_label": "监听 167 家美股合约 · 纯模拟观察",
-        "items": [
-          {
-            "date_bj": "2026-12-01",
-            "date_label": "12月1日 周二",
-            "time_label": "22:30 美股开盘",
-            "scheduled_at": "2026-12-01T22:30:00+08:00",
-            "symbol": "APLD",
-            "company": "APLD",
-            "venues": [
-              "Binance"
-            ],
-            "metric_primary": "President 实买 $96.8万",
-            "metric_secondary": "均价 $12.91",
-            "gate_status": "amber",
-            "gate_note": "纯模拟观察（0实盘资金）",
-            "is_upcoming": false
-          },
-          {
-            "date_bj": "2026-12-02",
-            "date_label": "12月2日 周三",
-            "time_label": "22:30 执行",
-            "scheduled_at": "2026-12-02T22:30:05+08:00",
-            "symbol": "APLD",
-            "company": "APLD",
-            "venues": [
-              "Binance"
-            ],
-            "metric_primary": "做多（高管自购）",
-            "metric_secondary": "FORM4_CLUSTER_T10",
-            "gate_status": "green",
-            "gate_note": "历史已发送",
-            "is_upcoming": false
-          },
-          {
-            "date_bj": "2026-12-03",
-            "date_label": "12月3日 周四",
-            "time_label": "22:30 执行",
-            "scheduled_at": "2026-12-03T22:30:05+08:00",
-            "symbol": "BMNR",
-            "company": "BMNR",
-            "venues": [
-              "Binance",
-              "Hyperliquid"
-            ],
-            "metric_primary": "做多（高管自购）",
-            "metric_secondary": "FORM4_CLUSTER_T10",
-            "gate_status": "green",
-            "gate_note": "历史已发送",
-            "is_upcoming": false
-          },
-          {
-            "date_bj": "2026-12-09",
-            "date_label": "12月9日 周三",
-            "time_label": "22:30 执行",
-            "scheduled_at": "2026-12-09T22:30:05+08:00",
-            "symbol": "FRHC",
-            "company": "FRHC",
-            "venues": [
-              "Binance"
-            ],
-            "metric_primary": "做多（高管自购）",
-            "metric_secondary": "FORM4_DIRECTOR_1M_T10",
-            "gate_status": "green",
-            "gate_note": "历史已发送",
-            "is_upcoming": false
-          }
-        ]
-      },
-      {
-        "id": "sig_21_2",
-        "code": "21.2",
-        "name": "可转换债券融资",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
-        "kind": "event_driven",
-        "direction_hint": "盘中突发做空",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": []
-      },
-      {
-        "id": "sig_20_1",
-        "code": "20.1",
-        "name": "公开增发新股",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
-        "kind": "event_driven",
-        "direction_hint": "盘中突发做空",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": []
-      },
-      {
-        "id": "sig_32_1",
-        "code": "32.1",
-        "name": "独立审计师主动辞职（财报异常预警）",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
-        "kind": "event_driven",
-        "direction_hint": "急平多 + 轻空",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": []
-      },
-      {
-        "id": "sig_32_3",
-        "code": "32.3",
-        "name": "旧财报作废重述预警",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
-        "kind": "event_driven",
-        "direction_hint": "急平多 + 轻空",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": []
-      },
-      {
-        "id": "sig_25",
-        "code": "25",
-        "name": "独立正向拆股",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
-        "kind": "event_driven",
-        "direction_hint": "盘中突发做多",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": []
-      },
-      {
-        "id": "sig_26",
-        "code": "26",
-        "name": "TSLA 季度交付",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
-        "kind": "scheduled_30d",
-        "direction_hint": "超预期多 / 低预期空",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": [
-          {
-            "date_bj": "2027-01-02",
-            "date_label": "1月2日 周六",
-            "time_label": "21:00 前后",
-            "et_label": "美东 01/02 盘前",
-            "scheduled_at": "2027-01-02T21:00:00+08:00",
-            "symbol": "TSLA",
-            "company": "特斯拉",
-            "quarter_label": "2026 Q4 季度交付",
-            "venues": [
-              "Binance",
-              "Hyperliquid"
-            ],
-            "metric_primary": "季度交付量公布",
-            "metric_secondary": "超预期多 / 低预期空",
-            "gate_status": "green",
-            "gate_note": "30日内窗口",
+            "gate_note": "日期分歧待核",
             "is_upcoming": true,
             "within_30d": true
           }
         ]
       },
       {
-        "id": "sig_3_1",
-        "code": "3.1",
-        "name": "独立初步业绩（非财报日）",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
+        "id": "live_newsware",
+        "code": "主线②",
+        "name": "NewsWare 突发新闻 + 盘口确认",
+        "tier": "live",
+        "tier_label": "实盘主线",
         "kind": "event_driven",
-        "direction_hint": "双向（超预期多 / 预警空）",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": []
+        "direction_hint": "5s 放量顺势多/空 · 双向语义硬锁",
+        "execution_rule": "覆盖 71 家中大盘美股（5 大商业通讯社）· 5 秒放量涨跌 1.2%–3.0% 顺势进场 · 30%×2x 独立资金 · -3.5% 硬止损 / 15 分钟不涨先走 / 趋势单不限时",
+        "coverage_label": "覆盖 71 家中大盘股 · 近30日触发 3 次",
+        "empty_note": "实时盯盘中（覆盖 71 家中大盘股 · 5 大商业通讯社），近 30 日暂无突发触发，命中即自动展开。",
+        "items": [
+          {
+            "date_bj": "2026-12-08",
+            "date_label": "12月8日 周二",
+            "time_label": "05:05 触发",
+            "scheduled_at": "2026-12-08T05:05:02.583694+08:00",
+            "symbol": "IONQ",
+            "company": "IONQ",
+            "venues": [
+              "Binance",
+              "Hyperliquid"
+            ],
+            "metric_primary": "做多 · +1.21% · 成交 $45.4万",
+            "metric_secondary": "[businesswire] IonQ and Notch Compute Sign a Multi-Year, Multi-…",
+            "gate_status": "green",
+            "gate_note": "实盘已触发",
+            "is_upcoming": false,
+            "within_30d": true
+          },
+          {
+            "date_bj": "2026-12-08",
+            "date_label": "12月8日 周二",
+            "time_label": "01:25 触发",
+            "scheduled_at": "2026-12-08T01:25:02.940747+08:00",
+            "symbol": "APLD",
+            "company": "APLD",
+            "venues": [
+              "Binance",
+              "Hyperliquid"
+            ],
+            "metric_primary": "做空 · -1.21% · 成交 $2.4M",
+            "metric_secondary": "[globenewswire] Applied Digital Announces Proposed Offering of $…",
+            "gate_status": "green",
+            "gate_note": "实盘已触发",
+            "is_upcoming": false,
+            "within_30d": true
+          },
+          {
+            "date_bj": "2026-12-07",
+            "date_label": "12月7日 周一",
+            "time_label": "21:37 触发",
+            "scheduled_at": "2026-12-07T21:37:13.818509+08:00",
+            "symbol": "CRWV",
+            "company": "CRWV",
+            "venues": [
+              "Binance",
+              "Hyperliquid"
+            ],
+            "metric_primary": "做多 · +1.24% · 成交 $60.6万",
+            "metric_secondary": "[businesswire] CoreWeave Announces the Pricing of a $3.0 Billio…",
+            "gate_status": "green",
+            "gate_note": "实盘已触发",
+            "is_upcoming": false,
+            "within_30d": true
+          }
+        ]
       },
       {
-        "id": "sig_3_2",
-        "code": "3.2",
-        "name": "独立业绩指引与预警",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
+        "id": "shadow_buyback",
+        "code": "观察①",
+        "name": "公司回购 ≥3%（纯模拟观察）",
+        "tier": "shadow",
+        "tier_label": "模拟观察",
         "kind": "event_driven",
-        "direction_hint": "双向（上调多 / 下调撤回空）",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": []
-      },
-      {
-        "id": "sig_15",
-        "code": "15",
-        "name": "客户定点、中标与提前取消",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
-        "kind": "event_driven",
-        "direction_hint": "大单做多 · 取消做空",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": []
-      },
-      {
-        "id": "sig_16",
-        "code": "16",
-        "name": "巨头战略入股与核心协议终止",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
-        "kind": "event_driven",
-        "direction_hint": "巨头入股做多 · 解约做空",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": []
-      },
-      {
-        "id": "sig_28",
-        "code": "28",
-        "name": "关键高管突辞 / 明星 CEO 上任",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
-        "kind": "event_driven",
-        "direction_hint": "突辞空 · 明星CEO多",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": []
-      },
-      {
-        "id": "sig_30",
-        "code": "30",
-        "name": "重大诉讼、调查、和解与处罚",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
-        "kind": "event_driven",
-        "direction_hint": "重罚空 · 撤诉/核心和解多",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": []
-      },
-      {
-        "id": "sig_17_3",
-        "code": "17.3",
-        "name": "首次宣布分拆计划",
-        "tier": "p2_ai",
-        "tier_label": "已并入盘口放量",
-        "kind": "event_driven",
-        "direction_hint": "首次宣布做多",
-        "execution_rule": "不再按旧文字分类直接发单，统一并入 71 家中大盘美股（市值 40 亿–1000 亿美元）的盘口放量规则：正规商业通稿发出后盯盘 30 秒，美股 5 秒内放量涨跌 1.2%–3.0% 即顺势进场（-3.5% 止损 / 15 分钟不涨先走 / 不限时由您手动止盈）",
-        "coverage_label": "已并入 71 家美股盘口放量规则统一监听",
-        "items": []
-      },
-      {
-        "id": "sig_17_1",
-        "code": "17.1",
-        "name": "公司收购与合并（被收购方）",
-        "tier": "t4_equity",
-        "tier_label": "待接正股",
-        "kind": "broker_locked",
-        "direction_hint": "被收购方多 · 终止空",
-        "execution_rule": "259币股全是大盘收购方（现金被收购方0例）；接美股正股后1m均+27.8%",
-        "coverage_label": "需美股正股券商（中小盘）",
-        "items": []
-      },
-      {
-        "id": "sig_13_1",
-        "code": "13.1",
-        "name": "新药上市审评被拒或复审获批（FDA）",
-        "tier": "t4_equity",
-        "tier_label": "待接正股",
-        "kind": "broker_locked",
-        "direction_hint": "被拒做空 · 复审获批做多",
-        "execution_rule": "当前合约池暂无中小药企；接美股正股融券后被拒 30 分钟平均跌 -28.9%",
-        "coverage_label": "需美股正股券商（含融券）",
-        "items": []
-      },
-      {
-        "id": "sig_12_2",
-        "code": "12.2",
-        "name": "临床试验首次主要终点",
-        "tier": "t4_equity",
-        "tier_label": "待接正股",
-        "kind": "broker_locked",
-        "direction_hint": "达标多 · 未达标空",
-        "execution_rule": "259币股仅2/109命中；接美股正股严卡≥$5且首分钟≥$10万后达标+13.1%/未达-21.1%",
-        "coverage_label": "需美股正股券商（中小盘）",
-        "items": []
-      },
-      {
-        "id": "sig_11",
-        "code": "11",
-        "name": "临床暂停 / 解除 / 上市受理",
-        "tier": "t4_equity",
-        "tier_label": "待接正股",
-        "kind": "broker_locked",
-        "direction_hint": "解除/受理多 · 暂停空",
-        "execution_rule": "259币股0/150命中；接美股正股过流动性门禁后解除+13.1%/暂停-23.8%",
-        "coverage_label": "需美股正股券商（中小盘）",
-        "items": []
-      },
-      {
-        "id": "sig_10",
-        "code": "10",
-        "name": "大股东举牌与要求出售公司",
-        "tier": "t4_equity",
-        "tier_label": "待接正股",
-        "kind": "broker_locked",
-        "direction_hint": "首次举牌/要求出售做多",
-        "execution_rule": "大盘合约弹性小；接美股正股后中小盘首次举牌 5 分钟平均涨 +6.00%",
-        "coverage_label": "需美股正股券商（中小盘）",
-        "items": []
+        "direction_hint": "纯模拟观察（0 实盘资金）",
+        "execution_rule": "纯模拟记录不占实盘资金 · 净新增回购 ≥3% 市值自动记录（排除银行定期授权与新闻综述）；SEC 高管自购与随市增发已彻底停用下线",
+        "coverage_label": "监听 167 家美股 · 纯模拟观察（0 实盘资金）",
+        "empty_note": "纯模拟观察运行中（监听 167 家美股，0 实盘资金），近 30 日暂无 ≥3% 新增回购触发。",
+        "items": [
+          {
+            "date_bj": "2026-12-09",
+            "date_label": "12月9日 周三",
+            "time_label": "06:08 记录",
+            "scheduled_at": "2026-12-09T06:08:21.027188+08:00",
+            "symbol": "NU",
+            "company": "NU",
+            "venues": [],
+            "metric_primary": "新增回购 $20.00亿",
+            "metric_secondary": "占市值 3.4%",
+            "gate_status": "amber",
+            "gate_note": "纯模拟观察（0资金）",
+            "is_upcoming": false,
+            "within_30d": true
+          }
+        ]
       }
     ]
   },
@@ -1023,7 +804,7 @@
       "state_zh": "已平仓",
       "signal_key": "earnings",
       "signal_bucket": "earnings",
-      "signal_label": "1/2 财报双超/双低",
+      "signal_label": "财报主线（盘口放量）",
       "opened_utc": "2026-12-09T21:15:02.278567+00:00",
       "opened_bj": "12-10 05:15:02",
       "opened_date_bj": "2026-12-10",
@@ -1033,6 +814,9 @@
       "year_key": "2026",
       "quantity": "0.15",
       "notional_usd": 48.15,
+      "leverage": 1,
+      "margin_usd": 48.15,
+      "roe_pct": -0.13,
       "pre_signal_anchor_px": 317.59,
       "arrival_mid_px": 317.56,
       "entry_px": 320.97,
@@ -1095,7 +879,7 @@
       "state_zh": "已平仓",
       "signal_key": "sec_alpha_form4",
       "signal_bucket": "sec_alpha",
-      "signal_label": "5 Form 4 高管实买",
+      "signal_label": "已停用 · 历史 SEC 单",
       "opened_utc": "2026-12-09T14:30:05.079457+00:00",
       "opened_bj": "12-09 22:30:05",
       "opened_date_bj": "2026-12-09",
@@ -1105,6 +889,9 @@
       "year_key": "2026",
       "quantity": "0.19",
       "notional_usd": 34.03,
+      "leverage": 2,
+      "margin_usd": 17.02,
+      "roe_pct": -8.76,
       "pre_signal_anchor_px": 175.51,
       "arrival_mid_px": 175.79,
       "entry_px": 179.09,
@@ -1130,17 +917,22 @@
       "hard_sl_pct": -12.0,
       "pnl_source": "exchange_verified",
       "ai_briefing": {
-        "ts_bj": "12-09 22:30:07",
+        "ts_bj": "12-10 12:27:14",
         "track": "non_earnings",
         "track_zh": "非财报精读",
-        "title": "⚠️[降级]非财报精读 FRHC 做多",
-        "subtitle": "开仓均价 $179.0900 · 1.8s · 降级摘要",
-        "body": "[降级摘要] 非财报AI精读暂降级（原因：未抓到公告全文(nw_cache_miss+alpaca_no_recent_match+sec_no_recent_8k)）\n标的：FRHC｜方向：做多(LONG)｜市值：$10.80B(约108.0亿美元)\n提示：未编造任何财务数据，请直接核对盘口量价与原文公告决定离场时机。",
-        "headline": "",
-        "degraded": true,
-        "total_ms": 1772.5,
-        "deepseek_ms": null,
-        "source_note": "nw_cache_miss+alpaca_no_recent_match+sec_no_recent_8k"
+        "title": "🧠非财报精读 FRHC 做多 · 🟡偏多",
+        "subtitle": "开仓均价 $179.0900 · 2.2s · SEC Form4直传+DeepSeek",
+        "body": "【AI判定】🟡 偏多｜✅ 与做多方向一致｜内部人Lukyanov Sergey实买164.6万美元，占市值仅0.015%，信号偏多但体量有限\n【中文标题】SEC Form 4 内部人实买：Lukyanov Sergey 买入 1,645,904 美元（FRHC）（SEC）\n【完整中文摘要】\n1. 事件主体与类别：FRHC 内部人 Lukyanov Sergey 通过 SEC Form 4 申报实买，属内部人增持交易，交易对手为公开市场卖方，原文未披露。\n2. 核心金额与条款：实买金额 1,645,904 美元，占公司约 108.0 亿美元市值约 0.015%，未披露成交股数、均价及买入后持股比例。\n3. 时间线与关键节点：申报时间为 2026-12-09T12:59:10+00:00，SEC 编号 0000929638-26-004586，原文未披露交易具体执行日期。\n4. 实质利好点：内部人以自有资金实买，体现对公司的信心，对情绪面构成正向催化，但金额相对市值极小，实质影响有限。\n5. 风险：单笔小额增持不构成持续买入承诺，缺乏后续增持约束，若基本面无跟进，情绪性溢价易回吐。\n【交易速览】FRHC 做多｜成交均价 $179.0900｜耗时 2.2s｜来源 SEC Form4直传+DeepSeek",
+        "headline": "SEC Form 4 内部人实买：Lukyanov Sergey 买入 $1,645,904 (FRHC)",
+        "degraded": false,
+        "total_ms": 2172.3,
+        "deepseek_ms": 2160.2,
+        "ai_verdict": "偏多",
+        "ai_verdict_badge": "🟡 偏多",
+        "ai_direction_aligned": true,
+        "title_zh": "SEC Form 4 内部人实买：Lukyanov Sergey 买入 1,645,904 美元（FRHC）（SEC）",
+        "wire_source": "sec_edgar",
+        "source_note": "direct_payload_sec_form4"
       },
       "news_source": {
         "link_kind": "direct",
@@ -1149,7 +941,7 @@
         "url": "https://www.sec.gov/Archives/edgar/data/924805/000092963826004586/form4.xml",
         "headline": "SEC Form 4 内部人实买：Lukyanov Sergey 买入 $1,645,904 (FRHC)",
         "wire": "sec_edgar",
-        "body_ref": "nb_f542c20e18"
+        "body_ref": "nb_7239d1c290"
       }
     },
     {
@@ -1166,7 +958,7 @@
       "state_zh": "已平仓",
       "signal_key": "earnings",
       "signal_bucket": "earnings",
-      "signal_label": "1/2 财报双超/双低",
+      "signal_label": "财报主线（盘口放量）",
       "opened_utc": "2026-12-08T21:36:15.501485+00:00",
       "opened_bj": "12-09 05:36:15",
       "opened_date_bj": "2026-12-09",
@@ -1176,6 +968,9 @@
       "year_key": "2026",
       "quantity": "1.84",
       "notional_usd": 46.41,
+      "leverage": 1,
+      "margin_usd": 46.41,
+      "roe_pct": 5.81,
       "pre_signal_anchor_px": 25.588,
       "arrival_mid_px": 25.5885,
       "entry_px": 25.222,
@@ -1201,26 +996,30 @@
       "hard_sl_pct": -2.0,
       "pnl_source": "exchange_verified",
       "ai_briefing": {
-        "ts_bj": "12-09 05:36:24",
+        "ts_bj": "12-10 12:27:17",
         "track": "earnings",
         "track_zh": "财报精读",
-        "title": "⚠️[降级]财报精读 GME 做空",
-        "subtitle": "开仓均价 $25.2220 · 8.6s · 降级摘要",
-        "body": "[降级摘要] 财报AI精读暂降级（原因：未抓到公告全文(search_auth_403+sec_no_recent_8k)）\n标的：GME｜方向：做空(SHORT)｜市值：$13.32B(约133.2亿美元)\n提示：未编造任何财务数据，请直接核对盘口量价与原文公告决定离场时机。",
-        "headline": "",
-        "degraded": true,
-        "total_ms": 8571.1,
-        "deepseek_ms": null,
-        "source_note": "search_auth_403+sec_no_recent_8k"
+        "title": "🧠财报精读 GME 做空 · 🟡偏空",
+        "subtitle": "开仓均价 $25.2220 · 2.4s · 正文直传+DeepSeek",
+        "body": "【AI判定】🟡 偏空｜✅ 与做空方向一致｜营收降9.1%且欧洲归零，GAAP净利腰斩，可转债交换亏4.305亿；营业利润创Q3纪录但靠关店降本，非需求驱动\n【中文标题】GameStop公布2026年第三季度业绩（SEC）\n【完整中文摘要】\n1. 业绩核心：GAAP净利润3330万美元，低于上年7710万美元；调整后净利润1.753亿美元，高于上年1.393亿美元；净销售额7.46亿美元，同比降9.1%，原文未披露市场预期对照\n2. 业绩指引：原文未披露下季及全年营收或EPS指引区间，也未披露上调、下调或维持状态\n3. 关键分部与盈利质量：收藏品销售增47%至3.766亿美元，占净销售额过半；美国净销售额增3.7%至6.396亿美元；欧洲销售为零，上年为9380万美元；毛利率随高毛利产品占比提升而上升，营业利润率由5.0%升至21.9%，SG&A降19.1%\n4. 一次性项目与资产：可转债交换产生4.305亿美元亏损且无净税收益；eBay持股产生3.307亿美元未实现收益；持有现金及短期债券52亿美元，另持eBay股票53亿美元（4340万股）\n5. 回购分红与风险项：原文未披露股票回购授权及股息调整；营收下滑、欧洲业务归零、关店与出售法国业务为主要收缩来源，营业利润增长依赖费用压缩而非销售增长\n【交易速览】GME 做空｜成交均价 $25.2220｜耗时 2.4s｜来源 正文直传+DeepSeek",
+        "headline": "GameStop Discloses Third Quarter 2026 Results",
+        "degraded": false,
+        "total_ms": 2383.3,
+        "deepseek_ms": 2382.1,
+        "ai_verdict": "偏空",
+        "ai_verdict_badge": "🟡 偏空",
+        "ai_direction_aligned": true,
+        "title_zh": "GameStop公布2026年第三季度业绩（SEC）",
+        "wire_source": "sec_edgar",
+        "source_note": "direct_payload"
       },
       "news_source": {
         "link_kind": "direct",
         "status": "resolved",
-        "label": "原始财报公告 (SEC 8-K EX-99)",
+        "label": "原始财报公告 (SEC)",
         "url": "https://www.sec.gov/Archives/edgar/data/1326380/000132638026000074/a991-fy26q3earningsrelease.htm",
         "headline": "GameStop Discloses Third Quarter 2026 Results",
         "wire": "sec_edgar",
-        "filing_date": "2026-12-08",
         "body_ref": "nb_cd79b4f074"
       }
     },
@@ -1238,7 +1037,7 @@
       "state_zh": "已平仓",
       "signal_key": "earnings",
       "signal_bucket": "earnings",
-      "signal_label": "1/2 财报双超/双低",
+      "signal_label": "财报主线（盘口放量）",
       "opened_utc": "2026-12-08T21:05:01.177142+00:00",
       "opened_bj": "12-09 05:05:01",
       "opened_date_bj": "2026-12-09",
@@ -1248,6 +1047,9 @@
       "year_key": "2026",
       "quantity": "0.1",
       "notional_usd": 43.14,
+      "leverage": 1,
+      "margin_usd": 43.14,
+      "roe_pct": 5.41,
       "pre_signal_anchor_px": 419.275,
       "arrival_mid_px": 429.07,
       "entry_px": 431.38,
@@ -1273,26 +1075,30 @@
       "hard_sl_pct": -2.0,
       "pnl_source": "exchange_verified",
       "ai_briefing": {
-        "ts_bj": "12-09 05:05:10",
+        "ts_bj": "12-10 12:27:19",
         "track": "earnings",
         "track_zh": "财报精读",
-        "title": "⚠️[降级]财报精读 SNPS 做多",
-        "subtitle": "开仓均价 $431.3800 · 8.6s · 降级摘要",
-        "body": "[降级摘要] 财报AI精读暂降级（原因：未抓到公告全文(search_auth_403+sec_no_recent_8k)）\n标的：SNPS｜方向：做多(LONG)｜市值：$81.40B(约814.0亿美元)\n提示：未编造任何财务数据，请直接核对盘口量价与原文公告决定离场时机。",
-        "headline": "",
-        "degraded": true,
-        "total_ms": 8588.4,
-        "deepseek_ms": null,
-        "source_note": "search_auth_403+sec_no_recent_8k"
+        "title": "🧠财报精读 SNPS 做多 · 🟡偏多",
+        "subtitle": "开仓均价 $431.3800 · 2.6s · 正文直传+DeepSeek",
+        "body": "【AI判定】🟡 偏多｜✅ 与做多方向一致｜Q4营收超指引上限、积压订单约140亿美元环比增逾30亿，FY27指引中值111.5亿美元同比约增14%，AI需求支撑增长。\n【中文标题】新思科技发布2026财年第四季度及全年财务业绩（SEC）\n【完整中文摘要】\n1. 业绩核心：Q4营收26.12亿美元，上年同期22.55亿美元；全年营收97.74亿美元，同比增约39%，其中Ansys贡献30.30亿美元；GAAP Q4净利润1.62亿美元、摊薄EPS 0.84美元，上年同期为4.487亿美元；Non-GAAP EPS及营业利润率原文摘录未给出具体数值，仅称高于公司预期。\n2. 业绩指引：预计Q1营收中值28.50亿美元，同比增约18%；预计FY2027营收中值111.50亿美元，与投资者日指引一致；原文未披露下季及全年EPS区间。\n3. 关键分部与盈利质量：全年营收增长主要来自Ansys并表贡献30.30亿美元；AI加速算力需求、扩大硅IP机会并推动仿真采用；Non-GAAP营业利润率同比bp、毛利率及自由现金流原文未披露。\n4. 订单与需求：期末积压订单约140亿美元，环比增逾30亿美元，公司称反映产品组合实力与客户需求持续性。\n5. 回购分红与风险项：股票回购授权、股息调整原文未披露；需关注Ansys整合、GAAP净利润同比大幅回落及一次性项目对盈利质量的影响。\n【交易速览】SNPS 做多｜成交均价 $431.3800｜耗时 2.6s｜来源 正文直传+DeepSeek",
+        "headline": "INVESTOR CONTACT : Tushar Jain",
+        "degraded": false,
+        "total_ms": 2561.5,
+        "deepseek_ms": 2560.4,
+        "ai_verdict": "偏多",
+        "ai_verdict_badge": "🟡 偏多",
+        "ai_direction_aligned": true,
+        "title_zh": "新思科技发布2026财年第四季度及全年财务业绩（SEC）",
+        "wire_source": "sec_edgar",
+        "source_note": "direct_payload"
       },
       "news_source": {
         "link_kind": "direct",
         "status": "resolved",
-        "label": "原始财报公告 (SEC 8-K EX-99.1)",
+        "label": "原始财报公告 (SEC)",
         "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526491035/d165275dex991.htm",
         "headline": "INVESTOR CONTACT : Tushar Jain",
         "wire": "sec_edgar",
-        "filing_date": "2026-12-08",
         "body_ref": "nb_65c0c9ba21"
       }
     },
@@ -1310,7 +1116,7 @@
       "state_zh": "已平仓",
       "signal_key": "non_earnings",
       "signal_bucket": "non_earnings",
-      "signal_label": "Non-Earnings News-Armed SIP Burst (ROW7 Max-Profit)",
+      "signal_label": "突发新闻（NewsWare）",
       "opened_utc": "2026-12-07T21:05:04.206843+00:00",
       "opened_bj": "12-08 05:05:04",
       "opened_date_bj": "2026-12-08",
@@ -1320,6 +1126,9 @@
       "year_key": "2026",
       "quantity": "0.92",
       "notional_usd": 29.22,
+      "leverage": 2,
+      "margin_usd": 14.61,
+      "roe_pct": -2.68,
       "pre_signal_anchor_px": 31.356,
       "arrival_mid_px": 31.3765,
       "entry_px": 31.764,
@@ -1381,7 +1190,7 @@
       "state_zh": "已平仓",
       "signal_key": "non_earnings",
       "signal_bucket": "non_earnings",
-      "signal_label": "Non-Earnings News-Armed SIP Burst (ROW7 Max-Profit)",
+      "signal_label": "突发新闻（NewsWare）",
       "opened_utc": "2026-12-07T21:05:02.617040+00:00",
       "opened_bj": "12-08 05:05:02",
       "opened_date_bj": "2026-12-08",
@@ -1391,6 +1200,9 @@
       "year_key": "2026",
       "quantity": "1.06",
       "notional_usd": 33.82,
+      "leverage": 2,
+      "margin_usd": 16.91,
+      "roe_pct": -2.52,
       "pre_signal_anchor_px": 31.45,
       "arrival_mid_px": 31.885,
       "entry_px": 31.91,
@@ -1451,7 +1263,7 @@
       "state_zh": "已平仓",
       "signal_key": "non_earnings",
       "signal_bucket": "non_earnings",
-      "signal_label": "Non-Earnings News-Armed SIP Burst (ROW7 Max-Profit)",
+      "signal_label": "突发新闻（NewsWare）",
       "opened_utc": "2026-12-07T17:25:02.979742+00:00",
       "opened_bj": "12-08 01:25:02",
       "opened_date_bj": "2026-12-08",
@@ -1461,6 +1273,9 @@
       "year_key": "2026",
       "quantity": "2.56",
       "notional_usd": 34.51,
+      "leverage": 2,
+      "margin_usd": 17.25,
+      "roe_pct": -2.28,
       "pre_signal_anchor_px": 13.625,
       "arrival_mid_px": 13.495,
       "entry_px": 13.48,
@@ -1522,7 +1337,7 @@
       "state_zh": "已平仓",
       "signal_key": "non_earnings",
       "signal_bucket": "non_earnings",
-      "signal_label": "Non-Earnings News-Armed SIP Burst (ROW7 Max-Profit)",
+      "signal_label": "突发新闻（NewsWare）",
       "opened_utc": "2026-12-07T13:37:15.408478+00:00",
       "opened_bj": "12-07 21:37:15",
       "opened_date_bj": "2026-12-07",
@@ -1532,6 +1347,9 @@
       "year_key": "2026",
       "quantity": "0.62",
       "notional_usd": 29.36,
+      "leverage": 2,
+      "margin_usd": 14.68,
+      "roe_pct": -1.62,
       "pre_signal_anchor_px": 46.68,
       "arrival_mid_px": 47.0285,
       "entry_px": 47.353,
@@ -1593,7 +1411,7 @@
       "state_zh": "已平仓",
       "signal_key": "non_earnings",
       "signal_bucket": "non_earnings",
-      "signal_label": "Non-Earnings News-Armed SIP Burst (ROW7 Max-Profit)",
+      "signal_label": "突发新闻（NewsWare）",
       "opened_utc": "2026-12-07T13:37:13.857794+00:00",
       "opened_bj": "12-07 21:37:13",
       "opened_date_bj": "2026-12-07",
@@ -1603,6 +1421,9 @@
       "year_key": "2026",
       "quantity": "0.72",
       "notional_usd": 34.08,
+      "leverage": 2,
+      "margin_usd": 17.04,
+      "roe_pct": -1.59,
       "pre_signal_anchor_px": 46.715,
       "arrival_mid_px": 47.32,
       "entry_px": 47.33,
@@ -1663,7 +1484,7 @@
       "state_zh": "已平仓",
       "signal_key": "earnings",
       "signal_bucket": "earnings",
-      "signal_label": "1/2 财报双超/双低",
+      "signal_label": "财报主线（盘口放量）",
       "opened_utc": "2026-12-03T21:10:00.167597+00:00",
       "opened_bj": "12-04 05:10:00",
       "opened_date_bj": "2026-12-04",
@@ -1673,6 +1494,9 @@
       "year_key": "2026",
       "quantity": "4.32",
       "notional_usd": 49.72,
+      "leverage": 1,
+      "margin_usd": 49.72,
+      "roe_pct": 13.54,
       "pre_signal_anchor_px": 11.44,
       "arrival_mid_px": 11.565,
       "entry_px": 11.51,
@@ -1853,7 +1677,7 @@
       "category": "rejected",
       "category_zh": "交易所拒单",
       "reason_zh": "币安风控拒单（委托价超出盘口允许范围）",
-      "headline": "",
+      "headline": "GameStop公布2026年第三季度业绩（SEC）",
       "detail": ""
     },
     {
@@ -3098,25 +2922,25 @@
   ],
   "recent_non_earnings_briefings": [
     {
-      "ts_bj": "12-09 22:30:07",
+      "ts_bj": "12-10 12:27:14",
       "symbol": "FRHC",
       "side": "BUY",
       "side_zh": "做多",
       "position_id": "FORM4:FORM4_DIRECTOR_1M_T10:FRHC:0000929638-26-004586:binance",
       "event_key": "FORM4:FORM4_DIRECTOR_1M_T10:FRHC:0000929638-26-004586",
       "attached_to_trade": true,
-      "wire_source": "",
-      "headline": "",
-      "title_zh": "",
-      "ai_verdict": "",
-      "ai_verdict_badge": "",
-      "ai_direction_aligned": null,
+      "wire_source": "sec_edgar",
+      "headline": "SEC Form 4 内部人实买：Lukyanov Sergey 买入 $1,645,904 (FRHC)",
+      "title_zh": "SEC Form 4 内部人实买：Lukyanov Sergey 买入 1,645,904 美元（FRHC）（SEC）",
+      "ai_verdict": "偏多",
+      "ai_verdict_badge": "🟡 偏多",
+      "ai_direction_aligned": true,
       "ai_direction_warning": "",
-      "title": "⚠️[降级]非财报精读 FRHC 做多",
-      "subtitle": "开仓均价 $179.0900 · 1.8s · 降级摘要",
-      "body": "[降级摘要] 非财报AI精读暂降级（原因：未抓到公告全文(nw_cache_miss+alpaca_no_recent_match+sec_no_recent_8k)）\n标的：FRHC｜方向：做多(LONG)｜市值：$10.80B(约108.0亿美元)\n提示：未编造任何财务数据，请直接核对盘口量价与原文公告决定离场时机。",
-      "degraded": true,
-      "total_ms": 1772.5
+      "title": "🧠非财报精读 FRHC 做多 · 🟡偏多",
+      "subtitle": "开仓均价 $179.0900 · 2.2s · SEC Form4直传+DeepSeek",
+      "body": "【AI判定】🟡 偏多｜✅ 与做多方向一致｜内部人Lukyanov Sergey实买164.6万美元，占市值仅0.015%，信号偏多但体量有限\n【中文标题】SEC Form 4 内部人实买：Lukyanov Sergey 买入 1,645,904 美元（FRHC）（SEC）\n【完整中文摘要】\n1. 事件主体与类别：FRHC 内部人 Lukyanov Sergey 通过 SEC Form 4 申报实买，属内部人增持交易，交易对手为公开市场卖方，原文未披露。\n2. 核心金额与条款：实买金额 1,645,904 美元，占公司约 108.0 亿美元市值约 0.015%，未披露成交股数、均价及买入后持股比例。\n3. 时间线与关键节点：申报时间为 2026-12-09T12:59:10+00:00，SEC 编号 0000929638-26-004586，原文未披露交易具体执行日期。\n4. 实质利好点：内部人以自有资金实买，体现对公司的信心，对情绪面构成正向催化，但金额相对市值极小，实质影响有限。\n5. 风险：单笔小额增持不构成持续买入承诺，缺乏后续增持约束，若基本面无跟进，情绪性溢价易回吐。\n【交易速览】FRHC 做多｜成交均价 $179.0900｜耗时 2.2s｜来源 SEC Form4直传+DeepSeek",
+      "degraded": false,
+      "total_ms": 2172.3
     },
     {
       "ts_bj": "12-08 05:05:04",
@@ -3184,13 +3008,13 @@
   ],
   "news_bodies": {
     "nb_42d7f25cc2": "Broadcom Inc. Announces Fourth Quarter and Fiscal Year 2026 Financial Results and Quarterly Dividend\n• Revenue of $35.4 billion for the fourth quarter, up 97 percent from the prior year period\n• GAAP operating income of $19.4 billion for the fourth quarter; Non-GAAP operating income of $23.6 billion for the fourth quarter\n• GAAP diluted EPS of $3.22 for the fourth quarter; Non-GAAP diluted EPS of $3.91 for the fourth quarter\n• Cash from operations of $14.3 billion for the fourth quarter, less capital expenditures of $0.9 billion, resulted in $13.3 billion of free cash flow, or 38 percent of revenue\n• Quarterly common stock dividend increased by 11 percent from the prior quarter to $0.72 per share\n• First quarter fiscal year 2027 revenue guidance of approximately $38.7 billion, an increase of 100 percent from the prior year period\n• First quarter fiscal year 2027 Non-GAAP operating income guidance of approximately 66 percent of projected revenue (1)\nPALO ALTO, Calif. – December 9, 2026 – Broadcom Inc. (Nasdaq: AVGO), a global technology leader that designs, develops and supplies semiconductor and infrastructure software solutions, today reported financial results for its fourth quarter and fiscal year ended November 1, 2026, provided guidance for its first quarter of fiscal year 2027 and announced its quarterly dividend.\n“The fundamentals of our AI business continue to be strong. In Q4, AI semiconductor revenue of $22.3 billion increased 245% year-over-year,” said Hock Tan, President and CEO of Broadcom Inc. “The robust growth continues in Q1 2027, and we expect AI semiconductor revenue of $26.0 billion.”\n“Broadcom achieved record revenue and operating profit in Q4. Consolidated revenue grew 97% year-over-year to $35.4 billion, and non-GAAP EPS grew 100% year-over-year to $3.91,” said Amie Thuener, CFO of Broadcom Inc. “We expect Q1 2027 consolidated revenue of $38.7 billion, an increase of 100% year-over-year, and we expect to maintain our non-GAAP operating margin at 66%.”\n________________________________\n(1) The Company is not readily able to provide a reconciliation of projected non-GAAP financial measures presented to the relevant projected GAAP measures without unreasonable effort.\nFourth Quarter Fiscal Year 2026 Financial Highlights\nGAAP Non-GAAP\n(Dollars in millions, except per share data) Q4 26 Q4 25 Change Q4 26 Q4 25 Change\nRevenue $ 35,442  $ 18,015  +97 % $ 35,442  $ 18,015  +97 %\nOperating income $ 19,436  $ 7,508  +159 % $ 23,551  $ 11,921...",
+    "nb_7239d1c290": "标的：FRHC；类型：SEC Form 4 内部人实买；申报人：Lukyanov Sergey；实买金额：$1,645,904；申报时间：2026-12-09T12:59:10+00:00；SEC 编号：0000929638-26-004586",
     "nb_cd79b4f074": "GameStop Discloses Third Quarter 2026 Results\nGRAPEVINE, Texas, December 8, 2026 (BUSINESS WIRE) — GameStop Corp. (NYSE: GME) (“GameStop” or the “Company”) today released financial results for the third quarter ended October 31, 2026.\nTHIRD QUARTER HIGHLIGHTS\n• Operating income rose to a third-quarter record of $163.7 million from $41.3 million a year earlier. Gross profit rose $ 68.8 million as sales shifted towards higher-margin products. Selling, general and administrative expenses fell $ 42.2 million, or 19.1%. Operating margin increased to 21.9% from 5.0% .\n• Net sales fell 9.1% year over year to $746.0 million, primarily reflecting planned store closures and the sale of the French business.\n• European sales were zero, compared with $93.8 million a year earlier. U.S. net sales grew 3.7% to $639.6 million .\n• Collectibles sales rose 47% to $376.6 million and accounted for just over half of net sales.\n• GAAP net income fell to $33.3 million from $77.1 million a year earlier as higher income tax expense offset the increase in pretax income. Items outside operating income included a $ 430.5 million loss on the convertible note exchange, which generated no net tax benefit, and a $ 330.7 million unrealized gain on shares of eBay Inc. (“eBay”).\n◦ Adjusted net income rose to $175.3 million from $139.3 million a year earlier. See Schedule II.\n• As of October 31, 2026, GameStop held $5.2 billion in cash, cash equivalents and short-term debt securities, plus $5.3 billion in eBay common stock ( 43.4 million shares).\nNON-GAAP MEASURES AND OTHER METRICS\nAs a supplement to the Company’s financial results presented in accordance with U.S. generally accepted accounting principles (\"GAAP\"), GameStop may use certain non-GAAP measures, such as adjusted SG&A expenses, adjusted operating income (loss), adjusted net income (loss), adjusted net income (loss) per share, adjusted EBITDA and free cash flow. The Company believes these non-GAAP financial measures provide useful information to investors in evaluating the Company’s core operating performance. Schedule II and Schedule III demonstrate the adjustments used for each performance measure. For example, GameStop deducts dividend income from its equity investment when calculating adjusted EBITDA and retains that income when calculating adjusted net income. Free cash flow is net cash provided by (used in) operating activities less capital expenditures, which are investing cash flows, and measures cash remaining after thos...",
     "nb_65c0c9ba21": "PRESS RELEASE\nINVESTOR CONTACT :\nTushar Jain\nSynopsys, Inc.\n650-584-4289\nSynopsys-ir@synopsys.com\nEDITORIAL CONTACT :\nCara Walker\nSynopsys, Inc.\n650-584-5000\ncorp-pr@synopsys.com\nSynopsys Posts Financial Results for Fourth Quarter and Fiscal Year 2026\nResults Summary\n•   Outstanding finish with record fourth-quarter revenue of $2.612 billion and record full-year 2026 revenue of $9.774 billion, exceeding high-end of guidance.\n•   Exiting fiscal year 2026 with record backlog of approximately $14 billion up more than $3 billion quarter over quarter, reflecting portfolio strength and durable customer demand.\n•   Expecting a strong first quarter with revenue of $2.850 billion at the midpoint, up approximately 18% year-over-year (YoY); expecting fiscal year 2027 revenue of $11.150 billion at the midpoint, consistent with guidance provided at Investor Day.\nSUNNYVALE, Calif. – December 08, 2026 – Synopsys, Inc . (Nasdaq: SNPS ) today reported results for its fourth quarter and fiscal year 2026. Revenue for the fourth quarter of fiscal year 2026 was $2.612 billion, compared to $2.255 billion for the fourth quarter of fiscal year 2025. Revenue for fiscal year 2026 was $9.774 billion, an increase of approximately 39% from $7.054 billion in fiscal year 2025. Ansys contributed $3.030 billion in revenue for fiscal year 2026.\n“We achieved a record year while positioning Synopsys to capitalize on the AI transformation of engineering. Fiscal 2026 marked the emergence of a new Synopsys, with a differentiated silicon-to-systems portfolio built for this next era of engineering,” said Sassine Ghazi, president and CEO of Synopsys. “AI is accelerating demand for compute, expanding our silicon IP opportunity, and driving greater adoption of simulation and our ground-truth engines. These dynamics reinforce our confidence in Synopsys’ growth strategy and we’re entering fiscal 2027 from a position of strength.”\n“Strong execution and continued AI-driven demand across the business drove fourth-quarter revenue, non-GAAP operating margin and non-GAAP EPS above our expectations,” said Shelagh Glaser, CFO of Synopsys. “Record backlog of approximately $14 billion, up more than $3 billion sequentially, shows our momentum and reinforces our confidence in achieving our growth targets.”\nGAAP Results\nOn a U.S. generally accepted accounting principles (GAAP) basis, net income for the fourth quarter of fiscal year 2026 was $162.0 million, or $0.84 per diluted share, compared to $448.7 million,...",
     "nb_bd957ff6e4": "IonQ announced a three-year strategic investment agreement with Notch Compute, a company based in Lehi, Utah. The partnership includes the purchase of IonQ's quantum technologies, specifically a full-system Tempo quantum computer featuring 100 physical qubits, which is scheduled for on-premises installation at a Notch facility in the second half of 2027. In addition to the hardware, the agreement covers training programs for enterprise, academic, and government users, as well as funding for summer PhD internships and one-year fellowships for early-career researchers. Notch users are granted immediate access to development through IonQ's quantum cloud. IonQ will also provide quantum key distribution, key management systems, and a precision atomic clock as part of the deployment.",
     "nb_4b63c3c987": "Applied Digital Announces Proposed Offering of $1.49 Billion of Senior Secured Notes to Fund\na data center at Delta Forge 1\nDALLAS, December 7, 2026 (GLOBE NEWSWIRE) — Applied Digital Corporation (NASDAQ: APLD) (“Applied Digital” or the “Company”), a U.S. based AI data center infrastructure company specializing in the design, development, ownership and operation of large-scale, purpose-built campuses serving hyperscale off-takers under long-term contracts, today announced that its subsidiary, APLD ComputeCo 4 LLC (“APLD ComputeCo 4”), intends to offer, subject to market conditions and other factors, $1.49 billion aggregate principal amount of senior secured notes due 2031 (the “Notes”), in a private offering to persons reasonably believed to be qualified institutional buyers in reliance on Rule 144A under the Securities Act of 1933, as amended (the “Securities Act”), and outside the United States to non-U.S. persons in reliance on Regulation S under the Securities Act.\nAPLD ComputeCo 4 intends to use the net proceeds from the offering to (i) fund the development and construction of a 150 MW (critical IT load) data center building (the “Facility”) at Delta Forge 1, Applied Digital’s AI Factory campus in Boyce, Louisiana, (ii) repay in full the aggregate principal balance, if any, plus any accrued interest under the secured bridge loan facility entered into on November 20, 2026, (iii) fund the Project Accounts, including but not limited to the Debt Service Reserve Account, each as defined in the indenture governing the Notes and in accordance with the provisions thereof, and (iv) pay related fees and expenses, including transaction expenses.\nThe Notes will be fully and unconditionally guaranteed by the following subsidiaries of APLD ComputeCo 4: APLD AEX-01 HoldCo LLC, APLD AEX-01 LLC and APLD AEX-01 LandCo LLC (collectively, the “Subsidiary Guarantors”). The Notes and related guarantees will be secured by first-priority liens on (i) substantially all assets of APLD ComputeCo 4 and the Subsidiary Guarantors, other than certain excluded property, and (ii) all equity interests of APLD ComputeCo 4 held by APLD AEX Holdings LLC, a Delaware limited liability company and the direct parent company of APLD ComputeCo 4.\nApplied Digital will provide a customary completion guarantee with respect to the construction and completion of the Facility, under which it will fund APLD ComputeCo 4 as necessary to ensure the timely completion of the Facility.\nThe offering is s...",
     "nb_b5df62d8ba": "CoreWeave announced the pricing of a $3.0 billion equity offering, which includes 7 million shares of Class A common stock and 43 million pre-funded warrants, both priced at $60.00 per share. Additionally, the offering includes 50 million detachable warrants exercisable at $95.00 per share. The company stated that the offering is expected to close on December 9, 2026, subject to customary closing conditions. J.P. Morgan is serving as the lead book-running manager for the transaction. The capital raised is intended to fund the company's growing infrastructure backlog.",
-    "nb_eb7165def0": "UiPath Reports Third Quarter Fiscal 2027 Financial Results\nRevenue of $461 million increased 12 percent year-over-year\nARR of $1.998 billion increased 12 percent year-over-year\nGAAP operating income of $80 million and non-GAAP operating income of $133 million\nNEW YORK, NY – December 3, 2026 – UiPath, Inc. (NYSE: PATH), a leader in business orchestration and automation, today announced financial results for its third quarter fiscal 2027 ended October 31, 2026.\n\"We continued to advance our platform strategy in the third quarter, executing against our key growth pillars: business orchestration and automation technology, industry solutions, and application testing,” said Daniel Dines, UiPath Founder and Chief Executive Officer. \"As AI takes on more complex and high-stakes work, enterprises need exactness, governance, and trust, and that plays directly to UiPath's strengths. We're innovating faster than ever, and the platform we're delivering today, from process orchestration and industry solutions to Cartographer and agentic testing, is the most complete in our history. Thousands of enterprises already trust UiPath with their most critical processes, and by bringing AI agents, deterministic automation, and orchestration together, we're helping them turn AI into measurable outcomes. That positions us well for the significant long-term opportunity ahead.”\nThird Quarter Fiscal 2027 Financial Highlights\n• Revenue of $461 million increased 12 percent year-over-year.\n• ARR of $1.998 billion as of October 31, 2026 increased 12 percent year-over-year.\n• Net new ARR of $60 million.\n• Dollar based net retention rate of 108 percent.\n• GAAP gross margin was 83 percent.\n• Non-GAAP gross margin was 84 percent.\n• GAAP operating income was $80 million.\n• Non-GAAP operating income was $133 million.\n• Net cash flow from operations was $46 million.\n• Non-GAAP adjusted free cash flow was $47 million.\n• Cash, cash equivalents, and marketable securities were $1.406 billion as of October 31, 2026.\n“We are pleased with our execution in the quarter, exceeding guidance across all metrics, delivering revenue and ARR growth of 12% and expanding non-GAAP operating margin by more than 700 basis points year-over-year,” said Hitesh Ramani, UiPath Chief Financial Officer. “Our global footprint is an asset to the business, but it also exposes us to foreign exchange volatility. Our fourth quarter outlook reflects meaningful incremental foreign exchange headwinds since our last earnings call,...",
-    "nb_f542c20e18": "标的：FRHC；类型：SEC Form 4 内部人实买；申报人：Lukyanov Sergey；实买金额：$1,645,904；申报时间：2026-12-09T12:59:10+00:00；SEC 编号：0000929638-26-004586"
+    "nb_eb7165def0": "UiPath Reports Third Quarter Fiscal 2027 Financial Results\nRevenue of $461 million increased 12 percent year-over-year\nARR of $1.998 billion increased 12 percent year-over-year\nGAAP operating income of $80 million and non-GAAP operating income of $133 million\nNEW YORK, NY – December 3, 2026 – UiPath, Inc. (NYSE: PATH), a leader in business orchestration and automation, today announced financial results for its third quarter fiscal 2027 ended October 31, 2026.\n\"We continued to advance our platform strategy in the third quarter, executing against our key growth pillars: business orchestration and automation technology, industry solutions, and application testing,” said Daniel Dines, UiPath Founder and Chief Executive Officer. \"As AI takes on more complex and high-stakes work, enterprises need exactness, governance, and trust, and that plays directly to UiPath's strengths. We're innovating faster than ever, and the platform we're delivering today, from process orchestration and industry solutions to Cartographer and agentic testing, is the most complete in our history. Thousands of enterprises already trust UiPath with their most critical processes, and by bringing AI agents, deterministic automation, and orchestration together, we're helping them turn AI into measurable outcomes. That positions us well for the significant long-term opportunity ahead.”\nThird Quarter Fiscal 2027 Financial Highlights\n• Revenue of $461 million increased 12 percent year-over-year.\n• ARR of $1.998 billion as of October 31, 2026 increased 12 percent year-over-year.\n• Net new ARR of $60 million.\n• Dollar based net retention rate of 108 percent.\n• GAAP gross margin was 83 percent.\n• Non-GAAP gross margin was 84 percent.\n• GAAP operating income was $80 million.\n• Non-GAAP operating income was $133 million.\n• Net cash flow from operations was $46 million.\n• Non-GAAP adjusted free cash flow was $47 million.\n• Cash, cash equivalents, and marketable securities were $1.406 billion as of October 31, 2026.\n“We are pleased with our execution in the quarter, exceeding guidance across all metrics, delivering revenue and ARR growth of 12% and expanding non-GAAP operating margin by more than 700 basis points year-over-year,” said Hitesh Ramani, UiPath Chief Financial Officer. “Our global footprint is an asset to the business, but it also exposes us to foreign exchange volatility. Our fourth quarter outlook reflects meaningful incremental foreign exchange headwinds since our last earnings call,..."
   },
   "alpaca_e2e_logs": [
     {
@@ -3448,21 +3272,21 @@
         "venue": "binance",
         "label": "币安 Binance (U本位合约/现货)",
         "currency": "USDT",
-        "available_usd": 53.48,
+        "available_usd": 59.48,
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "fapi/v2/balance 实查可用 53.48 USDT (精确值 53.47855647 USDT · 默认主力启用)"
+        "status_note": "实时同步余额（12-10 12:04 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
         "label": "Hyperliquid (HIP-3 股票永续)",
         "currency": "USDC",
-        "available_usd": 52.62,
+        "available_usd": 52.68,
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "链上实查 Unified Account 统一账户 · 可用 52.62 USDC (xyz/para 全子盘共享)"
+        "status_note": "实时同步余额（12-10 12:04 BJ）"
       },
       "okx": {
         "venue": "okx",
@@ -3478,19 +3302,19 @@
   },
   "trading_rules": {
     "version": "V1.0 · 实盘交易与分仓规则",
-    "frozen_note": "本页参数与线上实盘实时同步。当前仅 2 条实盘主线（财报主线 + NewsWare 突发新闻非财报主线）；「实盘操作仓」只控制财报交易，非财报突发新闻走独立规则，高管自购与公司随市增发已切为纯模拟观察（0 实盘资金）。",
+    "frozen_note": "本页参数与线上实盘实时同步。当前仅 2 条实盘主线（财报主线 + NewsWare 突发新闻主线）与 1 项纯模拟观察（公司回购 ≥3%）；「实盘操作仓」只控制财报交易，非财报突发新闻走独立规则；美国证监会高管自购与公司随市增发已彻底停用下线（连模拟盘也不再运行）。",
     "live_params": [
       {
         "label": "财报当前杠杆（操作仓控制）",
         "value": "币安 1x / HL 1x（最高 3x）"
       },
       {
-        "label": "财报止损与防误扫",
-        "value": "-2% 止损（瞬间暴跌底线 -5%）"
+        "label": "财报止损与交易所灾备",
+        "value": "-2% 止损 + 交易所原生灾备止损单（瞬间暴跌底线 -5%）"
       },
       {
         "label": "财报分仓方式",
-        "value": "自动近满仓与多场均分（96%/96%）"
+        "value": "自动近满仓与多场均分（96%/96% · 已触发即剔除分母）"
       },
       {
         "label": "非财报突发新闻规则（仅此条非财报实盘）",
@@ -3500,7 +3324,7 @@
     "panel_scope": {
       "title": "「实盘操作仓」管什么、不管什么？",
       "subtitle": "一眼看懂：为什么非财报单不会按操作仓里的 -2% 止损、1 倍杠杆或固定美元金额来开",
-      "why_note": "当前实盘严格只跑 2 条主线（财报主线 + 突发新闻非财报主线），其余高管自购、公司随市增发、公司回购全部为纯模拟观察（0 实盘资金）：① 您在「实盘操作仓」改的所有参数，保存后 10 秒自动生效，但只管「财报交易」；「非财报突发新闻」固定使用独立锁定好的仓位、2 倍杠杆和止损规则，系统不允许跨线修改。② 在财报交易里，只要「启用财报自动分仓」保持勾选，系统就会自动按单场近满仓、同场多家均分来算钱，不会用上面手填的固定美元金额。",
+      "why_note": "当前线上严格只跑 2 条实盘主线（财报主线 + 突发新闻非财报主线）及 1 项纯模拟观察（公司回购 ≥3%，0 实盘资金），高管自购与公司随市增发已彻底停用下线：① 您在「实盘操作仓」改的所有参数，保存后 10 秒自动生效，但只管「财报交易」；「非财报突发新闻」固定使用独立锁定好的仓位、2 倍杠杆和止损规则，系统不允许跨线修改。② 在财报交易里，只要「启用财报自动分仓」保持勾选，系统就会自动按单场近满仓、同场多家均分来算钱，不会用上面手填的固定美元金额。",
       "rows": [
         {
           "param": "杠杆倍数",
@@ -3510,31 +3334,31 @@
         },
         {
           "param": "每笔买多少钱 / 怎么分仓",
-          "earnings": "由操作仓控制：自动分仓已开（单场用 96%/96% 余额，多家均分）；手填的币安 $12.5/HL $25 只在关闭自动分仓或查不到余额时作为备用",
+          "earnings": "由操作仓控制：自动分仓已开（单场用 96%/96% 余额，多家均分，本场已触发标的自动从剩余分母剔除防摊薄）；手填币安 $12.5/HL $25 仅关自动分仓或查不到余额时备用",
           "non_earnings": "独立固定：每笔用实时可用保证金的 30%×2 倍，单笔保证金上限 35%，全部非财报合计上限 80%（查不到余额时按 $15×2 倍备用）",
           "hot_sync": "只对新开财报单生效"
         },
         {
-          "param": "止损与防假跌破保护",
-          "earnings": "由操作仓控制：当前 -2% 止损 + 防瞬间假跌破保护（开仓前 5 秒防误扫，持续跌破 1.5 秒才平；但瞬间暴跌到 -5% 会立刻强平）",
-          "non_earnings": "独立固定：突发新闻 -3.5% 触及即平（2 倍杠杆约 -7%，不设 5 秒延时）；高管自购与随市增发已切为纯模拟观察（0 实盘资金）",
+          "param": "止损、防假跌破与交易所原生灾备",
+          "earnings": "由操作仓控制：当前 -2% 止损 + 前 5 秒防误扫 + 1.5 秒确认（瞬间暴跌到 -5% 立刻强平，停牌保护最长 30 秒防遮挡）；开仓同步挂出交易所原生条件止损单防断网",
+          "non_earnings": "独立固定：突发新闻 -3.5% 触及即平（2 倍杠杆约 -7%，不设 5 秒延时），开仓同步挂出交易所原生条件止损单",
           "hot_sync": "已持仓财报 10 秒同步"
         },
         {
           "param": "固定止盈 / 保本 / 移动止盈",
           "earnings": "由操作仓控制：固定止盈 关 · 保本 关 · 移动止盈 关",
-          "non_earnings": "独立固定：突发新闻不设自动止盈上限（避免大行情卖飞，配合 DeepSeek 精读由您手动卖）",
+          "non_earnings": "独立固定：突发新闻不设自动止盈上限（避免大行情卖飞，配合 4 块中文 AI 精读与明确多/空判定由您手动卖）",
           "hot_sync": "已持仓财报 10 秒同步"
         },
         {
           "param": "15 分钟不涨先走 / 超时平仓",
           "earnings": "超时平仓由操作仓控制（当前：不限时（关闭））；财报不用「15 分钟不涨先走」",
-          "non_earnings": "独立固定：突发新闻拿满 15 分钟盈利不到 +0.5% 就自动先走，已取消 60 分钟强制平仓（走趋势的单不设到期上限，由您手动止盈；遇财报临近自动让位平仓）；高管自购与随市增发仅纯模拟观察",
-          "hot_sync": "财报超时 10 秒同步（固定收盘单除外）"
+          "non_earnings": "独立固定：突发新闻拿满 15 分钟盈利不到 +0.5% 自动先走，已取消 60 分钟强制平仓（走趋势的单不设到期上限，由您手动止盈；遇财报临近自动让位平仓）",
+          "hot_sync": "财报超时 10 秒同步"
         },
         {
-          "param": "最大滑点与防反向急动",
-          "earnings": "由操作仓控制：滑点上限币安 1.8% / HL 1.8%，临门反向波动 ≥0.5% 放弃下单，同公司当季防重锁已开",
+          "param": "滑点、0 成交补枪与防重锁",
+          "earnings": "由操作仓控制：滑点上限币安 1.8% / HL 1.8%，币安 0 成交 450 毫秒内新鲜盘口补枪 1 次，HL 宽点差拦截自动转币安承接 50%，临门反向波动 ≥0.5% 放弃，防重锁已开",
           "non_earnings": "独立固定：突发新闻滑点上限 1.2%、临门反向波动 ≥0.75% 放弃、已经涨跌超 3% 不追、同只股票 30 分钟内不重复开",
           "hot_sync": "只对新开财报单生效"
         }
@@ -3546,39 +3370,39 @@
         "status": "live",
         "status_label": "实盘运行",
         "entry": "覆盖币安与 HL 合计 265 只可交易美股（重点财报池 165 家）；盘前/盘后美股 1 秒涨跌 ≥1.5%（对比前 5 秒均价）且成交 ≥5 万美元、≥3 笔连续成交就顺势进场",
-        "exit": "-2% 止损 + 前 5 秒防假跌破保护（瞬间暴跌底线 -5%）；关闭（不设自动上限，开单后秒推 DeepSeek 精读由您判断何时卖）",
-        "sizing": "自动分仓已开：单场近满仓（1x 用 96% / 2x 用 90% / 3x 用 85%），多家自动均分；操作仓控制"
+        "exit": "-2% 止损 + 交易所原生灾备止损单 + 前 5 秒防假跌破（瞬间暴跌底线 -5%，停牌防遮挡上限 30 秒）；关闭（不设自动上限，开单后秒推 DeepSeek 精读由您判断何时卖）",
+        "sizing": "自动分仓已开：单场近满仓（1x 用 96% / 2x 用 90% / 3x 用 85%），多家均分且已触发标的即刻移出分母；HL 宽点差/薄盘自动转币安承接 50%"
       },
       {
         "track": "非财报 · 突发新闻 + 盘口确认（实盘主线 ②）",
         "status": "live",
         "status_label": "实盘运行",
         "entry": "71 家中大盘美股（市值 40 亿–1000 亿美元）在 5 大正规商业通讯社发稿后盯盘 30 秒，美股 5 秒同向涨跌 1.2%–3.0% 且成交 ≥5 万美元、≥5 笔就顺势进场（工作日近 24 小时含夜盘）；状态：正式版 NewsWare 商用订阅运行中（若订阅失效会自动停单保护，只记录不下单）",
-        "exit": "-3.5% 硬止损触及即平（2 倍杠杆约 -7%）；拿满 15 分钟盈利不到 +0.5% 自动先走；不设到期上限，走趋势的单由您看盘手动卖（25 秒自动同步），遇财报临近按让位规则平仓",
-        "sizing": "独立固定：每笔用实时可用保证金的 30%×2 倍（单笔上限 35%），全部非财报总占用上限 80%"
+        "exit": "-3.5% 硬止损触及即平（2 倍杠杆约 -7%）+ 交易所原生灾备止损单；拿满 15 分钟盈利不到 +0.5% 自动先走；不设到期上限，走趋势的单由您看盘手动卖（每 8 秒持仓核对同步），遇财报临近按让位规则平仓",
+        "sizing": "独立固定：每笔用实时可用保证金的 30%×2 倍（单笔上限 35%），全部非财报总占用上限 80%；隔夜手动持仓不再阻塞非财报盯盘"
       },
       {
-        "track": "高管自购 / 公司随市增发（美国证监会）",
+        "track": "公司回购 ≥3%（唯一模拟观察）",
         "status": "shadow",
-        "status_label": "纯模拟观察（0 实盘资金）",
-        "entry": "免费直连美国证监会官网，监听 167 家美股合约，仅记录次日美股开盘 09:30:05–09:35:00（美东）模拟表现、申报滞后时长与相对内部人买价偏离度",
-        "exit": "纯模拟观察日志供复盘验证，绝不向实盘通道发送任何真实订单",
+        "status_label": "纯模拟观察",
+        "entry": "监听 167 家美股，净新增回购 ≥3% 市值触发记录（排除银行定期授权与综述）",
+        "exit": "只记模拟账本供复盘验证，绝不动用真钱、绝不下实盘单",
         "sizing": "纯模拟观察（0 实盘资金 / $0）"
       },
       {
-        "track": "公司回购 / 临时重大公告 / 极端暴涨暴跌",
-        "status": "shadow",
-        "status_label": "仅模拟观察",
-        "entry": "新增回购 ≥3% 市值；公司临时重大公告归档；盘前/盘后 30 秒暴涨暴跌 8%–30% 且成交 ≥100 万美元（≥40 笔，含千亿超大盘股）",
-        "exit": "只记模拟账本供复盘验证，绝不动用真钱、绝不下实盘单",
-        "sizing": "不占实盘资金（$0）"
+        "track": "高管自购 / 公司随市增发（美国证监会）",
+        "status": "retired",
+        "status_label": "已停用下线",
+        "entry": "已彻底停用下线（连模拟盘也不再运行），系统状态不再将其标为异常离线",
+        "exit": "不再产生任何新信号或模拟单；历史真实成交（如 FRHC）仍完整保留在业绩账本与明细中不丢账",
+        "sizing": "已停用（$0）"
       }
     ],
     "cards": [
       {
         "kicker": "规则 01 · 怎么开仓",
-        "title": "2 条实盘主线（财报、突发新闻）与纯模拟观察分别怎么触发？",
-        "badge": "2 条实盘主线",
+        "title": "2 条实盘主线与 1 项模拟观察分别怎么触发？",
+        "badge": "2 实盘 · 1 模拟",
         "tone": "live",
         "items": [
           {
@@ -3587,39 +3411,39 @@
           },
           {
             "lead": "实盘主线 ② 非财报突发新闻 + 盘口确认（NewsWare 实盘）：",
-            "text": "只做 71 家市值 40 亿–1000 亿美元的中大盘美股，只认 BusinessWire、PR Newswire、GlobeNewswire、ACCESSWIRE、Newsfile 五大正规商业通讯社。不再靠开单前 13 类人工或 AI 分类，而是 1 毫秒删掉垃圾广告、参会获奖与无金额合作软文后盯盘 30 秒（同时往前核对 1.5 秒的瞬间异动），美股 5 秒内放量涨跌 1.2%–3.0%、同向成交 ≥5 万美元且 ≥5 笔就顺势进场（增发及重大利空禁追多、现金收购或药监获批等重大利好禁做空）；工作日近 24 小时运行，覆盖盘前、盘中、盘后与夜盘。"
+            "text": "只做 71 家市值 40 亿–1000 亿美元的中大盘美股，只认 BusinessWire、PR Newswire、GlobeNewswire、ACCESSWIRE、Newsfile 五大正规商业通讯社。1 毫秒删掉垃圾广告、参会获奖与无金额合作软文后盯盘 30 秒（同时往前核对 1.5 秒的瞬间异动），美股 5 秒内放量涨跌 1.2%–3.0%、同向成交 ≥5 万美元且 ≥5 笔就顺势进场（低价增发及重大利空禁追多、现金收购或药监获批等重大利好禁做空）；工作日近 24 小时运行，覆盖盘前、盘中、盘后与夜盘。"
           },
           {
-            "lead": "纯模拟观察 ① 高管自购 & 公司随市增发（0 实盘资金）：",
-            "text": "免费直连美国证监会官网监听 167 家美股合约，现已锁定为纯模拟观察模式（0 实盘资金，绝不下真单）；完整记录高管自购与随市增发公告、申报滞后时长以及次日开盘价相对内部人买价的偏离度，供复盘研究。"
+            "lead": "纯模拟观察 · 公司回购 ≥3%（0 实盘资金）：",
+            "text": "监听 167 家美股净新增回购 ≥3% 市值事件，仅写模拟观察日志供复盘验证，绝不动用真钱、绝不下实盘单。"
           },
           {
-            "lead": "纯模拟观察 ② 公司回购 / 临时公告 / 极端暴涨暴跌（0 真实下单）：",
-            "text": "「公司回购」「公司临时重大公告归档」「盘前/盘后极端暴涨暴跌（30 秒涨跌 8%–30%、成交 ≥100 万美元、≥40 笔、大盘齐涨跌超过 2 家自动拦截，含超千亿美元大盘股）」目前全部仅记模拟账本，绝不下真单。"
+            "lead": "已彻底停用下线 · 高管自购与公司随市增发：",
+            "text": "美国证监会高管自购与公司随市增发因申报滞后与胜率不达标，现已彻底停用下线（连模拟盘也不再运行）；系统状态不再把停用模块标为离线故障，历史真实成交继续保留在账本中便于核对。"
           }
         ]
       },
       {
-        "kicker": "规则 02 · 钱怎么分",
-        "title": "单场与多场怎么分仓？财报怎么优先用钱？",
-        "badge": "资金与让位",
+        "kicker": "规则 02 · 钱怎么分与防漏单",
+        "title": "单场多场怎么分仓？0 成交与 HL 薄盘怎么补救？",
+        "badge": "分仓与补救",
         "tone": "warn",
         "items": [
           {
-            "lead": "财报自动分仓（当前已开启）：",
-            "text": "同一盘前或盘后只剩 1 家发财报时，自动近满仓动用两家交易所实时可用余额（1 倍用 96% / 2 倍用 90% / 3 倍用 85%）。同场有 2 家及以上时，按剩余未发财报的家数在币安和 HL 总可用资金之间拉平分配：先给「只在币安上线」的股票留足币安额度，两所都有的股票优先走流动性更好的币安、不够再补 HL；单只股票最多占总资金 55%，低于交易所最小下单额（币安 $5 / HL $10）自动并到一侧防碎单；先平掉的单释放出的资金立刻回流给同场后面的公司。"
+            "lead": "财报自动分仓 + 本场已触发标的防误计（当前已开启）：",
+            "text": "同一盘前或盘后只剩 1 家发财报时，自动近满仓动用两家交易所实时可用余额（1 倍用 96% / 2 倍用 90% / 3 倍用 85%）。同场有 2 家及以上时，按剩余未发财报家数拉平分配，且本场一旦触发或开过单的股票立刻从剩余分母移除（彻底防止已触发标的误摊后续公司资金）；先给「仅币安上线」的股票留足币安额度，双所股优先走流动性更好的币安、不够再补 HL，单只最多占总资金 55%，先平仓释放的资金立刻回流同场后续公司。"
+          },
+          {
+            "lead": "币安 0 成交 450 毫秒补枪 + HL 宽点差自动转币安承接 50%：",
+            "text": "如果币安首笔挂单因盘口瞬间跳走出现 0 成交，系统在 450 毫秒内拉取最新新鲜买一/卖一盘口自动补枪 1 次；若仍未成交立即推送 0 成交强提醒方便您第一时间复盘。如果 HL 因买卖价差过宽（超 1.0%）或盘口过薄触发拦截，系统会自动把原 HL 计划额度的 50% 转由币安承接成交，既防天价滑点又不白白踏空整波行情。"
+          },
+          {
+            "lead": "非财报独立资金池 + 隔夜手动持仓不阻塞盯盘：",
+            "text": "非财报突发新闻每笔自动用实时可用保证金的 30% × 2 倍杠杆（单笔保证金上限 35%，全部非财报在持仓位合计上限 80%；查不到余额时按 $15×2 倍备用）。财报固定绝对优先（财报前 40 分钟行情让路、前 95 分钟停开日内非财报、前 35 分钟清非财报腾钱），但您自行留仓的隔夜手动持仓不再误阻塞非财报日常盯盘。"
           },
           {
             "lead": "财报手动固定模式（关自动分仓或余额异常备用）：",
             "text": "关闭自动分仓开关、给单家公司设过专属金额、或读不到实时余额时，自动改用操作仓手填的固定金额（当前币安 $12.5×1x / HL $25×1x）；HL 单只股票最大下单额当前设为「不限（填 0，适合当前中小资金）」。"
-          },
-          {
-            "lead": "非财报突发新闻独立资金池（不受操作仓影响）：",
-            "text": "每笔自动用实时可用保证金的 30% × 2 倍杠杆（单笔保证金上限 35%，全部非财报在持仓位合计上限 80%；查不到余额时按 $15×2 倍 = $30 备用）。半仓以下的轻仓单优先只走币安，防止 HL $10 最低门槛把轻仓意外放大。"
-          },
-          {
-            "lead": "财报绝对优先：三层让位 + 杠杆防串改：",
-            "text": "① 同一只股票绝不会在财报和非财报两条线同时持有；② 财报前 40 分钟，非财报主动断开美股行情连接让路给财报；③ 财报优先用钱：日内突发新闻在财报前 95 分钟起（最多提前 4 小时）禁止新开单，跨日类规则保留提前 16 小时留钱保护（当前高管自购与增发已切为纯模拟观察，0 资金占用）；财报前 35 分钟或财报保证金不够时，系统会自动平掉非财报单腾出资金；两条线各自维护杠杆，下单前必核对重设，绝不互相串改。"
           }
         ]
       },
@@ -3631,15 +3455,15 @@
         "items": [
           {
             "lead": "财报日历核对与发单前硬检查：",
-            "text": "财报现在完全看美股盘口真实放量，不再按 EPS/营收预期分歧、分析师人数或财报币种拦单；日历红灯只拦「不同来源日期相差超 3 天」或「盘前/盘后时间待定」的公司。下单前如果美股行情延迟超 0.15 秒、交易所报价过期（HL 超 2.5 秒 / 币安超 10 秒）、HL 买卖价差超 1.0%、两家交易所差价超 1.2%、预计滑点超操作仓上限（当前币安 1.8% / HL 1.8%）、价格已经涨跌过多（盘口 3.0% / 新闻 4.0%–6.0%）、或前 15 秒刚反向急动 ≥0.5%，一律放弃；整个发单耗时超限（币安超 0.5 秒 / HL 超 0.6 秒）直接放弃不追。"
+            "text": "财报现在完全看美股盘口真实放量，不再按 EPS/营收预期分歧、分析师人数或财报币种拦单；日历只拦「不同来源日期相差超 3 天」或「盘前/盘后时间待定」的公司。下单前如果美股行情延迟超 0.15 秒、交易所报价过期（HL 超 2.5 秒 / 币安超 10 秒）、HL 买卖价差超 1.0%、两家交易所差价超 1.2%、预计滑点超操作仓上限（当前币安 1.8% / HL 1.8%）、价格已经涨跌过多（盘口 3.0% / 新闻 4.0%–6.0%）、或前 15 秒刚反向急动 ≥0.5%，一律放弃；发单超时（币安超 0.5 秒 / HL 超 0.6 秒）直接放弃不追。"
           },
           {
-            "lead": "防重复追单与冷却期：",
-            "text": "财报开启「同公司当季只做第一波」防重锁（当前已开启，18 小时及当季只吃最快那一波，挡掉慢消息二次追单）；备用文字通道门槛当前为 0%（当前盘口放量模式自动跳过）。非财报同一只股票 30 分钟内不重复开单，持仓未平前绝不加仓。"
+            "lead": "防重复追单锁与冷却期：",
+            "text": "财报开启「同公司当季只做第一波」防重锁（当前已开启，18 小时及当季只吃最快那一波，挡掉慢消息二次追单）。非财报同一只股票 30 分钟内不重复开单，持仓未平前绝不加仓。"
           },
           {
             "lead": "非财报垃圾广告清理、双向语义硬锁与危险时段避让：",
-            "text": "自动剔除律师事务所集体诉讼广告（占原始推送 57.6%）、付费研报推广、参会获奖软文、无金额合作蹭热点稿、旧闻续篇及财报关联稿；只做 71 家市值 40 亿–1000 亿美元的中大盘股，且强制核对标题主语防蹭热点；双向语义硬锁：公司低价增发新股、可转债、药监拒批或临床失败、监管调查、财报重述、核心高管突辞、下调指引或产品召回泄密时严禁追多，现金收购要约、药监正式获批、大额回购或特别分红时严禁盲目做空；主动避开美股开盘前 5 分钟（美东 09:29–09:35）、夜盘刚开盘 5 分钟（美东 21:00–21:05）及每日交易所维护期（美东 20:00–21:00）；发稿后已涨跌超 3% 绝不追高；美国证监会高管自购与随市增发当前已锁死为纯模拟观察（0 实盘资金）。"
+            "text": "自动剔除律所集体诉讼广告（占原始推送 57.6%）、付费研报推广、参会获奖软文、无金额合作蹭热点稿、旧闻续篇及财报关联稿；只做 71 家市值 40 亿–1000 亿美元的中大盘股，且强制核对标题主语防蹭热点；双向语义硬锁：公司低价增发新股、可转债、药监拒批或临床失败、监管调查、财报重述、核心高管突辞、下调指引或产品召回泄密时严禁追多，现金收购要约、药监正式获批、大额回购或特别分红时严禁盲目做空；主动避开美股开盘前 5 分钟（美东 09:29–09:35）、夜盘刚开盘 5 分钟（美东 21:00–21:05）及每日交易所维护期（美东 20:00–21:00）；发稿后已涨跌超 3% 绝不追高。"
           },
           {
             "lead": "正式版 NewsWare 商用订阅与异常停单保护：",
@@ -3649,55 +3473,55 @@
       },
       {
         "kicker": "规则 04 · 怎么止损与平仓",
-        "title": "系统什么时候自动平仓？手动卖掉多久同步？",
-        "badge": "每秒查 4 次",
+        "title": "交易所原生灾备止损、每 8 秒核对与自动出场",
+        "badge": "双重硬止损",
         "tone": "live",
         "items": [
           {
-            "lead": "财报止损 + 防开仓瞬间假跌破（每 0.25 秒检查一次）：",
-            "text": "硬止损按操作仓设定（当前 -2%）执行。为了防止刚开仓头 5 秒盘口清淡被一根假毛刺扫掉，财报开启防误扫保护：① 开仓前 5 秒防误扫，且连续跌破满 1.5 秒才确认平仓；② 优先看标记价与买一卖一中间价，不被瞬间空档吓出；③ 同步拿美股正股实时价（需偏离 ≥0.5%）和另一家交易所价格（≥0.3%）互相核对。但如果真的瞬间暴跌触及极端底线（当前 -5%），无视 5 秒保护立刻市价强平保本金！"
+            "lead": "财报止损 + 交易所原生灾备止损单 + 30 秒停牌防遮挡：",
+            "text": "硬止损按操作仓设定（当前 -2%）每秒检查 4 次，同时开仓后立即在币安条件止损单与 HL 触发止损端挂出交易所原生灾备保护单（即使网络中断也能由交易所直接强平）。刚开仓头 5 秒开启防误扫保护（持续跌破 1.5 秒才平，并核对美股正股实时价与另一所价格），但遇到美股停牌无成交时最多暂停 30 秒防遮挡；一旦瞬间暴跌触及极端底线（当前 -5%），无视一切延时立刻市价强平保本金。"
           },
           {
             "lead": "财报止盈、保本、移动止盈与超时平仓：",
-            "text": "全部由「实盘操作仓」控制（填 0 就是关闭）：固定止盈【关闭（不设自动上限，开单后秒推 DeepSeek 精读由您判断何时卖）】；保本止损【关闭】；移动止盈【关闭】；超时平仓【不限时（关闭）】。默认不设自动止盈上限，开单后几秒内把 Bark 提醒和 DeepSeek 财报中文精读推到手机，由您判断落袋时机。"
+            "text": "全部由「实盘操作仓」控制（填 0 就是关闭）：固定止盈【关闭（不设自动上限，开单后秒推 DeepSeek 精读由您判断何时卖）】；保本止损【关闭】；移动止盈【关闭】；超时平仓【不限时（关闭）】。默认不设自动止盈上限，开单后几秒内推送完整 4 块中文 AI 报道摘要与多/空方向判定，由您判断落袋时机。"
           },
           {
             "lead": "非财报突发新闻自动出场（不受操作仓影响）：",
-            "text": "突发新闻设两道自动保护，走趋势的单不限时：① 亏到 -3.5%（2 倍杠杆约 -7%）立刻市价止损（不设 5 秒延时）；② 拿满 15 分钟如果盈利还不到 +0.5%，说明行情没走出来，自动先走省得磨耗；已正式取消 60 分钟强制平仓，走趋势的赚钱单不设到期上限，全权由您看盘结合 DeepSeek 精读手动止盈（25 秒自动同步），只有临近高优先级财报时才按让位规则自动平仓腾钱。高管自购与随市增发当前均为纯模拟观察（0 实盘资金）。"
+            "text": "突发新闻设两道自动保护 + 交易所原生灾备止损单，走趋势的单不限时：① 亏到 -3.5%（2 倍杠杆约 -7%）立刻市价止损（不设 5 秒延时）；② 拿满 15 分钟如果盈利还不到 +0.5%，说明行情没走出来，自动先走省得磨耗；已正式取消 60 分钟强制平仓，走趋势的赚钱单不设到期上限，全权由您看盘结合 AI 精读手动止盈，只有临近高优先级财报时才按让位规则自动平仓腾钱。"
           },
           {
-            "lead": "交易所手动平仓 25 秒自动同步 + 失败重试提醒：",
-            "text": "您随时可以直接打开 Hyperliquid 或币安 App（切到实盘子账号 → 合约 → 持仓 → 市价平仓）提前止盈或止损；东京每 25 秒核对一次交易所真实持仓，确认已清空后（约 25–50 秒）自动记为「手动平仓同步」，停止自动止损并刷新看板盈亏。若自动平仓遇交易所网络异常，系统会按 1 秒、2 秒、4 秒、8 秒、15 秒自动阶梯重试，并在第 1 次和第 3 次失败时发强提醒推送。"
+            "lead": "每 8 秒异步持仓核对 + 紧急止损 1.5 秒封顶重试：",
+            "text": "您随时可以直接打开 Hyperliquid 或币安 App（切到实盘子账号 → 合约 → 持仓 → 市价平仓）提前止盈或止损；东京每 8 秒异步核对一次交易所真实持仓，确认已清空后自动记为「手动平仓同步」，撤销残留灾备止损单并刷新看板盈亏。若自动止损遇交易所网络波动，紧急平仓会快速阶梯重试且单次等待间隔严格封顶 1.5 秒，并即时推送提醒。"
           }
         ]
       },
       {
-        "kicker": "规则 05 · 新闻怎么挑赚钱信号",
-        "title": "NewsWare 怎么判断是不是赚钱信号？为什么不用旧 13 类清单？",
-        "badge": "选股机制",
+        "kicker": "规则 05 · 新闻选股与开仓后 AI 精读",
+        "title": "怎么挑赚钱信号？4 块中文精读与自愈补全怎么工作？",
+        "badge": "极速+精读",
         "tone": "info",
         "items": [
           {
-            "lead": "已淘汰开单前的「13 类固定清单 / AI 预分类」：",
-            "text": "早期先用 13 类清单和大模型逐条读新闻再决定开不开单，但实测会拖慢几百毫秒错过最佳买点，还容易漏掉清单外的特大利好（如三期临床成功、百亿级算力大单），或者被标题写得漂亮、大资金根本不买账的弱消息骗进去；现在实盘已全面升级为「1 毫秒筛掉垃圾广告 + 美股真金白银投票」。"
-          },
-          {
-            "lead": "现在的实战三步法（删垃圾 → 盯盘 30 秒 → 真资金投票）：",
+            "lead": "实战三步法（1 毫秒删垃圾 → 盯盘 30 秒 → 美股真资金投票）：",
             "text": "① 正式版 NewsWare 新闻一到，1 毫秒内直接删掉占量 57.6% 的律所集体诉讼广告、付费研报和财报稿；② 其余 40 亿–1000 亿美元中大盘股的干净商业通稿，全部自动盯盘 30 秒；③ 不靠猜标题，看美股真实逐笔成交投票——5 秒内打出 1.2% 以上涨跌，且同方向成交额 ≥5 万美元、≥5 笔真资金进场才开单。"
           },
           {
-            "lead": "成交后再发 DeepSeek 中文精读（零延迟拖累）：",
-            "text": "单子已经买进去之后，后台再把新闻原文交给 DeepSeek 提炼中文核心要点推到手机，并挂在「交易记录与滑点」里，只帮您判断什么时候止盈，绝不耽误开单那一瞬间。"
+            "lead": "开仓后秒推 4 块完整中文报道摘要 + 强制多/空判定：",
+            "text": "单子成交后再由后台把原文交给 DeepSeek 提炼 4 块完整中文报道摘要（核心事实、定量影响、隐含风险、操作提示）并推到手机和「交易记录与滑点」页；每份报告强制给出明确的偏多或偏空方向判定（绝不输出模棱两可的“中性”），若判定与持仓反向会自动标红预警。"
           },
           {
-            "lead": "增发与可转债方向硬锁（防反手接盘）：",
+            "lead": "异常自动自愈补全（消灭降级占位）：",
+            "text": "如果开仓瞬间因新闻源挂网延迟或网络抖动出现首次摘要抓取失败，后台自动按阶梯延后重试补全，看板发布同步器也会对历史残留的降级摘要用已解析出的正式公告全文自动补齐并独立缓存，绝不破坏原始成交日志。"
+          },
+          {
+            "lead": "低价增发与可转债双向语义硬锁（防反手接盘）：",
             "text": "遇到公司低价增发新股、二次配售、随市卖新股或发行可转债等明确稀释利空，系统严禁反手追多（只准顺势做空），杜绝盘前短暂反弹把我们套在高位；正常的新品、AI 或数据服务发布不受影响。"
           }
         ]
       },
       {
         "kicker": "规则 06 · 收益特点与易混点速查",
-        "title": "老记混？胜率结构、为什么有时没开单、以及账户模式一页讲清",
+        "title": "胜率结构、为什么有时没开单、以及账户模式一页讲清",
         "badge": "防混速查",
         "tone": "warn",
         "items": [
@@ -3711,11 +3535,11 @@
           },
           {
             "lead": "下单价格怎么保护（既不吃天价滑点，也不怕限价漏单）：",
-            "text": "开仓和平仓都不是无保护市价单，也不是拿过期旧价死卡，而是按交易所当时真实的买一/卖一最优价加上允许滑点范围立刻成交：盘口再薄也不会吃出 3%–5% 巨额滑点，也不会因为旧参考价卡死而漏单；平仓后的盈亏和推送全部按交易所实际成交回执核对。"
+            "text": "开仓和平仓都不是无保护市价单，也不是拿过期旧价死卡，而是按交易所当时真实的买一/卖一最优价加上允许滑点范围立刻成交；币安 0 成交 450 毫秒内新鲜盘口补枪 1 次，HL 宽点差拦截自动转币安承接 50%，平仓后的盈亏和推送全部按交易所实际成交回执核对。"
           },
           {
             "lead": "Hyperliquid 统一账户模式与 0.08% 优先费：",
-            "text": "现在中小资金阶段，HL 用的是「统一账户」模式，好处是所有资金合在一起用，不会拆散到多个股票子分区里；按 HL 规则，统一账户不能叠加优先成交费。以后加仓做大资金、空仓切回「标准账户」模式后，账户里已经备好的 11.01 枚 HYPE 会自动开启 0.08% 优先加速通道。"
+            "text": "现在中小资金阶段，HL 用的是「统一账户」模式，好处是所有资金合在一起用，不会拆散到多个股票子分区里；按 HL 规则，统一账户不能叠加优先成交费。以后加仓做大资金、空仓切回标准模式后，账户里备好的 HYPE 会自动开启 0.08% 优先加速通道。"
           }
         ]
       }
@@ -3730,7 +3554,7 @@
       },
       {
         "name": "财报自动分仓开关",
-        "live_val": "已开启（单场用 96%/96%，多家均分）",
+        "live_val": "已开启（单场用 96%/96%，多家均分，已触发剔除分母）",
         "default_val": "开启（单场近满仓 + 多家均分）",
         "ne_val": "不适用（固定按 30%×2x）",
         "scope": "财报由操作仓控制（开启时覆盖手填金额）"
@@ -3746,14 +3570,14 @@
         "name": "HL 单只股票最大下单额",
         "live_val": "不限（填 0，适合当前中小资金）",
         "default_val": "0（不限）",
-        "ne_val": "按 35% 单笔保证金上限控制",
+        "ne_val": "按 35% 单笔保证金上限控制（HL 宽点差转币安 50%）",
         "scope": "财报由操作仓控制（大资金防滑点用）"
       },
       {
-        "name": "硬止损",
-        "live_val": "-2%（瞬间暴跌底线 -5%）",
-        "default_val": "-2%（瞬间暴跌底线 -5%）",
-        "ne_val": "突发新闻 -3.5%（2x 约 -7%；高管自购与随市增发纯模拟观察）",
+        "name": "硬止损与交易所灾备",
+        "live_val": "-2% + 交易所原生灾备止损（暴跌底线 -5%）",
+        "default_val": "-2% + 原生灾备止损（暴跌底线 -5%）",
+        "ne_val": "突发新闻 -3.5%（2x 约 -7%）+ 原生灾备止损",
         "scope": "财报由操作仓控制，10 秒同步到已持仓单"
       },
       {
@@ -3767,27 +3591,27 @@
         "name": "超时 / 15 分钟不涨先走",
         "live_val": "不限时（关闭）",
         "default_val": "0（不限时）",
-        "ne_val": "突发新闻满 15 分钟盈利 <+0.5% 先走 / 不设到期上限（趋势单手动卖）；证监会公告纯模拟观察",
+        "ne_val": "突发新闻满 15 分钟盈利 <+0.5% 先走 / 不设到期上限（趋势单手动卖）",
         "scope": "财报超时 10 秒同步；非财报独立固定"
       },
       {
-        "name": "最大允许滑点与 HL 优先费",
-        "live_val": "币安 1.8% / HL 1.8% · HL 优先费 0.08%",
+        "name": "最大允许滑点与补枪",
+        "live_val": "币安 1.8%（0成交450ms补枪1次）/ HL 1.8% · HL 优先费 0.08%",
         "default_val": "币安 1.8% / HL 1.8% · HL 优先费 0.08%",
-        "ne_val": "突发新闻 1.2%（证监会公告纯模拟观察）",
-        "scope": "财报由操作仓控制（HL 优先费需标准账户模式生效）"
+        "ne_val": "突发新闻 1.2%（HL 宽点差转币安承接 50%）",
+        "scope": "财报由操作仓控制（HL 优先费需标准模式生效）"
       },
       {
         "name": "临门反向急动放弃",
         "live_val": "下单前 15 秒反向急动 ≥0.5% 自动放弃",
         "default_val": "0.5%（前 15 秒反向急动放弃）",
-        "ne_val": "突发新闻 0.75%（证监会公告纯模拟观察）",
+        "ne_val": "突发新闻 0.75%",
         "scope": "财报由操作仓控制（仅对新开单生效）"
       },
       {
-        "name": "防重复追单锁与文字门槛",
-        "live_val": "防重锁已开 · 备用文字门槛 0%（盘口放量模式跳过）",
-        "default_val": "防重锁开 · 备用文字门槛 0%",
+        "name": "同公司当季防重复追单锁",
+        "live_val": "防重锁已开启",
+        "default_val": "防重锁开启（同公司当季只吃第一波）",
         "ne_val": "同只股票 30 分钟冷却 + 持仓不加仓",
         "scope": "财报由操作仓控制（仅对新开单生效）"
       }
@@ -3796,17 +3620,17 @@
       {
         "step": "1",
         "title": "平时不用盯盘",
-        "desc": "系统按本页规则 24 小时自动盯盘、分钱、让路和止损；财报与非财报通道严格分开，互不干扰。"
+        "desc": "系统按本页规则 24 小时自动盯盘、分钱、补枪、挂交易所灾备止损和让路；财报与非财报通道严格分开，隔夜手动持仓也不阻塞盯盘。"
       },
       {
         "step": "2",
-        "title": "收到推送看原文和精读",
-        "desc": "每笔实盘成交几秒内推 Bark 通知和 DeepSeek 中文精读，并在「交易记录与滑点」自动挂上原始新闻链接与全文展开，帮您判断何时止盈。"
+        "title": "收到推送看 4 块精读与方向判定",
+        "desc": "每笔实盘成交几秒内推 Bark 通知和带明确多/空判定的 4 块中文报道摘要，并在「交易记录与滑点」挂上原文与自动自愈补全。"
       },
       {
         "step": "3",
         "title": "改财报参数进操作仓",
-        "desc": "想调财报杠杆（1–3 倍）、自动分仓或止盈止损时，进「实盘操作仓」点保存，10 秒自动同步到东京；随时也能在交易所手动卖，25 秒自动同步账本。"
+        "desc": "想调财报杠杆（1–3 倍）、自动分仓或止盈止损时，进「实盘操作仓」点保存，10 秒自动同步到东京；随时也能在交易所手动卖，每 8 秒自动核对同步账本。"
       }
     ]
   },

@@ -1,18 +1,16 @@
 ﻿signal_code,signal_name,tier,date_bj,time_label,symbol,company,venues,metric_primary,metric_secondary,status
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-10,22:30前,CIEN,Ciena,Binance/Hyperliquid,EPS 2.08,营收 $17.59亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-11,05:00后,COST,好市多 (Costco),Binance/Hyperliquid,EPS 4.93~4.95,营收 $749.87亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-15,05:00后,ORCL,甲骨文 (Oracle),Binance/Hyperliquid,EPS 1.89,营收 $213.22亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-17,22:30前,ACN,Accenture plc,Binance/Hyperliquid,EPS 3.94,营收 $193.65亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-17,22:30前,BB,BlackBerry Limited,Hyperliquid,EPS 0.05,营收 $1.50亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-18,05:00后,FWDI,Forward Industries,Binance,EPS 0.02~0.03,营收 $12.5M,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-18,05:00后,MU,美光科技 (Micron),Binance/Hyperliquid,EPS 38.26~38.27,营收 $618.90亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-18,05:00后,NKE,耐克 (Nike),Binance,EPS 0.37~0.39,营收 $111.17亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-31,05:00后,BNC,BNB Standard Corporation,Binance,EPS --,营收 $4.7M,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2027-01-06,05:00后,PENG,"Penguin Solutions, Inc.",Binance,EPS 1.04,营收 $5.69亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2027-01-07,05:00后,APLD,Applied Digital Corporation,Binance,EPS -0.34~-0.25,营收 $1.58亿,跨日历财报日期冲突 (6天)
-4,公司回购授权,模拟观察,2026-12-09,06:08 触发,NU,NU,,新增回购 $20.00亿,占市值 3.4%,回购做多触发
-5,高管与董事真金白银自购（SEC 公告）,模拟观察,2026-12-01,22:30 美股开盘,APLD,APLD,Binance,President 实买 $96.8万,均价 $12.91,纯模拟观察（0实盘资金）
-5,高管与董事真金白银自购（SEC 公告）,模拟观察,2026-12-02,22:30 执行,APLD,APLD,Binance,做多（高管自购）,FORM4_CLUSTER_T10,历史已发送
-5,高管与董事真金白银自购（SEC 公告）,模拟观察,2026-12-03,22:30 执行,BMNR,BMNR,Binance/Hyperliquid,做多（高管自购）,FORM4_CLUSTER_T10,历史已发送
-5,高管与董事真金白银自购（SEC 公告）,模拟观察,2026-12-09,22:30 执行,FRHC,FRHC,Binance,做多（高管自购）,FORM4_DIRECTOR_1M_T10,历史已发送
-26,TSLA 季度交付,已并入盘口放量,2027-01-02,21:00 前后,TSLA,特斯拉,Binance/Hyperliquid,季度交付量公布,超预期多 / 低预期空,30日内窗口
+主线①,未来 30 日财报排期（盘口放量主攻）,实盘主线,2026-12-10,22:30前,CIEN,Ciena,Binance/Hyperliquid,盘口 1s 放量主攻 · 双所分仓（优先BN）,美东盘前 · 盯盘 17:00–23:00 BJ,盘口就绪
+主线①,未来 30 日财报排期（盘口放量主攻）,实盘主线,2026-12-11,05:00后,COST,好市多 (Costco),Binance/Hyperliquid,盘口 1s 放量主攻 · 双所分仓（优先BN）,美东盘后 · 盯盘 04:15–08:05 BJ,盘口就绪
+主线①,未来 30 日财报排期（盘口放量主攻）,实盘主线,2026-12-15,05:00后,ORCL,甲骨文 (Oracle),Binance/Hyperliquid,盘口 1s 放量主攻 · 双所分仓（优先BN）,美东盘后 · 盯盘 04:15–08:05 BJ,盘口就绪
+主线①,未来 30 日财报排期（盘口放量主攻）,实盘主线,2026-12-17,22:30前,ACN,Accenture plc,Binance/Hyperliquid,盘口 1s 放量主攻 · 双所分仓（优先BN）,美东盘前 · 盯盘 17:00–23:00 BJ,盘口就绪
+主线①,未来 30 日财报排期（盘口放量主攻）,实盘主线,2026-12-17,22:30前,BB,BlackBerry Limited,Hyperliquid,盘口 1s 放量主攻 · 仅HL单所满仓,美东盘前 · 盯盘 17:00–23:00 BJ,盘口就绪
+主线①,未来 30 日财报排期（盘口放量主攻）,实盘主线,2026-12-18,05:00后,FWDI,Forward Industries,Binance,盘口 1s 放量主攻 · 仅BN单所满仓,美东盘后 · 盯盘 04:15–08:05 BJ,盘口就绪
+主线①,未来 30 日财报排期（盘口放量主攻）,实盘主线,2026-12-18,05:00后,MU,美光科技 (Micron),Binance/Hyperliquid,盘口 1s 放量主攻 · 双所分仓（优先BN）,美东盘后 · 盯盘 04:15–08:05 BJ,盘口就绪
+主线①,未来 30 日财报排期（盘口放量主攻）,实盘主线,2026-12-18,05:00后,NKE,耐克 (Nike),Binance,盘口 1s 放量主攻 · 仅BN单所满仓,美东盘后 · 盯盘 04:15–08:05 BJ,盘口就绪
+主线①,未来 30 日财报排期（盘口放量主攻）,实盘主线,2026-12-31,05:00后,BNC,BNB Standard Corporation,Binance,盘口 1s 放量主攻 · 仅BN单所满仓,美东盘后 · 盯盘 04:15–08:05 BJ,盘口就绪
+主线①,未来 30 日财报排期（盘口放量主攻）,实盘主线,2027-01-06,05:00后,PENG,"Penguin Solutions, Inc.",Binance,盘口 1s 放量主攻 · 仅BN单所满仓,美东盘后 · 盯盘 04:15–08:05 BJ,盘口就绪
+主线①,未来 30 日财报排期（盘口放量主攻）,实盘主线,2027-01-07,05:00后,APLD,Applied Digital Corporation,Binance,盘口 1s 放量主攻 · 仅BN单所满仓,美东盘后 · 盯盘 04:15–08:05 BJ,日期分歧待核
+主线②,NewsWare 突发新闻 + 盘口确认,实盘主线,2026-12-08,05:05 触发,IONQ,IONQ,Binance/Hyperliquid,做多 · +1.21% · 成交 $45.4万,"[businesswire] IonQ and Notch Compute Sign a Multi-Year, Multi-…",实盘已触发
+主线②,NewsWare 突发新闻 + 盘口确认,实盘主线,2026-12-08,01:25 触发,APLD,APLD,Binance/Hyperliquid,做空 · -1.21% · 成交 $2.4M,[globenewswire] Applied Digital Announces Proposed Offering of $…,实盘已触发
+主线②,NewsWare 突发新闻 + 盘口确认,实盘主线,2026-12-07,21:37 触发,CRWV,CRWV,Binance/Hyperliquid,做多 · +1.24% · 成交 $60.6万,[businesswire] CoreWeave Announces the Pricing of a $3.0 Billio…,实盘已触发
+观察①,公司回购 ≥3%（纯模拟观察）,模拟观察,2026-12-09,06:08 记录,NU,NU,,新增回购 $20.00亿,占市值 3.4%,纯模拟观察（0资金）

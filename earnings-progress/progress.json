@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T09:47:02+08:00",
+  "generated_at_beijing": "2026-12-10T09:57:00+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -24,7 +24,7 @@
       "sec_universe": 167,
       "aatp_eligible": 71
     },
-    "active_signals_count": 5,
+    "active_signals_count": 3,
     "monitors": [
       {
         "name": "财报主线",
@@ -46,7 +46,7 @@
       },
       {
         "name": "突发新闻公告",
-        "mode": "live",
+        "mode": "stale",
         "universe": 171,
         "heartbeat_bj": "12-10 09:34"
       }
@@ -402,7 +402,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 112.1568
     },
-    "ledger_updated_utc": "2026-12-10T01:45:51.554668+00:00",
+    "ledger_updated_utc": "2026-12-10T01:54:51.616113+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -415,11 +415,11 @@
     "earnings_green": 12,
     "earnings_red": 1,
     "total_winning_signals": 23,
-    "live_signal_count": 4,
-    "shadow_signal_count": 1,
+    "live_signal_count": 2,
+    "shadow_signal_count": 3,
     "p2_ai_signal_count": 13,
     "t4_equity_signal_count": 5,
-    "active_signal_count": 4,
+    "active_signal_count": 2,
     "total_dated_items": 19,
     "within_30d_items": 19,
     "groups": [
@@ -720,24 +720,24 @@
         "id": "sig_20_2",
         "code": "20.2",
         "name": "公司随市增发新股（SEC 公告）",
-        "tier": "live",
-        "tier_label": "实盘监听中",
+        "tier": "shadow",
+        "tier_label": "模拟观察",
         "kind": "queued_next_open",
-        "direction_hint": "次日开盘做空",
-        "execution_rule": "免费直连美国证监会 · 次日美股开盘 09:30–09:35 做空 · 当日收盘平仓 · -15% 止损 · 约 11.6 次/年",
-        "coverage_label": "监听 167 家美股合约 · 次日开盘执行",
+        "direction_hint": "仅模拟观察（0实盘资金）",
+        "execution_rule": "当前纯模拟观察（0 实盘资金）· 免费直连美国证监会仅记录次日开盘模拟表现，绝不向实盘通道发单",
+        "coverage_label": "监听 167 家美股合约 · 纯模拟观察",
         "items": []
       },
       {
         "id": "sig_5",
         "code": "5",
         "name": "高管与董事真金白银自购（SEC 公告）",
-        "tier": "live",
-        "tier_label": "实盘监听中",
+        "tier": "shadow",
+        "tier_label": "模拟观察",
         "kind": "queued_next_open",
-        "direction_hint": "次日开盘做多",
-        "execution_rule": "免费直连美国证监会 · 排除提前设好的自动定投 · 核心高管拿 1 天 (-10% 止损) / 多人或百万买盘拿 10 天 (-12% 止损) · 约 8.8 次/年",
-        "coverage_label": "监听 167 家美股合约 · 次日开盘执行",
+        "direction_hint": "仅模拟观察（0实盘资金）",
+        "execution_rule": "当前纯模拟观察（0 实盘资金）· 免费直连美国证监会仅记录模拟价差与申报滞后，绝不向实盘通道发单",
+        "coverage_label": "监听 167 家美股合约 · 纯模拟观察",
         "items": [
           {
             "date_bj": "2026-12-01",
@@ -752,7 +752,7 @@
             "metric_primary": "President 实买 $96.8万",
             "metric_secondary": "均价 $12.91",
             "gate_status": "amber",
-            "gate_note": "干跑期捕获观察",
+            "gate_note": "纯模拟观察（0实盘资金）",
             "is_upcoming": false
           },
           {
@@ -768,7 +768,7 @@
             "metric_primary": "做多（高管自购）",
             "metric_secondary": "FORM4_CLUSTER_T10",
             "gate_status": "green",
-            "gate_note": "已发东京执行",
+            "gate_note": "历史已发送",
             "is_upcoming": false
           },
           {
@@ -785,7 +785,7 @@
             "metric_primary": "做多（高管自购）",
             "metric_secondary": "FORM4_CLUSTER_T10",
             "gate_status": "green",
-            "gate_note": "已发东京执行",
+            "gate_note": "历史已发送",
             "is_upcoming": false
           },
           {
@@ -801,7 +801,7 @@
             "metric_primary": "做多（高管自购）",
             "metric_secondary": "FORM4_DIRECTOR_1M_T10",
             "gate_status": "green",
-            "gate_note": "已发东京执行",
+            "gate_note": "历史已发送",
             "is_upcoming": false
           }
         ]
@@ -1104,7 +1104,8 @@
         "headline": "Broadcom Inc. Announces Fourth Quarter and Fiscal Year 2026 Financial Results and Quarterly Dividend",
         "degraded": false,
         "total_ms": 2031.5,
-        "deepseek_ms": 2007.8
+        "deepseek_ms": 2007.8,
+        "source_note": "newsware_cache_ok(4p)"
       },
       "news_source": {
         "link_kind": "direct",
@@ -1175,7 +1176,8 @@
         "headline": "",
         "degraded": true,
         "total_ms": 1772.5,
-        "deepseek_ms": null
+        "deepseek_ms": null,
+        "source_note": "nw_cache_miss+alpaca_no_recent_match+sec_no_recent_8k"
       },
       "news_source": {
         "link_kind": "search_fallback",
@@ -1242,7 +1244,8 @@
         "headline": "",
         "degraded": true,
         "total_ms": 8571.1,
-        "deepseek_ms": null
+        "deepseek_ms": null,
+        "source_note": "search_auth_403+sec_no_recent_8k"
       },
       "news_source": {
         "link_kind": "direct",
@@ -1313,7 +1316,8 @@
         "headline": "",
         "degraded": true,
         "total_ms": 8588.4,
-        "deepseek_ms": null
+        "deepseek_ms": null,
+        "source_note": "search_auth_403+sec_no_recent_8k"
       },
       "news_source": {
         "link_kind": "direct",
@@ -1384,7 +1388,8 @@
         "headline": "IonQ and Notch Compute Sign a Multi-Year, Multi-Product Agreement to Bring Quantum Computing, Networking, and Sensing to Utah",
         "degraded": false,
         "total_ms": 1949.9,
-        "deepseek_ms": 1421.5
+        "deepseek_ms": 1421.5,
+        "source_note": "search_auth_403"
       },
       "news_source": {
         "link_kind": "direct",
@@ -1453,7 +1458,8 @@
         "headline": "IonQ and Notch Compute Sign a Multi-Year, Multi-Product Agreement to Bring Quantum Computing, Networking, and Sensing to Utah",
         "degraded": false,
         "total_ms": 1949.9,
-        "deepseek_ms": 1421.5
+        "deepseek_ms": 1421.5,
+        "source_note": "search_auth_403"
       },
       "news_source": {
         "link_kind": "direct",
@@ -1522,7 +1528,8 @@
         "headline": "Applied Digital Announces Proposed Offering of $1.49 Billion of Senior Secured Notes to Fund a data center at Delta Forge 1",
         "degraded": false,
         "total_ms": 24249.4,
-        "deepseek_ms": 1170.8
+        "deepseek_ms": 1170.8,
+        "source_note": "search_err:ReadTimeout"
       },
       "news_source": {
         "link_kind": "direct",
@@ -1593,7 +1600,8 @@
         "headline": "CoreWeave Announces the Pricing of a $3.0 Billion Equity Offering",
         "degraded": false,
         "total_ms": 5339.1,
-        "deepseek_ms": 1117.2
+        "deepseek_ms": 1117.2,
+        "source_note": "no_recent_match"
       },
       "news_source": {
         "link_kind": "direct",
@@ -1662,7 +1670,8 @@
         "headline": "CoreWeave Announces the Pricing of a $3.0 Billion Equity Offering",
         "degraded": false,
         "total_ms": 5339.1,
-        "deepseek_ms": 1117.2
+        "deepseek_ms": 1117.2,
+        "source_note": "no_recent_match"
       },
       "news_source": {
         "link_kind": "direct",
@@ -1731,6 +1740,72 @@
         "filing_date": "2026-12-03",
         "body_ref": "nb_eb7165def0"
       }
+    }
+  ],
+  "recent_non_earnings_briefings": [
+    {
+      "ts_bj": "12-09 22:30:07",
+      "symbol": "FRHC",
+      "side": "BUY",
+      "side_zh": "做多",
+      "position_id": "FORM4:FORM4_DIRECTOR_1M_T10:FRHC:0000929638-26-004586:binance",
+      "event_key": "FORM4:FORM4_DIRECTOR_1M_T10:FRHC:0000929638-26-004586",
+      "attached_to_trade": true,
+      "wire_source": "",
+      "headline": "",
+      "title": "⚠️[降级]非财报精读 FRHC 做多",
+      "subtitle": "开仓均价 $179.0900 · 1.8s · 降级摘要",
+      "body": "[降级摘要] 非财报AI精读暂降级（原因：未抓到公告全文(nw_cache_miss+alpaca_no_recent_match+sec_no_recent_8k)）\n标的：FRHC｜方向：做多(LONG)｜市值：$10.80B(约108.0亿美元)\n提示：未编造任何财务数据，请直接核对盘口量价与原文公告决定离场时机。",
+      "degraded": true,
+      "total_ms": 1772.5
+    },
+    {
+      "ts_bj": "12-08 05:05:04",
+      "symbol": "IONQ",
+      "side": "BUY",
+      "side_zh": "做多",
+      "position_id": "NE_AATP:IONQ:2026-12-07:57f1a1d279d1:binance",
+      "event_key": "NE_AATP:IONQ:2026-12-07:57f1a1d279d1",
+      "attached_to_trade": true,
+      "wire_source": "",
+      "headline": "IonQ and Notch Compute Sign a Multi-Year, Multi-Product Agreement to Bring Quantum Computing, Networking, and Sensing to Utah",
+      "title": "🧠非财报精读 IONQ 做多",
+      "subtitle": "开仓均价 $31.9100 · 1.9s · 通稿摘要+DeepSeek",
+      "body": "【事件】金额类·多年多产品采购协议｜IonQ与Notch Compute签三年期量子采购协议\n【定量】金额 原文未披露｜占市值 未知｜含一台Tempo全系统量子计算机及安全硬件、精密授时设备，另含多年培训\n【约束】属战略投资承诺，非正式采购订单；原文未披露金额、交付时间表及违约条款\n【定价】当前脉冲 +1.21%；金额未披露无法测算市值占比，脉冲幅度有限，尚难判断是否接近静态定价上限",
+      "degraded": false,
+      "total_ms": 1949.9
+    },
+    {
+      "ts_bj": "12-08 01:25:27",
+      "symbol": "APLD",
+      "side": "SELL",
+      "side_zh": "做空",
+      "position_id": "NE_AATP:APLD:2026-12-07:cf5c52db3fe1:binance",
+      "event_key": "NE_AATP:APLD:2026-12-07:cf5c52db3fe1",
+      "attached_to_trade": true,
+      "wire_source": "",
+      "headline": "Applied Digital Announces Proposed Offering of $1.49 Billion of Senior Secured Notes to Fund a data center at Delta Forge 1",
+      "title": "🧠非财报精读 APLD 做空",
+      "subtitle": "开仓均价 $13.4800 · 24.2s · 通稿摘要+DeepSeek",
+      "body": "【事件】金额类·融资｜子公司拟发15亿美元优先担保票据\n【定量】金额$1.49B｜占市值34.6%｜2031年到期私募债，资金用于路易斯安那150MW数据中心建设及偿债\n【约束】拟发行受市场条件约束，非正式协议；Rule 144A/Reg S私募，无审批门槛披露\n【定价】当前脉冲-1.21%；稀释与杠杆担忧仅部分反应，占市值34.6%的融资规模对股权价值构成压力，尚存下行空间",
+      "degraded": false,
+      "total_ms": 24249.4
+    },
+    {
+      "ts_bj": "12-07 21:37:19",
+      "symbol": "CRWV",
+      "side": "BUY",
+      "side_zh": "做多",
+      "position_id": "NE_AATP:CRWV:2026-12-07:7a14d3e0f1fa:binance",
+      "event_key": "NE_AATP:CRWV:2026-12-07:7a14d3e0f1fa",
+      "attached_to_trade": true,
+      "wire_source": "",
+      "headline": "CoreWeave Announces the Pricing of a $3.0 Billion Equity Offering",
+      "title": "🧠非财报精读 CRWV 做多",
+      "subtitle": "开仓均价 $47.3300 · 5.3s · 通稿摘要+DeepSeek",
+      "body": "【事件】金额类·增发｜3亿美元股权增发定价\n【定量】金额 $3.0B｜占市值 11.8%｜发行价$60较12月4日收盘溢价约25%，另附5000万份行权价$95认股权证\n【约束】正式定价协议；含60天锁定期；交割条件原文未披露\n【定价】当前脉冲 +1.24% 对照静态锚：发行价较收盘溢价25%、稀释11.8%，现价$47.33远低于$60发行价，脉冲未反映增发稀释，尚存折价空间",
+      "degraded": false,
+      "total_ms": 5339.1
     }
   ],
   "news_bodies": {
@@ -2028,7 +2103,7 @@
   },
   "trading_rules": {
     "version": "V1.0 · 实盘交易与分仓规则",
-    "frozen_note": "本页参数与线上实盘实时同步。「实盘操作仓」只控制财报交易；非财报交易（突发新闻、高管自购、增发做空）走独立规则，不会被操作仓里的设置覆盖。",
+    "frozen_note": "本页参数与线上实盘实时同步。当前仅 2 条实盘主线（财报主线 + NewsWare 突发新闻非财报主线）；「实盘操作仓」只控制财报交易，非财报突发新闻走独立规则，高管自购与公司随市增发已切为纯模拟观察（0 实盘资金）。",
     "live_params": [
       {
         "label": "财报当前杠杆（操作仓控制）",
@@ -2043,14 +2118,14 @@
         "value": "自动近满仓与多场均分（96%/96%）"
       },
       {
-        "label": "非财报独立规则",
+        "label": "非财报突发新闻规则（仅此条非财报实盘）",
         "value": "单笔 30% 资金×2x · 总上限 80% · -8% 止损 / 15 分钟不涨先走 / 不限时"
       }
     ],
     "panel_scope": {
       "title": "「实盘操作仓」管什么、不管什么？",
       "subtitle": "一眼看懂：为什么非财报单不会按操作仓里的 -2% 止损、1 倍杠杆或固定美元金额来开",
-      "why_note": "财报与非财报走两套完全隔离的实盘通道：① 您在「实盘操作仓」改的所有参数，保存后 10 秒自动生效，但只管「财报交易」；「非财报交易」（突发新闻、高管自购、增发做空）固定使用独立锁定好的仓位、2 倍杠杆和止损规则，系统不允许跨线修改。② 在财报交易里，只要「启用财报自动分仓」保持勾选，系统就会自动按单场近满仓、同场多家均分来算钱，不会用上面手填的固定美元金额。",
+      "why_note": "当前实盘严格只跑 2 条主线（财报主线 + 突发新闻非财报主线），其余高管自购、公司随市增发、公司回购全部为纯模拟观察（0 实盘资金）：① 您在「实盘操作仓」改的所有参数，保存后 10 秒自动生效，但只管「财报交易」；「非财报突发新闻」固定使用独立锁定好的仓位、2 倍杠杆和止损规则，系统不允许跨线修改。② 在财报交易里，只要「启用财报自动分仓」保持勾选，系统就会自动按单场近满仓、同场多家均分来算钱，不会用上面手填的固定美元金额。",
       "rows": [
         {
           "param": "杠杆倍数",
@@ -2067,7 +2142,7 @@
         {
           "param": "止损与防假跌破保护",
           "earnings": "由操作仓控制：当前 -2% 止损 + 防瞬间假跌破保护（开仓前 5 秒防误扫，持续跌破 1.5 秒才平；但瞬间暴跌到 -5% 会立刻强平）",
-          "non_earnings": "独立固定：突发新闻 -8% 触及即平（不设 5 秒延时）；增发做空 -15%；高管自购 -10%（多人或百万买盘 -12%）",
+          "non_earnings": "独立固定：突发新闻 -8% 触及即平（不设 5 秒延时）；高管自购与随市增发已切为纯模拟观察（0 实盘资金）",
           "hot_sync": "已持仓财报 10 秒同步"
         },
         {
@@ -2079,7 +2154,7 @@
         {
           "param": "15 分钟不涨先走 / 超时平仓",
           "earnings": "超时平仓由操作仓控制（当前：不限时（关闭））；财报不用「15 分钟不涨先走」",
-          "non_earnings": "独立固定：突发新闻拿满 15 分钟盈利不到 +0.5% 就自动先走，已取消 60 分钟强制平仓（走趋势的单不设到期上限，由您手动止盈；遇财报临近自动让位平仓）；证监会公告按当日收盘 / 持 1 天 / 持 10 天收盘平",
+          "non_earnings": "独立固定：突发新闻拿满 15 分钟盈利不到 +0.5% 就自动先走，已取消 60 分钟强制平仓（走趋势的单不设到期上限，由您手动止盈；遇财报临近自动让位平仓）；高管自购与随市增发仅纯模拟观察",
           "hot_sync": "财报超时 10 秒同步（固定收盘单除外）"
         },
         {
@@ -2092,7 +2167,7 @@
     },
     "overview_rows": [
       {
-        "track": "财报交易（第一优先）",
+        "track": "财报交易（实盘主线 ① · 第一优先）",
         "status": "live",
         "status_label": "实盘运行",
         "entry": "覆盖币安与 HL 合计 265 只可交易美股（重点财报池 165 家）；盘前/盘后美股 1 秒涨跌 ≥1.5%（对比前 5 秒均价）且成交 ≥5 万美元、≥3 笔连续成交就顺势进场",
@@ -2100,7 +2175,7 @@
         "sizing": "自动分仓已开：单场近满仓（1x 用 96% / 2x 用 90% / 3x 用 85%），多家自动均分；操作仓控制"
       },
       {
-        "track": "非财报 · 突发新闻 + 盘口确认",
+        "track": "非财报 · 突发新闻 + 盘口确认（实盘主线 ②）",
         "status": "live",
         "status_label": "实盘运行",
         "entry": "71 家中大盘美股（市值 40 亿–1000 亿美元）在 5 大正规商业通讯社发稿后盯盘 30 秒，美股 5 秒同向涨跌 1.2%–5.0% 且成交 ≥5 万美元、≥5 笔就顺势进场（工作日近 24 小时含夜盘）；状态：正式版 NewsWare 商用订阅运行中（若订阅失效会自动停单保护，只记录不下单）",
@@ -2108,12 +2183,12 @@
         "sizing": "独立固定：每笔用实时可用保证金的 30%×2 倍（单笔上限 35%），全部非财报总占用上限 80%"
       },
       {
-        "track": "非财报 · 高管自购 / 增发做空",
-        "status": "live",
-        "status_label": "实盘运行",
-        "entry": "免费直连美国证监会官网（与新闻订阅独立），监听 167 家美股合约，排队到次日美股开盘 09:30:05–09:35:00（美东）执行，错过这 5 分钟自动作废不追单",
-        "exit": "公司随市增发做空：当日收盘前平（美东 15:55 / 半日市 12:55，-15% 止损）；高管自购做多：核心高管拿 1 天收盘平（-10% 止损），多人联买或单董事买超 100 万美元拿 10 天收盘平（-12% 止损）",
-        "sizing": "独立固定：走非财报资金池（30%×2 倍，总上限 80%），跨日持仓在财报前 16 小时起自动给财报留钱"
+        "track": "高管自购 / 公司随市增发（美国证监会）",
+        "status": "shadow",
+        "status_label": "纯模拟观察（0 实盘资金）",
+        "entry": "免费直连美国证监会官网，监听 167 家美股合约，仅记录次日美股开盘 09:30:05–09:35:00（美东）模拟表现、申报滞后时长与相对内部人买价偏离度",
+        "exit": "纯模拟观察日志供复盘验证，绝不向实盘通道发送任何真实订单",
+        "sizing": "纯模拟观察（0 实盘资金 / $0）"
       },
       {
         "track": "公司回购 / 临时重大公告 / 极端暴涨暴跌",
@@ -2127,24 +2202,24 @@
     "cards": [
       {
         "kicker": "规则 01 · 怎么开仓",
-        "title": "财报、突发新闻、证监会公告与模拟观察分别怎么触发？",
-        "badge": "开单条件",
+        "title": "2 条实盘主线（财报、突发新闻）与纯模拟观察分别怎么触发？",
+        "badge": "2 条实盘主线",
         "tone": "live",
         "items": [
           {
-            "lead": "财报交易（看美股真金白银，不猜财报文字）：",
+            "lead": "实盘主线 ① 财报交易（看美股真金白银，不猜财报文字）：",
             "text": "双日历覆盖币安和 HL 合计 265 只可交易美股（重点财报池 165 家）。财报前 25 分钟美东监听节点自动上线，非财报通道提前 40 分钟让路避免抢行情连接。美股盘前（美东 04:00:05–09:29:50）与盘后（美东 16:00:02–20:00:00）逐笔盯真成交（过滤低于 2,000 美元的碎单与延迟单），1 秒内涨跌 ≥1.5%（对比前 5 秒均价）、成交额 ≥5 万美元且连续 3 笔以上同向成交，立刻顺势做多或做空。"
           },
           {
-            "lead": "非财报 ① 突发新闻 + 盘口确认（实盘）：",
+            "lead": "实盘主线 ② 非财报突发新闻 + 盘口确认（NewsWare 实盘）：",
             "text": "只做 71 家市值 40 亿–1000 亿美元的中大盘美股，只认 BusinessWire、PR Newswire、GlobeNewswire、ACCESSWIRE、Newsfile 五大正规商业通讯社。不再靠开单前 13 类人工或 AI 分类，而是 1 毫秒删掉垃圾广告后盯盘 30 秒（同时往前核对 1.5 秒的瞬间异动），美股 5 秒内放量涨跌 1.2%–5.0%、同向成交 ≥5 万美元且 ≥5 笔就顺势进场（低价增发/发可转债禁止反手追多）；工作日近 24 小时运行，覆盖盘前、盘中、盘后与夜盘。"
           },
           {
-            "lead": "非财报 ② 高管真金白银自购 & 公司随市增发（实盘）：",
-            "text": "免费直连美国证监会官网监听 167 家美股合约（不依赖新闻付费订阅）。高管公开市场自掏腰包买入（核心高管 ≥25 万美元、3 天内 2 人以上合买 ≥10 万美元、或单董事 ≥100 万美元）做多；公司向市场持续抛售新股增发（稀释 0.5%–150%）做空。全部排队到次日美股开盘 09:30:05–09:35:00（美东）进场，过时不追。"
+            "lead": "纯模拟观察 ① 高管自购 & 公司随市增发（0 实盘资金）：",
+            "text": "免费直连美国证监会官网监听 167 家美股合约，现已锁定为纯模拟观察模式（0 实盘资金，绝不下真单）；完整记录高管自购与随市增发公告、申报滞后时长以及次日开盘价相对内部人买价的偏离度，供复盘研究。"
           },
           {
-            "lead": "纯模拟观察（0 真实下单）：",
+            "lead": "纯模拟观察 ② 公司回购 / 临时公告 / 极端暴涨暴跌（0 真实下单）：",
             "text": "「公司回购」「公司临时重大公告归档」「盘前/盘后极端暴涨暴跌（30 秒涨跌 8%–30%、成交 ≥100 万美元、≥40 笔、大盘齐涨跌超过 2 家自动拦截，含超千亿美元大盘股）」目前全部仅记模拟账本，绝不下真单。"
           }
         ]
@@ -2164,12 +2239,12 @@
             "text": "关闭自动分仓开关、给单家公司设过专属金额、或读不到实时余额时，自动改用操作仓手填的固定金额（当前币安 $12.5×1x / HL $25×1x）；HL 单只股票最大下单额当前设为「不限（填 0，适合当前中小资金）」。"
           },
           {
-            "lead": "非财报独立资金池（不受操作仓影响）：",
+            "lead": "非财报突发新闻独立资金池（不受操作仓影响）：",
             "text": "每笔自动用实时可用保证金的 30% × 2 倍杠杆（单笔保证金上限 35%，全部非财报在持仓位合计上限 80%；查不到余额时按 $15×2 倍 = $30 备用）。半仓以下的轻仓单优先只走币安，防止 HL $10 最低门槛把轻仓意外放大。"
           },
           {
             "lead": "财报绝对优先：三层让位 + 杠杆防串改：",
-            "text": "① 同一只股票绝不会在财报和非财报两条线同时持有；② 财报前 40 分钟，非财报主动断开美股行情连接让路给财报；③ 财报优先用钱：日内突发新闻在财报前 95 分钟起（最多提前 4 小时）禁止新开单，跨日持仓类（高管自购/增发空）提前 16 小时起就给财报留钱；财报前 35 分钟或财报保证金不够时，系统会自动平掉非财报单腾出资金；两条线各自维护杠杆，下单前必核对重设，绝不互相串改。"
+            "text": "① 同一只股票绝不会在财报和非财报两条线同时持有；② 财报前 40 分钟，非财报主动断开美股行情连接让路给财报；③ 财报优先用钱：日内突发新闻在财报前 95 分钟起（最多提前 4 小时）禁止新开单，跨日类规则保留提前 16 小时留钱保护（当前高管自购与增发已切为纯模拟观察，0 资金占用）；财报前 35 分钟或财报保证金不够时，系统会自动平掉非财报单腾出资金；两条线各自维护杠杆，下单前必核对重设，绝不互相串改。"
           }
         ]
       },
@@ -2189,11 +2264,11 @@
           },
           {
             "lead": "非财报垃圾广告清理、增发禁追多与危险时段避让：",
-            "text": "自动剔除律师事务所集体诉讼广告（占原始推送 57.6%）、付费研报推广、旧闻续篇及财报关联稿；只做 71 家市值 40 亿–1000 亿美元的中大盘股；新增「增发/发可转债禁止追多」硬锁（公司低价增发新股、二次配售、随市卖新股或发行可转债时只准顺势做空，严禁被短暂反弹骗去追多；正常的新品、AI 或数据服务发布不受影响）；主动避开美股开盘前 5 分钟（美东 09:29–09:35）、夜盘刚开盘 5 分钟（美东 21:00–21:05）及每日交易所维护期（美东 20:00–21:00）；发稿后已涨跌超 5% 绝不追高；高管自购排除提前设好的自动定投和 24 小时内其他重大公告干扰；增发做空排除 MSTR 及财报前后 3 个交易日。"
+            "text": "自动剔除律师事务所集体诉讼广告（占原始推送 57.6%）、付费研报推广、旧闻续篇及财报关联稿；只做 71 家市值 40 亿–1000 亿美元的中大盘股；新增「增发/发可转债禁止追多」硬锁（公司低价增发新股、二次配售、随市卖新股或发行可转债时只准顺势做空，严禁被短暂反弹骗去追多；正常的新品、AI 或数据服务发布不受影响）；主动避开美股开盘前 5 分钟（美东 09:29–09:35）、夜盘刚开盘 5 分钟（美东 21:00–21:05）及每日交易所维护期（美东 20:00–21:00）；发稿后已涨跌超 5% 绝不追高；美国证监会高管自购与随市增发当前已锁死为纯模拟观察（0 实盘资金）。"
           },
           {
             "lead": "正式版 NewsWare 商用订阅与异常停单保护：",
-            "text": "已启用正式付费版 NewsWare 商业通讯社订阅，无试用倒计时限制，工作日持续在线监听；如果新闻服务商返回权限失效或订阅中断，非财报突发新闻会自动锁死为「仅记录不下单」安全状态，绝不改用免费慢源盲目下单；同时财报交易与美国证监会直连通道完全独立，互不影响。"
+            "text": "已启用正式付费版 NewsWare 商业通讯社订阅，无试用倒计时限制，工作日持续在线监听；如果新闻服务商返回权限失效或订阅中断，非财报突发新闻会自动锁死为「仅记录不下单」安全状态，绝不改用免费慢源盲目下单；同时财报交易通道完全独立，互不影响。"
           }
         ]
       },
@@ -2212,8 +2287,8 @@
             "text": "全部由「实盘操作仓」控制（填 0 就是关闭）：固定止盈【关闭（不设自动上限，开单后秒推 DeepSeek 精读由您判断何时卖）】；保本止损【关闭】；移动止盈【关闭】；超时平仓【不限时（关闭）】。默认不设自动止盈上限，开单后几秒内把 Bark 提醒和 DeepSeek 财报中文精读推到手机，由您判断落袋时机。"
           },
           {
-            "lead": "非财报自动出场（不受操作仓影响）：",
-            "text": "突发新闻设两道自动保护，走趋势的单不限时：① 亏到 -8% 立刻市价止损（不设 5 秒延时）；② 拿满 15 分钟如果盈利还不到 +0.5%，说明行情没走出来，自动先走省得磨耗；已正式取消 60 分钟强制平仓，走趋势的赚钱单不设到期上限，全权由您看盘结合 DeepSeek 精读手动止盈（25 秒自动同步），只有临近高优先级财报时才按让位规则自动平仓腾钱。增发做空设 -15% 宽止损并在当日收盘前平（美东 15:55 / 半日市 12:55）；高管自购核心高管拿到次日收盘平（-10% 止损），多人联买或百万美元董事拿到第 10 个交易日收盘平（-12% 止损）。"
+            "lead": "非财报突发新闻自动出场（不受操作仓影响）：",
+            "text": "突发新闻设两道自动保护，走趋势的单不限时：① 亏到 -8% 立刻市价止损（不设 5 秒延时）；② 拿满 15 分钟如果盈利还不到 +0.5%，说明行情没走出来，自动先走省得磨耗；已正式取消 60 分钟强制平仓，走趋势的赚钱单不设到期上限，全权由您看盘结合 DeepSeek 精读手动止盈（25 秒自动同步），只有临近高优先级财报时才按让位规则自动平仓腾钱。高管自购与随市增发当前均为纯模拟观察（0 实盘资金）。"
           },
           {
             "lead": "交易所手动平仓 25 秒自动同步 + 失败重试提醒：",
@@ -2303,7 +2378,7 @@
         "name": "硬止损",
         "live_val": "-2%（瞬间暴跌底线 -5%）",
         "default_val": "-2%（瞬间暴跌底线 -5%）",
-        "ne_val": "突发新闻 -8% / 增发空 -15% / 高管自购 -10%~-12%",
+        "ne_val": "突发新闻 -8%（高管自购与随市增发纯模拟观察）",
         "scope": "财报由操作仓控制，10 秒同步到已持仓单"
       },
       {
@@ -2317,21 +2392,21 @@
         "name": "超时 / 15 分钟不涨先走",
         "live_val": "不限时（关闭）",
         "default_val": "0（不限时）",
-        "ne_val": "突发新闻满 15 分钟盈利 <+0.5% 先走 / 不设到期上限（趋势单手动卖）；证监会单按当日/1天/10天收盘",
+        "ne_val": "突发新闻满 15 分钟盈利 <+0.5% 先走 / 不设到期上限（趋势单手动卖）；证监会公告纯模拟观察",
         "scope": "财报超时 10 秒同步；非财报独立固定"
       },
       {
         "name": "最大允许滑点与 HL 优先费",
         "live_val": "币安 1.8% / HL 1.8% · HL 优先费 0.08%",
         "default_val": "币安 1.8% / HL 1.8% · HL 优先费 0.08%",
-        "ne_val": "突发新闻 1.2% · 证监会单 1.8%",
+        "ne_val": "突发新闻 1.2%（证监会公告纯模拟观察）",
         "scope": "财报由操作仓控制（HL 优先费需标准账户模式生效）"
       },
       {
         "name": "临门反向急动放弃",
         "live_val": "下单前 15 秒反向急动 ≥0.5% 自动放弃",
         "default_val": "0.5%（前 15 秒反向急动放弃）",
-        "ne_val": "突发新闻 0.75% · 证监会单 5.0%",
+        "ne_val": "突发新闻 0.75%（证监会公告纯模拟观察）",
         "scope": "财报由操作仓控制（仅对新开单生效）"
       },
       {

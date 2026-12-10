@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T20:06:53+08:00",
+  "generated_at_beijing": "2026-12-10T20:11:01+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -3393,7 +3393,7 @@
   ],
   "strategy_presets": {
     "max_leverage": 3,
-    "updated_at_utc": "2026-12-10T11:32:00.000000+00:00",
+    "updated_at_utc": "2026-12-10T12:08:00.000000+00:00",
     "default": {
       "solo_full_position_enabled": true,
       "hl_max_single_notional_usd": 0.0,

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-10T11:57:12+08:00",
+  "generated_at_beijing": "2026-12-10T12:07:20+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -36,19 +36,19 @@
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-10 11:43"
+        "heartbeat_bj": "12-10 12:03"
       },
       {
         "name": "美国证监会公告",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-10 11:48"
+        "heartbeat_bj": "12-10 12:03"
       },
       {
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 171,
-        "heartbeat_bj": "12-10 11:52"
+        "heartbeat_bj": "12-10 12:03"
       }
     ]
   },
@@ -402,7 +402,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 112.1568
     },
-    "ledger_updated_utc": "2026-12-10T03:55:47.735778+00:00",
+    "ledger_updated_utc": "2026-12-10T04:04:47.819938+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -410,9 +410,9 @@
     "window_days": 30,
     "start_date": "2026-12-10",
     "end_date": "2027-01-09",
-    "calendar_generated_at_bj": "2026-12-09 12:01:10",
-    "earnings_total": 13,
-    "earnings_green": 12,
+    "calendar_generated_at_bj": "2026-12-10 12:01:11",
+    "earnings_total": 11,
+    "earnings_green": 10,
     "earnings_red": 1,
     "total_winning_signals": 23,
     "live_signal_count": 2,
@@ -420,8 +420,8 @@
     "p2_ai_signal_count": 13,
     "t4_equity_signal_count": 5,
     "active_signal_count": 2,
-    "total_dated_items": 19,
-    "within_30d_items": 19,
+    "total_dated_items": 17,
+    "within_30d_items": 17,
     "groups": [
       {
         "id": "sig_1",
@@ -432,45 +432,8 @@
         "kind": "scheduled_30d",
         "direction_hint": "放量上破做多 · 放量下破做空",
         "execution_rule": "美股盘口毫秒逐笔放量突破主攻 · 单场满仓/多场均分 · -2%硬止损 + 秒推DeepSeek精读辅助止盈",
-        "coverage_label": "未来30日 13 家（12 绿灯就绪）",
+        "coverage_label": "未来30日 11 家（10 绿灯就绪）",
         "items": [
-          {
-            "date_bj": "2026-12-10",
-            "date_label": "12月10日 周四",
-            "time_label": "05:00后",
-            "et_label": "美东 12/09 盘后",
-            "scheduled_at": "2026-12-10T05:05:00+08:00",
-            "symbol": "ADBE",
-            "company": "Adobe",
-            "quarter_label": "FY2026 Q4",
-            "venues": [
-              "Binance"
-            ],
-            "metric_primary": "EPS 6.33",
-            "metric_secondary": "营收 $68.29亿",
-            "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
-          },
-          {
-            "date_bj": "2026-12-10",
-            "date_label": "12月10日 周四",
-            "time_label": "05:00后",
-            "et_label": "美东 12/09 盘后",
-            "scheduled_at": "2026-12-10T05:05:00+08:00",
-            "symbol": "AVGO",
-            "company": "博通 (Broadcom)",
-            "quarter_label": "FY2026 Q4",
-            "venues": [
-              "Binance",
-              "Hyperliquid"
-            ],
-            "metric_primary": "EPS 3.83",
-            "metric_secondary": "营收 $348.92亿",
-            "gate_status": "green",
-            "gate_note": "绿灯就绪",
-            "is_upcoming": true
-          },
           {
             "date_bj": "2026-12-10",
             "date_label": "12月10日 周四",
@@ -504,7 +467,7 @@
               "Hyperliquid"
             ],
             "metric_primary": "EPS 4.93~4.95",
-            "metric_secondary": "营收 $749.45亿",
+            "metric_secondary": "营收 $749.87亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -523,7 +486,7 @@
               "Hyperliquid"
             ],
             "metric_primary": "EPS 1.89",
-            "metric_secondary": "营收 $213.25亿",
+            "metric_secondary": "营收 $213.22亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -541,8 +504,8 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "EPS 3.94~3.95",
-            "metric_secondary": "营收 $193.64亿",
+            "metric_primary": "EPS 3.94",
+            "metric_secondary": "营收 $193.65亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -614,8 +577,8 @@
             "venues": [
               "Binance"
             ],
-            "metric_primary": "EPS 0.37~0.38",
-            "metric_secondary": "营收 $111.15亿",
+            "metric_primary": "EPS 0.37~0.39",
+            "metric_secondary": "营收 $111.17亿",
             "gate_status": "green",
             "gate_note": "绿灯就绪",
             "is_upcoming": true
@@ -685,8 +648,8 @@
         "kind": "co_released",
         "direction_hint": "随 1 号财报合并判向",
         "execution_rule": "盘口价格已即时消化当季业绩与指引，开单后由 DeepSeek 精读拆解指引强弱供止盈参考",
-        "coverage_label": "同 1 号覆盖未来30日 13 家",
-        "shared_note": "随 1 号同批 13 家财报合并执行",
+        "coverage_label": "同 1 号覆盖未来30日 11 家",
+        "shared_note": "随 1 号同批 11 家财报合并执行",
         "items": []
       },
       {

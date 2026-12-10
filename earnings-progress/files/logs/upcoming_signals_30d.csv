@@ -1,14 +1,12 @@
 ﻿signal_code,signal_name,tier,date_bj,time_label,symbol,company,venues,metric_primary,metric_secondary,status
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-10,05:00后,ADBE,Adobe,Binance,EPS 6.33,营收 $68.29亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-10,05:00后,AVGO,博通 (Broadcom),Binance/Hyperliquid,EPS 3.83,营收 $348.92亿,绿灯就绪
 1,正式财报（盘口放量主攻）,实盘运行中,2026-12-10,22:30前,CIEN,Ciena,Binance/Hyperliquid,EPS 2.08,营收 $17.59亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-11,05:00后,COST,好市多 (Costco),Binance/Hyperliquid,EPS 4.93~4.95,营收 $749.45亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-15,05:00后,ORCL,甲骨文 (Oracle),Binance/Hyperliquid,EPS 1.89,营收 $213.25亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-17,22:30前,ACN,Accenture plc,Binance/Hyperliquid,EPS 3.94~3.95,营收 $193.64亿,绿灯就绪
+1,正式财报（盘口放量主攻）,实盘运行中,2026-12-11,05:00后,COST,好市多 (Costco),Binance/Hyperliquid,EPS 4.93~4.95,营收 $749.87亿,绿灯就绪
+1,正式财报（盘口放量主攻）,实盘运行中,2026-12-15,05:00后,ORCL,甲骨文 (Oracle),Binance/Hyperliquid,EPS 1.89,营收 $213.22亿,绿灯就绪
+1,正式财报（盘口放量主攻）,实盘运行中,2026-12-17,22:30前,ACN,Accenture plc,Binance/Hyperliquid,EPS 3.94,营收 $193.65亿,绿灯就绪
 1,正式财报（盘口放量主攻）,实盘运行中,2026-12-17,22:30前,BB,BlackBerry Limited,Hyperliquid,EPS 0.05,营收 $1.50亿,绿灯就绪
 1,正式财报（盘口放量主攻）,实盘运行中,2026-12-18,05:00后,FWDI,Forward Industries,Binance,EPS 0.02~0.03,营收 $12.5M,绿灯就绪
 1,正式财报（盘口放量主攻）,实盘运行中,2026-12-18,05:00后,MU,美光科技 (Micron),Binance/Hyperliquid,EPS 38.26~38.27,营收 $618.90亿,绿灯就绪
-1,正式财报（盘口放量主攻）,实盘运行中,2026-12-18,05:00后,NKE,耐克 (Nike),Binance,EPS 0.37~0.38,营收 $111.15亿,绿灯就绪
+1,正式财报（盘口放量主攻）,实盘运行中,2026-12-18,05:00后,NKE,耐克 (Nike),Binance,EPS 0.37~0.39,营收 $111.17亿,绿灯就绪
 1,正式财报（盘口放量主攻）,实盘运行中,2026-12-31,05:00后,BNC,BNB Standard Corporation,Binance,EPS --,营收 $4.7M,绿灯就绪
 1,正式财报（盘口放量主攻）,实盘运行中,2027-01-06,05:00后,PENG,"Penguin Solutions, Inc.",Binance,EPS 1.04,营收 $5.69亿,绿灯就绪
 1,正式财报（盘口放量主攻）,实盘运行中,2027-01-07,05:00后,APLD,Applied Digital Corporation,Binance,EPS -0.34~-0.25,营收 $1.58亿,跨日历财报日期冲突 (6天)

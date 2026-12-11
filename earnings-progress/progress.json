@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-11T16:27:24+08:00",
+  "generated_at_beijing": "2026-12-11T16:37:13+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -18,24 +18,60 @@
     "ne_exec_mode": "aatp_only",
     "universe_counts": {
       "calendar_union": 265,
-      "earnings_watchlist": 165,
+      "binance_all": 212,
+      "hyperliquid_all": 153,
+      "etf_excluded": 98,
+      "pure_equities": 167,
       "buyback_base": 167,
-      "ne_universe": 171,
-      "aatp_eligible": 71
+      "bn_pure": 158,
+      "hl_pure": 83,
+      "dual_pure": 74,
+      "ne_universe": 172,
+      "aatp_eligible": 71,
+      "mega_shadow": 71,
+      "small_excluded": 24,
+      "missing_mcap_excluded": 1,
+      "live_bn_only": 34,
+      "live_dual": 34,
+      "live_hl_only": 3,
+      "hl_xyz": 71,
+      "hl_para": 10,
+      "hl_io": 2,
+      "xyz_in_live": 28,
+      "xyz_in_mega": 37,
+      "xyz_in_small": 5,
+      "xyz_in_missing": 1,
+      "para_syms": [
+        "CIEN",
+        "CIFR",
+        "COHR",
+        "CRDO",
+        "MELI",
+        "SMCI",
+        "SOFI",
+        "STX",
+        "TER",
+        "VST"
+      ],
+      "io_syms": [
+        "GPRO",
+        "IONQ"
+      ]
     },
     "active_signals_count": 2,
     "monitors": [
       {
-        "name": "财报主线",
+        "name": "财报主线（AATP 1s放量）",
         "mode": "live",
-        "universe": 165,
-        "heartbeat_bj": "按财报窗口自动开启美股盘口监听"
+        "universe": 265,
+        "pure_equities": 167,
+        "heartbeat_bj": "每日全扫 265 合约（167 家纯美股正股）· 按财报窗口自动盯盘"
       },
       {
-        "name": "突发新闻公告",
-        "mode": "stale",
+        "name": "突发新闻主线（NewsWare + 5s放量）",
+        "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-11 16:03"
+        "heartbeat_bj": "12-11 16:33"
       },
       {
         "name": "独立回购监控",
@@ -418,7 +454,7 @@
     "by_signal": [
       {
         "key": "earnings",
-        "label": "财报主线（美股放量）",
+        "label": "财报主线（AATP 1s放量）",
         "trade_count": 6,
         "closed_count": 6,
         "win_rate_pct": 50.0,
@@ -427,7 +463,7 @@
       },
       {
         "key": "non_earnings",
-        "label": "突发新闻主线",
+        "label": "突发新闻主线（NewsWare + 5s放量）",
         "trade_count": 5,
         "closed_count": 5,
         "win_rate_pct": 0.0,
@@ -442,15 +478,6 @@
         "win_rate_pct": 0.0,
         "avg_slippage_bps": 23.35,
         "net_pnl_usd": -1.49
-      },
-      {
-        "key": "buyback",
-        "label": "已合并 · 历史回购单",
-        "trade_count": 0,
-        "closed_count": 0,
-        "win_rate_pct": null,
-        "avg_slippage_bps": null,
-        "net_pnl_usd": 0.0
       }
     ],
     "by_venue": [
@@ -491,9 +518,12 @@
     "start_date": "2026-12-11",
     "end_date": "2027-01-10",
     "calendar_generated_at_bj": "2026-12-11 12:01:17",
+    "cal_union_count": 265,
+    "pure_equity_count": 167,
     "earnings_total": 9,
     "earnings_green": 8,
     "earnings_red": 1,
+    "recent_ne_triggers_count": 3,
     "total_winning_signals": 2,
     "live_signal_count": 2,
     "shadow_signal_count": 0,
@@ -506,13 +536,13 @@
       {
         "id": "live_earnings",
         "code": "主线①",
-        "name": "未来 30 日财报排期（美股放量主攻）",
+        "name": "财报主线（AATP 1s放量） · 未来30日排期",
         "tier": "live",
         "tier_label": "实盘主线",
         "kind": "scheduled_30d",
-        "direction_hint": "1 秒放量上破做多 · 下破做空",
-        "execution_rule": "盘前/盘后美股 1 秒涨跌达到 1.5% 且成交满 5 万美元（至少 3 笔同向成交）顺势进场 · 单场近满仓 / 多家均分 · 交易所防断网止损 + 几秒内推中文摘要",
-        "coverage_label": "未来30日 9 家（8 家盘口就绪）",
+        "direction_hint": "1s 放量上破做多 · 下破做空",
+        "execution_rule": "日历每日全扫 BN+HL 全部 265 只合约（覆盖 167 家纯美股正股，绝不漏单）· 美东盘前/盘后 Alpaca 逐笔 1s 放量 ≥1.5% 且成交 ≥$5万（≥3笔同向）顺势进场 · 单场近满仓 / 多家拉平 · 4 层防插针止损 + 几秒内推 DeepSeek 中文摘要",
+        "coverage_label": "未来30日 9 家（8 家盘口就绪 · 全扫 265 合约）",
         "empty_note": "未来 30 日暂无财报排期，系统按日历每日自动刷新。",
         "items": [
           {
@@ -528,7 +558,7 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "盘口 1s 放量主攻 · 双所分仓（优先BN）",
+            "metric_primary": "AATP 1s 放量 · 单场双所满仓（BN+HL xyz）",
             "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
             "gate_note": "盘口就绪",
@@ -548,7 +578,7 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "盘口 1s 放量主攻 · 双所分仓（优先BN）",
+            "metric_primary": "AATP 1s 放量 · 同场多家双所拉平（BN+HL xyz）",
             "metric_secondary": "美东盘前 · 盯盘 17:00–23:00 BJ",
             "gate_status": "green",
             "gate_note": "盘口就绪",
@@ -567,7 +597,7 @@
             "venues": [
               "Hyperliquid"
             ],
-            "metric_primary": "盘口 1s 放量主攻 · 仅HL单所满仓",
+            "metric_primary": "AATP 1s 放量 · 仅HL(xyz)单所满仓",
             "metric_secondary": "美东盘前 · 盯盘 17:00–23:00 BJ",
             "gate_status": "green",
             "gate_note": "盘口就绪",
@@ -586,7 +616,7 @@
             "venues": [
               "Binance"
             ],
-            "metric_primary": "盘口 1s 放量主攻 · 仅BN单所满仓",
+            "metric_primary": "AATP 1s 放量 · 仅BN单所满仓",
             "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
             "gate_note": "盘口就绪",
@@ -606,7 +636,7 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "盘口 1s 放量主攻 · 双所分仓（优先BN）",
+            "metric_primary": "AATP 1s 放量 · 同场多家双所拉平（BN+HL xyz）",
             "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
             "gate_note": "盘口就绪",
@@ -625,7 +655,7 @@
             "venues": [
               "Binance"
             ],
-            "metric_primary": "盘口 1s 放量主攻 · 仅BN单所满仓",
+            "metric_primary": "AATP 1s 放量 · 仅BN单所满仓",
             "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
             "gate_note": "盘口就绪",
@@ -644,7 +674,7 @@
             "venues": [
               "Binance"
             ],
-            "metric_primary": "盘口 1s 放量主攻 · 仅BN单所满仓",
+            "metric_primary": "AATP 1s 放量 · 仅BN单所满仓",
             "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
             "gate_note": "盘口就绪",
@@ -663,7 +693,7 @@
             "venues": [
               "Binance"
             ],
-            "metric_primary": "盘口 1s 放量主攻 · 仅BN单所满仓",
+            "metric_primary": "AATP 1s 放量 · 仅BN单所满仓",
             "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
             "gate_note": "盘口就绪",
@@ -682,7 +712,7 @@
             "venues": [
               "Binance"
             ],
-            "metric_primary": "盘口 1s 放量主攻 · 仅BN单所满仓",
+            "metric_primary": "AATP 1s 放量 · 仅BN单所满仓",
             "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "red",
             "gate_note": "日期分歧待核",
@@ -694,14 +724,14 @@
       {
         "id": "live_newsware",
         "code": "主线②",
-        "name": "商业通讯社突发新闻（含大额回购 · 盘口确认）",
+        "name": "突发新闻主线（NewsWare + 5s放量） · 含大额回购",
         "tier": "live",
         "tier_label": "实盘主线",
         "kind": "event_driven",
-        "direction_hint": "5 秒放量顺势多/空 · 利多利空方向锁",
-        "execution_rule": "覆盖 71 家市值 40 亿至 1000 亿美元中大盘美股（五大正规商业通讯社，含大额股票回购、并购、重大合同与药监审批）· 发稿后盯盘 60 秒 · 5 秒内急冲再等 5 秒确认守住 75% 且不超 8% · 智能含金量分级 37.5%–75% 保证金×2 倍 · -7% 止损 / 15 分钟涨不动先走 / 60 分钟自动平仓（操作仓可改）",
-        "coverage_label": "覆盖 71 家中大盘股 · 近30日触发 3 次",
-        "empty_note": "实时盯盘中（覆盖 71 家中大盘股 · 五大正规商业通讯社，含大额回购），近 30 日暂无突发触发，命中即自动展开。",
+        "direction_hint": "5s 放量顺势多/空 · 利多利空方向锁",
+        "execution_rule": "专注 71 家 $4B–$100B 中大盘正股 · NewsWare 5 大商业通讯社（含大额股票回购、并购、重大合同与 FDA 审批）· 1 ms 滤噪 + DeepSeek 1–5 分含金量分级 · 盯盘 60s · 5s 放量 1.2%–5.0%（5s 内急冲再等 5s 守住 ≥75% 且 ≤8%）· 固定 2x 四档 37.5%–75% 保证金 · 标的 -7% 止损 / 15m <+0.5% 先走 / 60m 超时（操作仓可改）",
+        "coverage_label": "覆盖 71 家 $4B–$100B 主池 · 过去30日已触发 3 次",
+        "empty_note": "实时盯盘中（覆盖 71 家 $4B–$100B 主池 · NewsWare 5 大商业通讯社，含大额回购），过去 30 日暂无触发，命中即自动展开。",
         "items": [
           {
             "date_bj": "2026-12-08",
@@ -712,7 +742,7 @@
             "company": "IONQ",
             "venues": [
               "Binance",
-              "Hyperliquid"
+              "HL(io $0跳过)"
             ],
             "metric_primary": "做多 · +1.21% · 成交 $45.4万",
             "metric_secondary": "[businesswire] IonQ and Notch Compute Sign a Multi-Year, Multi-…",
@@ -776,7 +806,7 @@
       "state_zh": "已平仓",
       "signal_key": "earnings",
       "signal_bucket": "earnings",
-      "signal_label": "财报主线（美股放量）",
+      "signal_label": "财报主线（AATP 1s放量）",
       "opened_utc": "2026-12-10T21:15:00.245708+00:00",
       "opened_bj": "12-11 05:15:00",
       "opened_date_bj": "2026-12-11",
@@ -856,7 +886,7 @@
       "state_zh": "已平仓",
       "signal_key": "earnings",
       "signal_bucket": "earnings",
-      "signal_label": "财报主线（美股放量）",
+      "signal_label": "财报主线（AATP 1s放量）",
       "opened_utc": "2026-12-10T11:00:42.992765+00:00",
       "opened_bj": "12-10 19:00:42",
       "opened_date_bj": "2026-12-10",
@@ -926,7 +956,7 @@
       "state_zh": "已平仓",
       "signal_key": "earnings",
       "signal_bucket": "earnings",
-      "signal_label": "财报主线（美股放量）",
+      "signal_label": "财报主线（AATP 1s放量）",
       "opened_utc": "2026-12-09T21:15:02.278567+00:00",
       "opened_bj": "12-10 05:15:02",
       "opened_date_bj": "2026-12-10",
@@ -1080,7 +1110,7 @@
       "state_zh": "已平仓",
       "signal_key": "earnings",
       "signal_bucket": "earnings",
-      "signal_label": "财报主线（美股放量）",
+      "signal_label": "财报主线（AATP 1s放量）",
       "opened_utc": "2026-12-08T21:36:15.501485+00:00",
       "opened_bj": "12-09 05:36:15",
       "opened_date_bj": "2026-12-09",
@@ -1159,7 +1189,7 @@
       "state_zh": "已平仓",
       "signal_key": "earnings",
       "signal_bucket": "earnings",
-      "signal_label": "财报主线（美股放量）",
+      "signal_label": "财报主线（AATP 1s放量）",
       "opened_utc": "2026-12-08T21:05:01.177142+00:00",
       "opened_bj": "12-09 05:05:01",
       "opened_date_bj": "2026-12-09",
@@ -1238,7 +1268,7 @@
       "state_zh": "已平仓",
       "signal_key": "non_earnings",
       "signal_bucket": "non_earnings",
-      "signal_label": "突发新闻主线",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "opened_utc": "2026-12-07T21:05:04.206843+00:00",
       "opened_bj": "12-08 05:05:04",
       "opened_date_bj": "2026-12-08",
@@ -1312,7 +1342,7 @@
       "state_zh": "已平仓",
       "signal_key": "non_earnings",
       "signal_bucket": "non_earnings",
-      "signal_label": "突发新闻主线",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "opened_utc": "2026-12-07T21:05:02.617040+00:00",
       "opened_bj": "12-08 05:05:02",
       "opened_date_bj": "2026-12-08",
@@ -1385,7 +1415,7 @@
       "state_zh": "已平仓",
       "signal_key": "non_earnings",
       "signal_bucket": "non_earnings",
-      "signal_label": "突发新闻主线",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "opened_utc": "2026-12-07T17:25:02.979742+00:00",
       "opened_bj": "12-08 01:25:02",
       "opened_date_bj": "2026-12-08",
@@ -1459,7 +1489,7 @@
       "state_zh": "已平仓",
       "signal_key": "non_earnings",
       "signal_bucket": "non_earnings",
-      "signal_label": "突发新闻主线",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "opened_utc": "2026-12-07T13:37:15.408478+00:00",
       "opened_bj": "12-07 21:37:15",
       "opened_date_bj": "2026-12-07",
@@ -1533,7 +1563,7 @@
       "state_zh": "已平仓",
       "signal_key": "non_earnings",
       "signal_bucket": "non_earnings",
-      "signal_label": "突发新闻主线",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "opened_utc": "2026-12-07T13:37:13.857794+00:00",
       "opened_bj": "12-07 21:37:13",
       "opened_date_bj": "2026-12-07",
@@ -1606,7 +1636,7 @@
       "state_zh": "已平仓",
       "signal_key": "earnings",
       "signal_bucket": "earnings",
-      "signal_label": "财报主线（美股放量）",
+      "signal_label": "财报主线（AATP 1s放量）",
       "opened_utc": "2026-12-03T21:10:00.167597+00:00",
       "opened_bj": "12-04 05:10:00",
       "opened_date_bj": "2026-12-04",
@@ -1661,7 +1691,7 @@
       "ts_bj": "12-11 05:46:56",
       "symbol": "FRHC",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "",
@@ -1682,7 +1712,7 @@
       "ts_bj": "12-11 05:15:00",
       "symbol": "COST",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "hyperliquid",
       "venue_label": "Hyperliquid",
       "side": "BUY",
@@ -1693,7 +1723,7 @@
       "latency_ms": 2.9,
       "category": "expired",
       "category_zh": "0成交过期",
-      "reason_zh": "Hyperliquid立即成交单 0 成交（盘口瞬间跳空或深度不足）",
+      "reason_zh": "Hyperliquid IOC 立即成交限价单 0 成交（盘口瞬间跳空或深度不足）",
       "headline": "好市多批发公司公布2027财年第一季度经营业绩（GNW）",
       "detail": ""
     },
@@ -1703,7 +1733,7 @@
       "ts_bj": "12-11 05:05:00",
       "symbol": "HOOD",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "",
@@ -1724,7 +1754,7 @@
       "ts_bj": "12-11 05:05:00",
       "symbol": "RKLB",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "",
@@ -1745,7 +1775,7 @@
       "ts_bj": "12-10 05:05:00",
       "symbol": "ADBE",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "binance",
       "venue_label": "Binance",
       "side": "SELL",
@@ -1756,7 +1786,7 @@
       "latency_ms": 2.1,
       "category": "expired",
       "category_zh": "0成交过期",
-      "reason_zh": "币安限价单 0 成交过期（盘口瞬间穿破委托价）",
+      "reason_zh": "币安 IOC 立即成交限价单 0 成交过期（盘口瞬间穿破委托价）",
       "headline": "",
       "detail": ""
     },
@@ -1766,7 +1796,7 @@
       "ts_bj": "12-09 07:00:01",
       "symbol": "FRHC",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "",
@@ -1787,7 +1817,7 @@
       "ts_bj": "12-09 06:41:00",
       "symbol": "NU",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "",
@@ -1808,7 +1838,7 @@
       "ts_bj": "12-09 06:16:12",
       "symbol": "RKLB",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "",
@@ -1829,7 +1859,7 @@
       "ts_bj": "12-09 05:40:00",
       "symbol": "APLD",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "",
@@ -1850,7 +1880,7 @@
       "ts_bj": "12-09 05:37:29",
       "symbol": "FRHC",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "",
@@ -1871,7 +1901,7 @@
       "ts_bj": "12-09 05:36:00",
       "symbol": "GME",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "binance",
       "venue_label": "Binance",
       "side": "SELL",
@@ -1892,7 +1922,7 @@
       "ts_bj": "12-09 05:21:00",
       "symbol": "NOW",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "",
@@ -1913,7 +1943,7 @@
       "ts_bj": "12-09 05:14:00",
       "symbol": "QNT",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "",
@@ -1934,7 +1964,7 @@
       "ts_bj": "12-09 05:05:00",
       "symbol": "TEAM",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "",
@@ -1955,7 +1985,7 @@
       "ts_bj": "12-03 22:30:05",
       "symbol": "BMNR",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -1976,7 +2006,7 @@
       "ts_bj": "12-03 05:05:00",
       "symbol": "SNOW",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "binance",
       "venue_label": "Binance",
       "side": "SELL",
@@ -1997,7 +2027,7 @@
       "ts_bj": "12-03 05:01:00",
       "symbol": "CRM",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "binance",
       "venue_label": "Binance",
       "side": "BUY",
@@ -2018,7 +2048,7 @@
       "ts_bj": "12-02 22:30:05",
       "symbol": "APLD",
       "track": "non_earnings",
-      "signal_label": "非财报新闻",
+      "signal_label": "突发新闻主线（NewsWare + 5s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2039,7 +2069,7 @@
       "ts_bj": "12-02 05:07:24",
       "symbol": "GTLB",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2060,7 +2090,7 @@
       "ts_bj": "12-02 05:05:01",
       "symbol": "MDB",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "binance",
       "venue_label": "Binance",
       "side": "BUY",
@@ -2081,7 +2111,7 @@
       "ts_bj": "12-02 05:05:01",
       "symbol": "MDB",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "binance",
       "venue_label": "Binance",
       "side": "BUY",
@@ -2102,7 +2132,7 @@
       "ts_bj": "11-24 17:35:38",
       "symbol": "ZH",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "SELL",
@@ -2123,7 +2153,7 @@
       "ts_bj": "11-24 05:31:26",
       "symbol": "AMTM",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2144,7 +2174,7 @@
       "ts_bj": "11-24 05:16:28",
       "symbol": "SMTC",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2165,7 +2195,7 @@
       "ts_bj": "11-24 05:16:28",
       "symbol": "CENT",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2186,7 +2216,7 @@
       "ts_bj": "11-24 05:12:38",
       "symbol": "FLNC",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "SELL",
@@ -2207,7 +2237,7 @@
       "ts_bj": "11-24 05:07:09",
       "symbol": "A",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2228,7 +2258,7 @@
       "ts_bj": "11-24 05:07:03",
       "symbol": "ZM",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2249,7 +2279,7 @@
       "ts_bj": "11-24 05:06:52",
       "symbol": "LOCL",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "SELL",
@@ -2270,7 +2300,7 @@
       "ts_bj": "11-24 05:06:14",
       "symbol": "PFLT",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "SELL",
@@ -2291,7 +2321,7 @@
       "ts_bj": "11-24 05:03:03",
       "symbol": "SYM",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2312,7 +2342,7 @@
       "ts_bj": "11-20 21:45:45",
       "symbol": "WRD",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2333,7 +2363,7 @@
       "ts_bj": "11-20 20:49:14",
       "symbol": "IESC",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2354,7 +2384,7 @@
       "ts_bj": "11-20 19:50:23",
       "symbol": "BJ",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2375,7 +2405,7 @@
       "ts_bj": "11-20 19:06:36",
       "symbol": "RLX",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "SELL",
@@ -2396,7 +2426,7 @@
       "ts_bj": "11-20 17:30:13",
       "symbol": "RLX",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "SELL",
@@ -2417,7 +2447,7 @@
       "ts_bj": "11-20 05:23:37",
       "symbol": "BSP",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2438,7 +2468,7 @@
       "ts_bj": "11-20 05:20:27",
       "symbol": "GAP",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2459,7 +2489,7 @@
       "ts_bj": "11-20 05:19:51",
       "symbol": "INTU",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2480,7 +2510,7 @@
       "ts_bj": "11-20 05:17:44",
       "symbol": "GAP",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2501,7 +2531,7 @@
       "ts_bj": "11-20 05:08:49",
       "symbol": "ESTC",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2522,7 +2552,7 @@
       "ts_bj": "11-20 05:08:48",
       "symbol": "INTU",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2543,7 +2573,7 @@
       "ts_bj": "11-20 05:07:00",
       "symbol": "KEYS",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2564,7 +2594,7 @@
       "ts_bj": "11-20 05:06:54",
       "symbol": "ESTC",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2585,7 +2615,7 @@
       "ts_bj": "11-20 05:06:54",
       "symbol": "KEYS",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2606,7 +2636,7 @@
       "ts_bj": "11-20 05:03:47",
       "symbol": "ROST",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2627,7 +2657,7 @@
       "ts_bj": "11-20 05:01:31",
       "symbol": "ROST",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2648,7 +2678,7 @@
       "ts_bj": "11-19 22:32:35",
       "symbol": "WSM",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2669,7 +2699,7 @@
       "ts_bj": "11-19 21:55:02",
       "symbol": "WSM",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2690,7 +2720,7 @@
       "ts_bj": "11-19 21:03:45",
       "symbol": "WSM",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2711,7 +2741,7 @@
       "ts_bj": "11-19 20:51:59",
       "symbol": "MMS",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2732,7 +2762,7 @@
       "ts_bj": "11-19 20:13:14",
       "symbol": "BBWI",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2753,7 +2783,7 @@
       "ts_bj": "11-19 19:30:39",
       "symbol": "PDD",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2774,7 +2804,7 @@
       "ts_bj": "11-19 05:37:34",
       "symbol": "PANW",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2795,7 +2825,7 @@
       "ts_bj": "11-19 05:07:41",
       "symbol": "PANW",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2816,7 +2846,7 @@
       "ts_bj": "11-18 22:20:04",
       "symbol": "TJX",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2837,7 +2867,7 @@
       "ts_bj": "11-18 20:31:31",
       "symbol": "GLBE",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2858,7 +2888,7 @@
       "ts_bj": "11-18 20:11:47",
       "symbol": "ZIM",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2879,7 +2909,7 @@
       "ts_bj": "11-18 06:07:53",
       "symbol": "ZTO",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2900,7 +2930,7 @@
       "ts_bj": "11-18 05:25:25",
       "symbol": "NVDA",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2921,7 +2951,7 @@
       "ts_bj": "11-18 05:22:00",
       "symbol": "NVDA",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "hyperliquid",
       "venue_label": "Hyperliquid",
       "side": "BUY",
@@ -2942,7 +2972,7 @@
       "ts_bj": "11-18 05:22:00",
       "symbol": "NVDA",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "binance",
       "venue_label": "Binance",
       "side": "BUY",
@@ -2963,7 +2993,7 @@
       "ts_bj": "11-18 05:21:50",
       "symbol": "NVDA",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -2984,7 +3014,7 @@
       "ts_bj": "11-18 05:20:48",
       "symbol": "NVDA",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "hyperliquid",
       "venue_label": "Hyperliquid",
       "side": "BUY",
@@ -3005,7 +3035,7 @@
       "ts_bj": "11-18 05:20:48",
       "symbol": "NVDA",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "binance",
       "venue_label": "Binance",
       "side": "BUY",
@@ -3026,7 +3056,7 @@
       "ts_bj": "11-17 22:13:21",
       "symbol": "AS",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -3047,7 +3077,7 @@
       "ts_bj": "11-17 20:02:12",
       "symbol": "VIK",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "SELL",
@@ -3068,7 +3098,7 @@
       "ts_bj": "11-17 19:07:19",
       "symbol": "JD",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "SELL",
@@ -3089,7 +3119,7 @@
       "ts_bj": "11-17 19:07:18",
       "symbol": "TME",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -3110,7 +3140,7 @@
       "ts_bj": "11-17 19:02:23",
       "symbol": "AS",
       "track": "earnings",
-      "signal_label": "财报信号",
+      "signal_label": "财报主线（AATP 1s放量）",
       "venue": "system",
       "venue_label": "系统拦截",
       "side": "BUY",
@@ -3615,13 +3645,13 @@
       },
       "hyperliquid": {
         "venue": "hyperliquid",
-        "label": "Hyperliquid 股票合约（手动分池）",
+        "label": "Hyperliquid 股票合约（标准手动模式 · xyz）",
         "currency": "USDC",
         "available_usd": 52.68,
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-11 16:25 BJ）"
+        "status_note": "仅 xyz 71 只可用（12-11 16:25 BJ）· para/io 12 只 $0 跳过"
       },
       "okx": {
         "venue": "okx",
@@ -3636,370 +3666,424 @@
     }
   },
   "trading_rules": {
+    "schema_v": 3,
     "version": "现行实盘交易与分仓规则（2026-12）",
-    "frozen_note": "本页全部参数与线上实盘实时同步。当前线上只跑 2 条真钱实盘主线（① 财报主线；② 商业通讯社突发新闻主线，大额股票回购已并入本主线直接实盘交易），另配 2 项零资金观察与复盘机制（71 只超千亿美元大盘股盘前盘后纯模拟观察 + 被拦截的合规突发新闻机会自动历史回放，均绝不动真钱且与真实账本彻底隔离）。旧的独立公司回购模拟线已注销独立实盘评估并计划下线，美国证监会高管自购与公司随市增发已彻底停用下线。",
-    "live_params": [
-      {
-        "label": "财报当前杠杆（操作仓控制）",
-        "value": "币安 1 倍 / Hyperliquid 1 倍（最高 3 倍）"
+    "frozen_note": "线上仅跑 2 条真钱实盘主线（① 财报主线 AATP 1s放量；② 突发新闻主线 NewsWare + 5s放量，含大额回购），全部百分比止损均按标的涨跌幅计，参数与操作仓 10s 实时同步。",
+    "funnel": {
+      "l0": {
+        "n": 265,
+        "bn": 212,
+        "hl": 153,
+        "title": "交易所美股+ETF 永续总并集",
+        "note": "Binance 212 ∪ HL 153（已剔除大宗/外汇/港韩台股）· 财报日历每日全扫，绝不漏单"
       },
-      {
-        "label": "财报自动止损与超时平仓",
-        "value": "-2% 自动止损 + 防断网止损 -5%（暴跌底线 -5%）· 持满 60 分钟自动平仓"
+      "drop_note": "剔除 98 只 ETF / 杠杆 ETF / 优先股 / 无 SEC 备案标的",
+      "l1": {
+        "n": 167,
+        "bn": 158,
+        "hl": 83,
+        "dual": 74,
+        "title": "纯美股正股母池（SEC 认证）",
+        "note": "BN 158 ∪ HL 83（双所 74）· 财报主线与突发新闻全正股底座"
       },
-      {
-        "label": "财报分仓方式",
-        "value": "自动近满仓与多场均分（96% / 96% · 已触发即移除剩余名额）"
-      },
-      {
-        "label": "非财报突发新闻实盘规则（含大额回购）",
-        "value": "按消息含金量分 4 档动用 37.5%–75% 保证金×2 倍（总上限 85%）· -7% 止损 / 15 分钟涨不动先走 / 持满 60 分钟自动平仓"
-      }
-    ],
-    "panel_scope": {
-      "title": "「实盘操作仓」管什么、不管什么？",
-      "subtitle": "财报全部参数 + 非财报超时平仓由操作仓调节（10 秒自动同步）；非财报杠杆、分级仓位与止损独立锁定互不串改",
-      "why_note": "两套实盘通道物理隔离运行，绝不会互相覆盖参数：① 您在「实盘操作仓」修改的财报全部参数，以及「非财报超时自动平仓分钟数」，点保存后每 10 秒自动同步到东京服务器并同步更新已持仓单；②「非财报突发新闻」的 2 倍杠杆、四档分级保证金、-7% 自动止损与 15 分钟涨不动先走全部独立锁定，调财报参数绝不会误改非财报风控；③ 只要财报「启用财报自动分仓」保持勾选，系统就按实时可用余额近满仓或多家拉平自动算钱，不会按手填的备用美元金额下单。",
-      "rows": [
+      "warn_71": "三个 71 不是同一批股票！",
+      "mcap_title": "按市值四分（突发新闻口径 · 71+71+24+1=167）",
+      "mcap_split": [
         {
-          "param": "杠杆倍数与启用交易所",
-          "earnings": "由操作仓控制：当前币安 1 倍 / Hyperliquid 1 倍（最高 3 倍，欧易未开通已停用）",
-          "non_earnings": "独立固定 2 倍杠杆（与操作仓无关，两套通道下单前各自确认杠杆，互不串改）",
-          "hot_sync": "仅对新开财报单生效"
+          "n": 71,
+          "tone": "green",
+          "label": "$4B–$100B 中大盘（第 1 个 71）",
+          "desc": "突发新闻唯一真钱主池（仅BN 34 + 双所 34 + 仅HL 3）"
         },
         {
-          "param": "每笔买多少钱 / 怎么分仓",
-          "earnings": "由操作仓控制：自动分仓已开（单场按实时可用余额的 96%/96% 近满仓，多家同场跨所拉平分配且已触发公司立刻移出剩余名额）；手填币安 $12.5 / Hyperliquid $25 仅在关闭自动分仓、设过单公司专属金额或查不到余额时备用",
-          "non_earnings": "独立固定四档分配（乘 2 倍杠杆）：5 分重磅消息用 75% 保证金（150% 仓位）、4 分有具体金额硬消息用 62.5%（125% 仓位）、研判超时降级放行用 50%（100% 仓位）、3 分硬消息或无具体金额 4 分硬事件用 37.5%（75% 仓位）；单笔保证金上限 75%，同所全部非财报合计上限 85%（查不到余额按备用 $15×2 倍）",
-          "hot_sync": "仅对新开财报单生效"
+          "n": 71,
+          "tone": "amber",
+          "label": ">$100B 千亿巨头（第 2 个 71）",
+          "desc": "盘前/盘后 0 资金观察（与主池交集 = 0）"
         },
         {
-          "param": "自动止损、防假跌破与防断网止损单",
-          "earnings": "由操作仓控制：当前 -2% 自动止损（每秒查 4 次）+ 四层防假跌破（优先币安标记价、开仓前 5 秒免瞬时误平、持续跌破 1.5 秒确认、美股正股裁判最长暂缓 30 秒、另一交易所裁判最长暂缓 120 秒、暴跌至 -5% 零秒强平）；成交后在交易所挂 -5% 原生防断网止损单",
-          "non_earnings": "独立固定：标的亏到 -7% 触及即平（2 倍杠杆约亏 -14%，远高于强平线，不设 5 秒延时）；成交后在交易所挂 -11.5% 原生防断网止损单",
-          "hot_sync": "已持仓财报 10 秒同步"
+          "n": 25,
+          "tone": "muted",
+          "label": "<$4B 小盘 24 只 + Pre-IPO 1 只",
+          "desc": "薄盘假突破多直接淘汰 + OURA 缺市值"
+        }
+      ],
+      "hl_title": "按 HL 手动子盘分（通道资金桶，与市值无关 · 71+10+2=83）",
+      "hl_split": [
+        {
+          "n": 71,
+          "tone": "info",
+          "label": "xyz 子盘（第 3 个 71 · 已入金实盘）",
+          "desc": "含 28 主池 + 37 巨头 + 5 小盘 + 1 OURA（与主池仅重合 28 只）"
         },
         {
-          "param": "固定止盈 / 保本止损 / 移动止盈",
-          "earnings": "由操作仓控制：固定止盈 关闭 · 保本止损 关闭 · 移动止盈 关闭",
-          "non_earnings": "独立固定：不设自动止盈上限（防止大行情过早卖飞，成交后几秒内推送 4 块中文摘要与方向判定，由您灵活把握手动卖出时机）",
-          "hot_sync": "已持仓财报 10 秒同步"
+          "n": 10,
+          "tone": "muted",
+          "label": "para 子盘（当前 $0 · 自动跳过转 BN）",
+          "desc": "CIEN/CIFR/COHR/CRDO/MELI/SMCI/SOFI/STX/TER/VST"
         },
         {
-          "param": "超时自动平仓 / 15 分钟涨不动先走",
-          "earnings": "由操作仓控制（默认 60 分钟 · 当前：持满 60 分钟自动平仓）；财报不用「15 分钟涨不动先走」",
-          "non_earnings": "超时平仓由操作仓独立控制（默认 60 分钟 · 当前：持满 60 分钟自动平仓）；持满 15 分钟盈利不到 +0.5% 自动先走为独立固定规则（临近财报前 155 分钟停新单、前 35 分钟清仓让位）",
-          "hot_sync": "双线超时 10 秒同步"
-        },
-        {
-          "param": "滑点上限、补单与防重复下单锁",
-          "earnings": "由操作仓控制：滑点上限币安 1.8% / Hyperliquid 1.8%，币安 0 成交在 0.45 秒内用最新盘口自动补单 1 次，多场分仓全派 Hyperliquid 失败时自动改用币安可用购买力的 50% 补位，下单前 15 秒反向急动达到 0.5% 放弃，当季防重复锁已开启",
-          "non_earnings": "独立固定：滑点上限 1.2%、下单前 15 秒反向急动达到 0.75% 放弃、首波跳幅 1.2%–5.0%（5 秒内急冲需等第 5 秒守住 75% 且不超 8.0%）、同股 30 分钟内不重复开且财报有同股持仓自动跳过；币安与 Hyperliquid 独立并行下单",
-          "hot_sync": "仅对新开财报单生效"
-        },
-        {
-          "param": "Hyperliquid 分池资金与优先加速费",
-          "earnings": "标准手动模式（主力池 71 只已入金、两个附属池 12 只当前 0 美元自动安全跳过不误扣主力池）；持仓满 10 枚平台币自动启用 0.08% 优先成交加速费（操作仓可调，拒单毫秒级回退普通单）",
-          "non_earnings": "共用同一标准手动分池隔离规则与 0.08% 优先加速费；未存钱附属池标的自动安全跳过 Hyperliquid、由币安单独成交",
-          "hot_sync": "新开财报单即刻生效"
+          "n": 2,
+          "tone": "muted",
+          "label": "io 子盘（当前 $0 · 自动跳过转 BN）",
+          "desc": "GPRO/IONQ（绝不误扣 xyz 保证金）"
         }
       ]
     },
-    "overview_rows": [
+    "compare": [
       {
-        "track": "财报主线（实盘 ① · 第一优先）",
-        "status": "live",
-        "status_label": "真钱实盘",
-        "entry": "覆盖币安与 Hyperliquid 合计 265 只可交易美股（重点财报池 165 家）；盘前/盘后美股 1 秒涨跌达到 1.5%（对比前 5 秒均价）、同向成交额满 5 万美元且连续 3 笔以上同向成交立即顺势开仓",
-        "exit": "-2% 自动止损 + 四层防假跌破（暴跌底线 -5%）+ 交易所 -5% 防断网止损单；持满 60 分钟自动平仓；开单后 30–35 秒五步核验若查不到任何真公告立即自动平仓并每日解锁 1 次；关闭（不设自动上限，开单后几秒内推中文摘要和方向判定，由您判断何时卖）",
-        "sizing": "自动分仓已开启：单场近满仓（1 倍 96% / 2 倍 90% / 3 倍 85%），多家同场跨所拉平且单股上限 55%，已触发公司立刻移出剩余名额；多场全派 Hyperliquid 失败时改用币安可用购买力 50% 补位"
-      },
-      {
-        "track": "突发新闻主线（实盘 ② · 含大额回购）",
-        "status": "live",
-        "status_label": "真钱实盘",
-        "entry": "专注 71 只市值 40 亿至 1000 亿美元中大盘美股，只认五大正规付费商业通讯社官方发稿（含大额股票回购、并购、重大合同、药监审批等）；1 毫秒清除广告软文与财报稿并核对新闻主角后盯盘 60 秒，5 秒放量涨跌 1.2%–5.0%（满 5 万美元、至少 5 笔）；5 秒内急冲再等 5 秒确认守住 75% 且不超 8.0%，同时并发智能含金量初审（只拦软文/广告/财报/非主角/1–2 分，绝不否决盘口方向）；状态：正式付费商业通讯社专线运行中（若授权异常会自动锁死停单，只记录不下单）",
-        "exit": "标的亏到 -7% 触及即平（2 倍杠杆约 -14%，不设 5 秒延时）+ 交易所 -11.5% 防断网止损单；拿满 15 分钟盈利不到 +0.5% 自动先走；持满 60 分钟自动平仓（操作仓可改）；无标题无正文拒单/自动平仓；临近财报前 155 分钟停新单、前 35 分钟平仓让位",
-        "sizing": "独立锁定 2 倍杠杆，按含金量分 4 档动用实时可用保证金：5 分重磅 75%、4 分有具体金额硬消息 62.5%、研判超时降级 50%、3 分或无金额 4 分硬事件 37.5%；单笔上限 75%，同所全部非财报合计上限 85%（备用 $15×2 倍）；两所独立并行下单"
-      },
-      {
-        "track": "超千亿美元大盘股极端异动观察",
-        "status": "shadow",
-        "status_label": "零资金观察",
-        "entry": "仅在美东盘前（03:55–09:25）与盘后（16:00–19:55）静默观察 71 只超千亿美元大盘股（避开正盘成交洪峰）：30 秒涨跌 8%–30%、成交满 100 万美元、40 笔以上、守住 75% 且排除大盘集体波动",
-        "exit": "仅按模拟 -6% 止损与 30 分钟持仓写入本地观察日志攒样本，不发手机告警、绝不动真钱，样本未达标严禁开实盘",
-        "sizing": "纯模拟观察（0 实盘资金 / $0）"
-      },
-      {
-        "track": "被拦合规突发新闻机会自动回放",
-        "status": "shadow",
-        "status_label": "零资金复盘",
-        "entry": "当完全符合标准的突发新闻机会因「财报让路」「资金或仓位上限已满」「同股正在财报持仓中」等客观原因被拦截未能开单时，后台自动排队复盘",
-        "exit": "事后调取美股官方历史成交按完全一致的 -7% / 15 分钟 / 60 分钟规则模拟进出，单独展示在「交易记录与滑点 → 失败案例」对照真实与完整策略胜率，绝不混入真钱盈亏",
-        "sizing": "纯模拟复盘（0 实盘资金 / $0）"
-      },
-      {
-        "track": "独立公司回购线 / 高管自购与随市增发",
-        "status": "retired",
-        "status_label": "已合并 / 已停用",
-        "entry": "① 独立公司回购观察线已注销独立实盘评估并计划下线，大额股票回购与特别分红已正式并入「突发新闻主线」直接实盘承接；② 美国证监会高管自购与随市增发因申报滞后与胜率不达标已彻底停用（连模拟盘也不再运行）；③ 旧新闻聚合源已彻底清理",
-        "exit": "旧独立通道不再产生任何新交易或模拟考核；历史真实成交（如早期监管申报单）继续完整保留在业绩账本与明细中不丢账",
-        "sizing": "已合并 / 已停用（$0）"
-      }
-    ],
-    "cards": [
-      {
-        "kicker": "规则 01 · 什么情况自动开单",
-        "title": "2 条真钱实盘主线怎么触发？大额回购与观察项怎么安排？",
-        "badge": "2 条实盘主线",
+        "id": "earnings",
+        "title": "财报主线（AATP 1s放量）",
+        "badge": "实盘 ① · 第一优先",
         "tone": "live",
-        "items": [
-          {
-            "lead": "实盘主线 ① 财报主线（只看美股真金白银放量，不猜文字预期）：",
-            "text": "覆盖币安和 Hyperliquid 合计 265 只可交易美股（重点财报排期池 165 家）。每场财报窗口前 25 分钟美东专线节点自动上线，非财报通道提前 40 分钟断开行情连接让路。美东盘前（04:00:05–09:29:50）与盘后（16:00:02–20:00:00）直连美股官方逐笔真实成交（自动剔除低于 2,000 美元的碎单、暗池延迟单及开收盘集合竞价噪音），只要 1 秒内涨跌达到 1.5%（对比前 5 秒均价）、同向成交额满 5 万美元且连续 3 笔以上同向大单，立即顺势做多或做空。"
-          },
-          {
-            "lead": "实盘主线 ② 商业通讯社突发新闻（含大额股票回购、并购与重大合同）：",
-            "text": "专注 71 家市值 40 亿至 1000 亿美元的中大盘美股（低于 40 亿美元小盘股因假突破多已排除），只认美国商业资讯、美通社、环球新闻社、ACCESSWIRE、Newsfile 五大正规付费商业通讯社官方发稿。新闻到达 1 毫秒内清除律所广告、研报推广、参会获奖、无金额合作软文与财报稿并核对标题主角（须位于标题前 100 字主语位）；随后盯盘 60 秒（并往前核查发稿前 1.5 秒的瞬间异动），5 秒内放量涨跌 1.2%–5.0%、同向成交额满 5 万美元且至少 5 笔成交即触发——若在发稿后 5 秒内急冲触发，强制再等 5 秒二次确认（须守住 75% 以上涨幅且总波动不超 8.0%，防一瞬冲高回落），第 5 至 60 秒触发直接进场；周日美东 21:00 至周五 20:00 全天候覆盖盘前、盘中、盘后与夜盘。"
-          },
-          {
-            "lead": "大额股票回购已并入突发新闻实盘，独立旧通道全面退场：",
-            "text": "经历史实盘与回测核验，大额股票回购和特别分红在商业通讯社发布时，现已直接归入突发新闻主线的「有具体金额的硬消息」由真钱实盘承接（并受禁止做空方向锁保护），因此原先单设的独立回购观察线已正式注销实盘评估并计划下线；美国证监会高管自购与公司随市增发因披露太慢、胜率不达标已彻底停用下线。"
-          },
-          {
-            "lead": "2 项零资金观察与自动复盘（绝不动真钱，严密隔离）：",
-            "text": "① 超千亿美元大盘股纯模拟观察：71 只超千亿美元大盘股仅在美东盘前（03:55–09:25）与盘后（16:00–19:55）静默记录极端急涨急跌（30 秒内涨跌 8%–30%、成交超 100 万美元且 40 笔以上、排除大盘集体波动），0 真钱继续攒样本；② 被拦合规机会自动回放：若某条合规突发新闻因财报让路、资金满额或同股正在财报持仓中而未能开单，后台会用美股真实历史成交按相同出场规则模拟进出，单独放在「交易记录与滑点 → 失败案例」对照参考，绝不混入真钱收益。"
-          }
+        "rows": [
+          [
+            "标的池",
+            "日历全扫 265 合约（覆盖 167 家纯美股正股）"
+          ],
+          [
+            "触发条件",
+            "美东盘前/盘后 Alpaca 逐笔 1s ≥1.5% · ≥$5万 · ≥3笔"
+          ],
+          [
+            "杠杆分仓",
+            "BN 1x / HL 1x（最高 3x）· 自动分仓 96%/96%"
+          ],
+          [
+            "止损出场",
+            "标的 -2%（4层防插针 · 底线 -5%）· 60m 超时 · 无公告 30–35s 平"
+          ],
+          [
+            "控制权限",
+            "操作仓全控（10s 同步已持仓单）"
+          ]
         ]
       },
       {
-        "kicker": "规则 02 · 钱怎么分与漏单补救",
-        "title": "单场多场怎么分配资金？0 成交与盘口异常怎么补救？",
-        "badge": "分仓全细则",
-        "tone": "warn",
-        "items": [
-          {
-            "lead": "财报自动分仓六步法则（当前已开启）：",
-            "text": "① 资金利用率留安全垫：1 倍杠杆用可用余额的 96%、2 倍用 90%、3 倍用 85%（杠杆硬封顶 3 倍）；② 同场仅剩 1 家发财报时，自动近满仓动用两家交易所实时可用余额；③ 同一盘前或盘后有 2 家及以上（按美东同交易日盘前/盘后及临近 4 小时窗口合并）时，跨两所拉平分配——先为「仅币安上市」或「Hyperliquid 对应分池余额为 0 美元」的公司预留币安专属额度，双所股优先走币安余量、不够再由 Hyperliquid 补齐；④ 任一公司一旦触发或开过单立刻移出剩余名额，绝不摊薄后面未发报公司；⑤ 多家同场且两所有余额时，单只股票最多占两所总可用购买力的 55%，拆出的小额零头（低于币安 5.25 美元、Hyperliquid 10.5 美元或不足 15%）自动整笔合并防碎单拒单；⑥ 先平仓释放的资金立刻重查余额回流同场后续公司。"
-          },
-          {
-            "lead": "财报手动固定金额备用与 Hyperliquid 单股上限：",
-            "text": "如果您关闭自动分仓开关、为某家公司单独设过专属金额、或遇交易所接口短暂查不到实时余额，系统自动改用操作仓手填的固定保证金下单（当前币安 $12.5×1 倍 / Hyperliquid $25×1 倍）；另设 Hyperliquid 单只股票下单金额上限（当前「不限（填 0，适合当前中小资金）」），大资金阶段可设上限防单所滑点，超出部分自动优先转币安。"
-          },
-          {
-            "lead": "财报专属两道防漏单补救（币安自动补单 + Hyperliquid 失败转币安）：",
-            "text": "① 币安 0 成交自动补单：如果币安首笔挂单因盘口瞬间跳走出现 0 成交，系统在 0.45 秒内（且剩余时效满 0.05 秒）拉取最新买一/卖一自动补单 1 次（同时复核新盘口价差不超 1.5%、累计已跑不超 4.0%、无临门反向急动，补单保护价最多放宽 0.8% 且总滑点封顶 3.0%）；若美东收到纯 0 成交超时反馈，最多间隔 15 秒再重推 2 次。② Hyperliquid 失败转币安补位（仅财报多场分仓生效）：如果某只双所股票因多场均分原本全部安排在 Hyperliquid，但 Hyperliquid 因报价过期、价差过宽、盘口太薄、余额不足或 0 成交失败，系统立刻切回币安补位，动用币安当时实时可用购买力的 50%（给同场其余仅币安公司留足另一半；若这 50% 低于 5.25 美元而全额满 5 美元，则放宽至全额）。"
-          },
-          {
-            "lead": "非财报突发新闻四档动态分仓（独立锁定 2 倍杠杆）：",
-            "text": "非财报按新闻到达瞬间并发完成的含金量初审分级分配实时可用保证金，统一乘 2 倍杠杆：① 5 分重磅消息（大型并购、重大合同、大型回购、关键审批等）用 75% 保证金（150% 仓位）；② 4 分有具体金额或数据的硬消息用 62.5% 保证金（125% 仓位）；③ 智能初审超时（超 4.5 秒）或接口异常降级放行用 50% 保证金（100% 仓位，并显式发告警）；④ 3 分中等硬消息或无具体金额的 4 分硬事件用 37.5% 保证金（75% 仓位）。单笔保证金硬上限 75%，同一交易所全部非财报在持仓位合计上限 85%（剩余额度紧张时自动等比缩小，低于币安 5 美元 / Hyperliquid 10 美元最低下单额时安全跳过，查不到余额时按备用 $15×2 倍 = $30 下单）；币安与 Hyperliquid 各自独立并行下单，无跨所转单补位。"
-          }
-        ]
-      },
-      {
-        "kicker": "规则 03 · 什么情况直接不开单",
-        "title": "哪些噪音、滑点陷阱与反向风险会被直接挡掉？",
-        "badge": "全量风控拦截",
-        "tone": "info",
-        "items": [
-          {
-            "lead": "财报日历过滤与发单前八道硬检查：",
-            "text": "财报完全靠美股真实放量触发，绝不因分析师预期分歧、缺预期或报告币种漏单；日历只拦截「多源日期相差超 3 天且无官网公告」或「盘前/盘后时段待定」两类标的。下单前只要触碰任一红线立即放弃：① 美股行情延迟超 0.15 秒；② 交易所报价过期（币安超 10 秒 / Hyperliquid 超 2.5 秒，超 2 秒会先限时 0.2 秒补拉一次）；③ Hyperliquid 盘口不健康（买卖价差超 1.0%、24 小时成交额低于 10 万美元、或近端挂单深度低于下单额 1.5 倍且至少 50 美元）；④ 双所单向价差超 1.2%（做多时 Hyperliquid 比币安贵超 1.2% 或做空时便宜超 1.2% 直接跳过 Hyperliquid）；⑤ 预计滑点超操作仓上限（当前币安 1.8% / Hyperliquid 1.8%）；⑥ 价格已涨跌过多（美股放量首发超 3.0% / 通讯社快讯超 4.0%–6.0%）；⑦ 下单前 15 秒反向急动达到 0.5%；⑧ 发单超时（币安超 0.5 秒 / Hyperliquid 超 0.6 秒）直接放弃不追。"
-          },
-          {
-            "lead": "防重复下单锁、冷却期与跨策略同股仓位锁：",
-            "text": "财报开启「同公司当季只做第一波」防重复下单锁（当前已开启，18 小时及当季只吃最快那一波，挡掉慢消息二次追高）。非财报同一只股票 30 分钟内不重复开仓、持仓未平绝不加仓；同时设有跨策略同股锁——只要某只股票正在财报主线持仓中，非财报通道自动锁定跳过，防止两边撞车叠加风险。"
-          },
-          {
-            "lead": "非财报七大利空禁追多 + 三大利好禁做空（双向方向保护锁）：",
-            "text": "① 七类明确利空严禁反手追多（只准顺势做空，杜绝盘前短暂反弹接盘）：低价增发新股/二次配售/随市卖新股/可转债发行定价（精准排除正常新品与软件服务发布及债券赎回）、药监局拒批/临床暂停或失败、监管机构正式调查或传票、财务重述/审计师辞职/内控缺陷、首席执行官或财务官突然离职、下调或撤回业绩指引、产品重大召回或数据泄露；② 三类明确利好严禁反手做空（只准顺势做多）：全现金收购或私有化要约、药监局正式获批、新设或追加大额股票回购及特别现金分红。"
-          },
-          {
-            "lead": "非财报危险时段避让、防追高与新闻源异常停单保护：",
-            "text": "自动剔除律所诉讼调查、付费研报、参会获奖、无金额软合作及财报稿，并由智能初审拦截非新闻主角及 1–2 分低影响稿；主动避开每日系统维护（美东 20:00–21:00，对应北京时间冬令 09:00–10:00 / 夏令 08:00–09:00；美股半天市提前至美东 17:00 收工）、美股开盘前 5 分钟（美东 09:29–09:35）及夜盘开盘前 5 分钟（美东 21:00–21:05）；非财报发单滑点上限 1.2%、下单前 15 秒反向急动 0.75% 放弃、发单前 1 分钟累计涨跌超 8.0% 不追、发布延迟超 15 秒不追。正式付费商业通讯社专线若遇权限失效或中断，非财报立刻锁死为「仅记录不下单」安全状态，绝不改用免费慢源盲目下单，且绝不影响独立的财报通道。"
-          }
-        ]
-      },
-      {
-        "kicker": "规则 04 · 怎么止损与自动平仓",
-        "title": "四层防假跌破、防断网止损、无公告平仓与手动同步",
-        "badge": "双重硬保护",
+        "id": "news",
+        "title": "突发新闻主线（NewsWare + 5s放量）",
+        "badge": "实盘 ② · 含大额回购",
         "tone": "live",
-        "items": [
-          {
-            "lead": "财报四层防假跌破止损（每秒检查 4 次）：",
-            "text": "① 正常自动止损线由操作仓设定（当前 -2%，0.5%–20% 可调），优先参考币安标记价格（5 秒内新鲜），其次看买卖中间价（价差不超 2.5%），过滤单笔薄盘砸穿；② 开仓前 5 秒免受普通止损瞬时误平，5 秒后必须连续跌破满 1.5 秒才平仓；③ 财报开仓后美东连续 180 秒每半秒推送美股正股实时价做裁判——美股仍朝盈利方向涨超 +0.5% 时暂缓止损（单次最长暂缓 30 秒，防美股停牌无成交遮挡止损），美股未转亏且另一家交易所价格（3 秒内新鲜）仍朝盈利方向涨超 +0.3% 时最长暂缓 120 秒，一旦美股正股自身转亏立刻放行止损；④ 无条件极端暴跌底线（当前 -5%），真实强平盘口一触即 0 秒强平，不接受任何宽限。"
-          },
-          {
-            "lead": "交易所端防断网止损单 + 1.5 秒紧急重试：",
-            "text": "每笔开仓成交后，系统立刻在币安和 Hyperliquid 服务器端挂出原生条件止损单（财报默认挂在 -5% 深线避免误干扰四层防假跌破止损，非财报挂在 -11.5% 深线），即便本机与东京服务器同时断网，交易所仍会直接强平保本金。如果系统主动止损遇到交易所网络抖动，紧急平仓按 0.5 秒 → 1.0 秒 → 1.5 秒快速重试（单次等待严格封顶 1.5 秒）并立刻手机提醒。"
-          },
-          {
-            "lead": "双线「无公告 / 缺正文」自动平仓（保留极速先手，拦截假异动）：",
-            "text": "财报开单仍凭美股放量秒级抢先手，绝不因等文字丢速度；成交后后台立刻执行 30–35 秒五步多源核验（依次检查东京本地商业通讯社实时缓存 → 美股新闻接口 0/2/5/10 秒补查 → 本地缓存 1 毫秒复检 → 美国证监会正式申报文件 0/8 秒补查 → 满 30 秒宽限窗每 1.5 秒终检）。只要任一来源查到真公告就正常持仓（智能摘要超时绝不误平）；若满 30–35 秒全渠道均查不到任何公告（如盘前提前 1 小时的无消息假波动），立刻自动市价平仓，并自动清空当日防重复下单锁（每只股票每个交易日最多解锁 1 次），绝不耽误后面真正的财报发报。非财报若新闻缺标题且缺正文，开仓前直接拦截，开仓后查不到同样自动平仓。"
-          },
-          {
-            "lead": "财报与非财报出场方式 & 每 8 秒手动平仓同步：",
-            "text": "财报固定止盈【关闭（不设自动上限，开单后几秒内推中文摘要和方向判定，由您判断何时卖）】、保本止损【关闭】、移动止盈【关闭】、超时平仓【持满 60 分钟自动平仓】全由操作仓控制并 10 秒同步已持仓单。非财报设三道自动出场：① 标的亏到 -7%（2 倍杠杆约 -14%，远高于强平线，不设 5 秒延时）触及即平；② 拿满 15 分钟盈利不到 +0.5% 说明没走出趋势，自动先走省得磨耗；③ 超时自动平仓默认 60 分钟（当前：持满 60 分钟自动平仓，可在操作仓独立修改并 10 秒同步）。无论哪条线，您随时都能打开币安或 Hyperliquid 手机端手动卖掉提前落袋；东京每 8 秒自动核对交易所真实持仓，确认已卖掉后自动记为手动平仓同步、撤销残留防断网止损单并刷新看板盈亏。"
-          }
-        ]
-      },
-      {
-        "kicker": "规则 05 · 财报让路、开仓摘要与防重单",
-        "title": "财报优先怎么让路？开仓后 4 块中文摘要怎么帮您决策？",
-        "badge": "协调与精读",
-        "tone": "info",
-        "items": [
-          {
-            "lead": "财报绝对优先三段让路 + 智能提前归还行情：",
-            "text": "① 财报窗口前 155 分钟停开对应交易所的日内非财报新单，确保保证金 100% 留给财报；② 财报前 40 分钟断开非财报美股行情连接让路给财报专线（默认保护至窗后 25 分钟），但现已上线智能提前归还——只要本批全部财报标的均已处理完结、美东专线安全退出满 3 分钟、且连续 3 次健康探针全部通过，非财报立刻自动提前恢复盯盘，不再白等尾部 25 分钟；③ 财报前 35 分钟自动市价平掉仍在持仓的非财报单腾出资金；④ 隔夜留下的手动财报持仓（美东专线已下线）绝不阻塞非财报白天正常盯盘。"
-          },
-          {
-            "lead": "开仓前含金量初审 + 开仓后几秒推 4 块中文摘要与明确方向：",
-            "text": "非财报在开仓前先由智能新闻研判系统并发核验新闻主角、事件类别与 1–5 分冲击力（只拦软文、广告、财报、非主角与 1–2 分低影响消息，绝不否决美股真实盘口方向）；财报与非财报成交后几秒内，后台自动把商业通讯社原文提炼为固定 4 块中文摘要推送至手机和「交易记录与滑点」页：① 方向与核心判定（强制给出强/偏多或强/偏空 4 档结论，绝不含糊给纯“中性”，若与持仓反向自动标红预警）；② 中文标题与通讯社来源；③ 完整中文核心要点；④ 交易速览（标的、方向、成交价、耗时与来源）。"
-          },
-          {
-            "lead": "摘要漏抓自动补全与原文直达核验：",
-            "text": "如果开仓瞬间因新闻源挂网延迟或网络抖动导致初稿不完整，后台会自动按阶梯延后重试补全，看板同步时也会自动用正式公告原文补齐并挂出原文直达链接，供您随时复核，绝不改动原始成交账本。"
-          },
-          {
-            "lead": "保护限价成交与确定性编号防重复下单：",
-            "text": "所有开平仓均不是无保护裸市价单，也不是拿过期旧价死卡，而是按交易所当下实时最优买一/卖一加上允许滑点范围立即成交（币安同时贴合交易所涨跌停保护带防拒单）。每笔订单生成唯一确定性订单号，遇网络超时先向交易所查单核实成交结果，严禁盲目重发造成双倍开仓；平仓盈亏与推送全部以交易所真实成交回执为准。"
-          }
-        ]
-      },
-      {
-        "kicker": "规则 06 · 账户分池、加速费与收益特点",
-        "title": "Hyperliquid 分池隔离、为什么有时空仓、胜率分布一页讲清",
-        "badge": "必读速查",
-        "tone": "warn",
-        "items": [
-          {
-            "lead": "Hyperliquid 标准手动模式与三子池资金物理隔离（重要）：",
-            "text": "Hyperliquid 已切换为标准手动模式，不同美股合约分属各自独立资金池，保证金严格隔离、互不串用：① 主力美股资金池（71 只主流股票，覆盖英伟达、苹果、特斯拉、甲骨文、美光、好市多、博通等）当前已存主力美元保证金，正常实盘交易；② 两个附属股票资金池（分别 10 只与 2 只，含 CIEN、CRDO、SMCI、SOFI、COHR、VST、TER、MELI、STX、CIFR 及 IONQ、GPRO）当前保证金为 0 美元——遇到这 12 只股票时，系统严格按 0 美元自动安全跳过 Hyperliquid、优先由币安成交，绝不误扣主力池资金（多场财报自动分仓也会提前把它们归为仅币安可交易来预留币安额度）；后续如需 Hyperliquid 覆盖这批股票，往对应子池单独转入美元即可自动启用。看板总资产实时汇总全部子池与现货余额。"
-          },
-          {
-            "lead": "Hyperliquid 0.08% 优先成交加速费（已满足条件生效中）：",
-            "text": "在标准手动模式下，主账户可委托平台币满 10 枚（当前实测约 11.01 枚，已达标），系统所有自动快速开仓与平仓均自动附带 0.08% 优先打包加速费（仅在成交时扣几美分，端到端提速约 0.36 秒）；如遇余额不足或交易所拒收，毫秒级自动回退普通挂单，绝不漏单。两家交易所最低下单额为币安 5 美元、Hyperliquid 10 美元，欧易账号未开通已默认停用。"
-          },
-          {
-            "lead": "非财报策略收益特点（45.5% 胜率 + 高盈亏比）：",
-            "text": "在 454 只零重叠陌生中大盘美股大样本盲测中，本策略胜率 45.5%、盈亏比 3.39 倍（71 只主盘池 6.14 倍）、每月平均出手约 5–6 笔硬消息；约半数单子会在 15 分钟涨不动时小亏先撤，连续遇到 3–5 笔小止损属正常统计分布，真正收益来自重磅催化走出的主升段（双线超时平仓现均默认 60 分钟，可在操作仓调整）。遇到连亏两三笔切勿情绪化大幅收窄止损。"
-          },
-          {
-            "lead": "为什么专线一直开着，有时一两天 0 笔非财报？",
-            "text": "三个最常见且完全正常的原因：① 美股时差（美股盘前北京时间 17:00 才开，国内白天大多是夜盘的律所广告）；② 宁缺毋滥过滤（盯盘 60 秒后挡掉了大量无金额软文、1–2 分低影响消息，以及发稿 5 秒内急冲却未能守住 75% 涨幅的假突破，主动空仓避坑）；③ 撞上财报优先让路窗口（财报前 155 分钟停非财报新单、前 40 分钟断开行情让路、前 35 分钟清仓让位）。"
-          }
+        "rows": [
+          [
+            "标的池",
+            "71 家 $4B–$100B 中大盘正股"
+          ],
+          [
+            "触发条件",
+            "NewsWare 5大通讯社 + DeepSeek 1–5分 + 5s 放量 1.2%–5.0%"
+          ],
+          [
+            "杠杆分仓",
+            "独立固定 2x · 4档 37.5%–75% 保证金（同所总上限 85%）"
+          ],
+          [
+            "止损出场",
+            "标的 -7%（2x≈账户 -14%）· 15m <+0.5% 先走 · 60m 超时"
+          ],
+          [
+            "控制权限",
+            "仅超时分钟数操作仓可改，其余独立锁定"
+          ]
         ]
       }
     ],
-    "param_matrix": [
+    "shadow_retired": [
       {
-        "key": "leverage",
-        "name": "杠杆倍数与交易所",
-        "live_val": "币安 1 倍 / Hyperliquid 1 倍（启用：币安+Hyperliquid）",
-        "default_val": "币安 1 倍 / Hyperliquid 1 倍（最高 3 倍）",
-        "ne_val": "独立固定 2 倍",
-        "scope": "财报由操作仓控制；非财报独立固定"
+        "tag": "零资金观察",
+        "tone": "amber",
+        "title": "71 只超千亿巨头极端异动观察（$0）",
+        "desc": "仅美东盘前 03:55–09:25 与盘后 16:00–19:55 静默记录（30s 涨跌 8%–30%、≥$100万、≥40笔、守住 75% 且排除大盘齐涨），避开正盘洪峰，样本未达标严禁开实盘。"
       },
       {
-        "key": "alloc_mode",
-        "name": "财报自动分仓开关",
-        "live_val": "已开启（单场 96%/96%，多家拉平且单股上限 55%，已触发移出名额）",
-        "default_val": "开启（单场近满仓 + 多家拉平）",
-        "ne_val": "独立四档动态分仓（37.5%–75% 保证金×2 倍）",
-        "scope": "财报由操作仓控制（开启时覆盖手填金额）"
+        "tag": "零资金复盘",
+        "tone": "amber",
+        "title": "被拦合规突发新闻自动历史回放（$0）",
+        "desc": "因财报让路、保证金上限或同股财报持仓互斥未能开单的合规机会，事后调取美股真实成交按 -7% / 15m / 60m 回放，单列在「交易记录与滑点 → 失败案例」，绝不混入实盘盈亏。"
       },
       {
-        "key": "margin",
-        "name": "手动固定保证金 / 分级比例",
-        "live_val": "币安 $12.5 / Hyperliquid $25（备用）",
-        "default_val": "币安 $51 / Hyperliquid $50（备用）",
-        "ne_val": "5 分 75% / 4 分有金额硬消息 62.5% / 超时降级 50% / 3 分或无金额 4 分 37.5%（单笔上限 75%，总上限 85%，备用 $15）",
-        "scope": "财报关自动分仓或查不到余额时才用"
-      },
-      {
-        "key": "hl_cap",
-        "name": "Hyperliquid 单股上限与分池隔离",
-        "live_val": "不限（填 0，适合当前中小资金） · 主力池 71 只实盘 / 附属池 12 只（0 美元自动跳过）",
-        "default_val": "单股上限 0（不限）· 标准手动分池隔离",
-        "ne_val": "按 75% 单笔上限控制 · 共用手动分池隔离（未存钱池自动跳过）",
-        "scope": "单股上限由操作仓控制；分池安全隔离常开"
-      },
-      {
-        "key": "sl",
-        "name": "自动止损与防断网止损单",
-        "live_val": "-2% 自动止损 + 四层防假跌破（底线 -5%）+ 交易所 -5% 防断网止损",
-        "default_val": "-2% 自动止损（底线 -5%）+ 交易所 -5% 防断网止损",
-        "ne_val": "标的 -7% 触及即平（2 倍约 -14%，不设 5 秒延时）+ 交易所 -11.5% 防断网止损",
-        "scope": "财报由操作仓控制，10 秒同步已持仓单"
-      },
-      {
-        "key": "tp_be_tr",
-        "name": "固定止盈 / 保本 / 移动止盈",
-        "live_val": "止盈 关闭 · 保本 关闭 · 移动 关闭",
-        "default_val": "全部关闭（0 · 结合 4 块中文摘要手动卖）",
-        "ne_val": "不设自动止盈上限（结合 4 块中文摘要手动卖）",
-        "scope": "财报由操作仓控制，10 秒同步已持仓单"
-      },
-      {
-        "key": "hold",
-        "name": "超时自动平仓 / 15 分钟先走",
-        "live_val": "持满 60 分钟自动平仓",
-        "default_val": "60 分钟自动平仓（双线默认）",
-        "ne_val": "15 分钟盈利不到 +0.5% 先走 / 持满 60 分钟自动平仓（操作仓可改 · 财报前 155 分钟停新单 / 35 分钟清仓）",
-        "scope": "双线超时均由操作仓控制（10 秒自动同步）"
-      },
-      {
-        "key": "slip",
-        "name": "允许滑点、自动补单与加速费",
-        "live_val": "币安 1.8%（0 成交 0.45 秒补单 1 次）/ Hyperliquid 1.8% · 加速费 0.08%（已生效）· 多场 Hyperliquid 失败转币安 50% 购买力补位",
-        "default_val": "币安 1.8% / Hyperliquid 1.8% · 加速费 0.08%",
-        "ne_val": "滑点上限 1.2% · 共用 0.08% 优先加速费 · 两所独立并行下单（无跨所转单）",
-        "scope": "财报滑点与加速费由操作仓控制"
-      },
-      {
-        "key": "impulse",
-        "name": "临门反向急动放弃",
-        "live_val": "下单前 15 秒反向急动达到 0.5% 自动放弃",
-        "default_val": "0.5%（下单前 15 秒反向急动放弃）",
-        "ne_val": "0.75%（下单前 15 秒反向急动放弃）",
-        "scope": "财报由操作仓控制（仅对新开单生效）"
-      },
-      {
-        "key": "lock",
-        "name": "防重复追单锁与跨策略同股锁",
-        "live_val": "当季防重复下单锁已开启（18 小时及当季仅做第一波）",
-        "default_val": "防重复下单锁开启（同公司当季只吃第一波）",
-        "ne_val": "同只股票 30 分钟冷却 + 持仓不加仓 + 财报同股在持自动跳过",
-        "scope": "财报防重复下单锁由操作仓控制；非财报与跨策略锁常开"
-      },
-      {
-        "key": "no_news",
-        "name": "无公告 / 缺正文自动平仓",
-        "live_val": "30–35 秒五步多源核验无真公告自动平仓，并每日自动解锁防重复下单锁 1 次",
-        "default_val": "常开（仅摘要接口超时绝不误平）",
-        "ne_val": "无标题且无正文开仓前直接拦截，开仓后查不到正文同样自动平仓",
-        "scope": "双线安全保护常开"
+        "tag": "已合并 / 停用",
+        "tone": "muted",
+        "title": "独立回购线已并入主线② · SEC Form 4 / 随市增发已彻底停用",
+        "desc": "大额回购与特别分红直接由突发新闻主线实盘承接并受禁做空方向锁保护；SEC 申报因披露滞后已彻底下线，历史实盘成交保留在账本不丢账。"
       }
     ],
-    "daily_workflow": [
-      {
-        "step": "1",
-        "title": "平时不用盯盘",
-        "desc": "系统按本页规则全自动盯盘、分仓、补单、挂交易所防断网止损单与财报让路；两套实盘通道物理隔离，隔夜手动持仓也不阻塞白天非财报盯盘。"
+    "earnings_view": {
+      "flow": [
+        {
+          "step": "1",
+          "title": "T-25m 美东专线开机",
+          "desc": "自动连 Alpaca 逐笔行情；非财报通道于 T-40m 提前断开行情让路"
+        },
+        {
+          "step": "2",
+          "title": "1s AATP 放量顺势开仓",
+          "desc": "美东盘前 04:00:05–09:29:50 / 盘后 16:00:02–20:00:00 · 1s ≥1.5% · $5万 · ≥3笔"
+        },
+        {
+          "step": "3",
+          "title": "30–35s 查公告 + DeepSeek 摘要",
+          "desc": "先抢速度再验真身；几秒推 4 块中文摘要，30–35s 查无公告自动平仓并每日解锁 1 次"
+        }
+      ],
+      "whys": [
+        {
+          "title": "1s ≥1.5% · $5万 · ≥3笔（剔除 <$2,000 碎单）",
+          "tag": "为何不降门槛",
+          "why": "7 笔实盘历史逐笔实测：降门槛至 1.0%/$1.5万 在 4/7 笔省 0 ms、另 3 笔只省 3.8–11.3 ms；而盘前 CIEN 噪音（+1.72%/$7.7万）在现门槛下都曾出现，接免费盘口报价更狂报 88 次假触发。守住高门槛是胜率底线。"
+        },
+        {
+          "title": "先开单 + 30–35s 无公告自动平仓 + 每日解锁 1 次",
+          "tag": "先手与验真",
+          "why": "AATP（美股放量触发）比文字公告快数百 ms 至数秒，等文字会错失最佳滑点窗；等满 30–35s 防止新闻挂网慢误平真财报，只砍无消息假异动（如 CIEN 19:00 误触）；每日解锁上限 1 次可保住 1 小时后真财报照常开单，且防震荡日反复刷手续费。"
+        },
+        {
+          "title": "漏单两道补救：BN 450 ms 补单 + HL 失败转 BN 50%",
+          "tag": "漏单补救",
+          "why": "BN IOC 立即成交限价单若 0 成交，450 ms 内拉最新盘口自动补单 1 次（总滑点封顶 300 bps）；多场全派 HL 失败转 BN 时仅用 BN 当下可用购买力的 50%，把另一半留给同场仅 BN 标的（若 50% <$5.25 才放宽至全额）。"
+        },
+        {
+          "title": "当季防重锁（已开）+ 15s 反向 ≥0.5% 放弃",
+          "tag": "防追高",
+          "why": "同公司 18h 及当季只做最快第一波，挡慢消息二次追高；下单前 15s 盘口反向急动达标直接放弃，防逆势接盘。"
+        }
+      ],
+      "redlines": [
+        "行情延迟 ≤150 ms",
+        "报价 BN≤10s / HL≤2.5s",
+        "HL 价差 ≤1.0%",
+        "HL 24h量 ≥$10万",
+        "双所价差 ≤1.2%",
+        "滑点 ≤180 bps (1.8%)",
+        "首发已跑 ≤3.0%",
+        "发单超时 BN 0.5s / HL 0.6s"
+      ],
+      "drawer_title": "展开看：8 道红线完整阈值、日历拦截边界与 30–35s 公告核验流程",
+      "drawer_items": [
+        {
+          "lead": "日历绝不因缺 EPS 漏单：",
+          "text": "AATP 完全按美股真金白银成交触发，绝不因缺分析师预期或币种分歧漏单；仅拦截「跨日历日期差 >3 天且无官网确认」或「盘前/盘后时段待定」两类。"
+        },
+        {
+          "lead": "8 道下单红线细则：",
+          "text": "① Alpaca 行情延迟 >150 ms 停手；② 报价过期（BN >10s / HL >2.5s，超 2s 先限时 200 ms 补拉）；③ HL 买卖价差 >1.0%、24h 量 <$10万 或近端深度 <下单额 1.5 倍（至少 $50）；④ 双所单向价差 >1.2% 跳过 HL；⑤ 预计滑点超限（BN 180 bps (1.8%) / HL 180 bps (1.8%)）；⑥ 首发已跑 >3.0% 不追；⑦ 前 15s 反向急动 ≥0.5% 放弃；⑧ 发单超时（BN 0.5s / HL 0.6s）放弃不追。"
+        },
+        {
+          "lead": "30–35s 公告核验流程：",
+          "text": "成交后依次核查东京 NewsWare 实时缓存 → Alpaca 新闻接口 0/2/5/10s 补查 → 缓存复检 → SEC 8-K/6-K 0/8s 补查 → 满 30s 终检；任一来源有公告即正常持仓，DeepSeek 摘要超时绝不误平。"
+        },
+        {
+          "lead": "4 块 DeepSeek 中文摘要与确定性订单号：",
+          "text": "成交几秒内推送固定 4 块中文摘要（强/偏多或强/偏空 4 档明确方向，反向标红预警）；全链路使用 IOC 立即成交限价单（非裸市价单）与唯一订单号，网络超时先查单再决策，杜绝重复开仓。"
+        }
+      ]
+    },
+    "news_view": {
+      "status_note": "NewsWare 5 大商业通讯社运行中（断线或授权异常自动停单，绝不切免费慢源）",
+      "flow": [
+        {
+          "step": "1",
+          "title": "NewsWare 5大通讯社",
+          "desc": "Business Wire / PR Newswire / GlobeNewswire / ACCESSWIRE / Newsfile（含大额回购）"
+        },
+        {
+          "step": "2",
+          "title": "1 ms 滤噪 + DeepSeek 初审",
+          "desc": "1 ms 踢掉律所/广告/软文/财报并核对前 100 字主角；DeepSeek 给 1–5 分含金量，绝不否决盘口方向"
+        },
+        {
+          "step": "3",
+          "title": "盯盘 60s · 5s 放量 1.2%–5.0%",
+          "desc": "≥$5万 · ≥5笔；发稿 ≤5s 急冲强制再等 5s 确认守住 ≥75% 且 ≤8.0%"
+        },
+        {
+          "step": "4",
+          "title": "固定 2x 四档下单",
+          "desc": "75% / 62.5% / 50% / 37.5% 保证金（同所上限 85%）；BN 与 HL 独立并行"
+        }
+      ],
+      "timeline": [
+        {
+          "t": "T-155m",
+          "title": "停开非财报新单",
+          "why": "35m + 120m，哪怕操作仓把超时改回 120m 也不撞车",
+          "tone": "amber"
+        },
+        {
+          "t": "T-40m",
+          "title": "断 Alpaca 行情让路",
+          "why": "美东提前 25m 开机 + 15m 安全垫，防单连接冲突",
+          "tone": "amber"
+        },
+        {
+          "t": "T-35m",
+          "title": "市价清非财报持仓",
+          "why": "提前半小时多 100% 腾出保证金给财报全仓",
+          "tone": "red"
+        },
+        {
+          "t": "T-0",
+          "title": "财报窗口独占",
+          "why": "财报主线第一优先执行",
+          "tone": "info"
+        },
+        {
+          "t": "完结+3m",
+          "title": "智能提前归还",
+          "why": "本批完结 + 美东退出 3m + 3 次探针即恢复；隔夜手动财报不阻塞白天",
+          "tone": "green"
+        }
+      ],
+      "bearish_locks": [
+        "低价增发 / 二次配售 / 随市卖股 / 可转债定价（排除正常新品与债券赎回）",
+        "FDA 拒批 / 临床暂停或失败",
+        "监管机构正式调查或传票",
+        "财务重述 / 审计师辞职 / 内控缺陷",
+        "CEO / CFO 突然离职",
+        "下调或撤回业绩指引",
+        "产品重大召回或数据泄露"
+      ],
+      "bullish_locks": [
+        "全现金收购或私有化要约",
+        "FDA 正式获批",
+        "新设或追加大额股票回购 / 特别现金分红"
+      ],
+      "drawer_title": "展开看：为何只做 $4B–$100B？为何 5s 快冲再等 5s？胜率 45.5% 分布与危险时段避让",
+      "drawer_items": [
+        {
+          "lead": "为何只做 $4B–$100B（踢小盘与千亿巨头）：",
+          "text": "6 个月主盘 + 454 陌生股盲测铁证：<$4B 小盘盈亏比 0.57（负期望，薄盘假拉升极多）；>$100B 巨头盈亏比 1.07（盘子太大推不动趋势，且正盘成交洪峰冲击双核服务器）；$4B–$100B 是唯一高赚亏比甜区（71 股主盘盈亏比 6.14、454 陌生股 3.39）。"
+        },
+        {
+          "lead": "为何发稿 ≤5s 急冲要再等 5s 确认：",
+          "text": "0–5s 内瞬时急冲高发高频机读秒拉秒砸假突破，再等 5s 要求守住 ≥75% 涨幅且总涨跌 ≤8.0% 可滤掉假冲高与追高接盘；第 5–60s 才放量突破的通常是真资金读懂正文承接，直接进场不丢 5s 滑点。"
+        },
+        {
+          "lead": "为何胜率 45.5% 连亏 3–5 笔属正常：",
+          "text": "454 陌生股盲测胜率 45.5%、盈亏比 3.39、月均出手 5–6 笔；约半数单在 15m 滞涨小亏先走，收益靠重磅催化主升段，连亏两三笔切勿情绪化收窄 -7% 止损。"
+        },
+        {
+          "lead": "危险时段避让与断线保护：",
+          "text": "周日美东 21:00 至周五 20:00 运行，自动避开每日维护（美东 20:00–21:00，半天市提前至 17:00）、正盘开盘前 5 分钟（09:29–09:35）与夜盘前 5 分钟（21:00–21:05）；滑点上限 120 bps (1.2%)、前 15s 反向 0.75% 放弃、1m 累计超 8.0% 或延迟超 15s 不追；同股 30m 冷却 + 财报同股在持自动跳过；无标题且无正文直接拒单/自动平仓。"
+        }
+      ]
+    },
+    "sizing_view": {
+      "why_util": "为什么不是 100%？IOC 立即成交限价单在下单瞬间按保护限价（+180 bps）预扣初始浮亏保证金、手续费与标记价差，满打 100% 必触发币安 -2019 保证金不足拒单；杠杆越高安全垫越厚（1x 留 4% / 2x 留 10% / 3x 留 15%）。",
+      "hl_cap_desc": "0（不限）",
+      "drawer_title": "展开看：单股 55% 上限、$5.25/$10.50 碎单吞尾原因、平仓回流与手动固定金额备用",
+      "drawer_items": [
+        {
+          "lead": "单股 55% 上限（防首只吸干总资金）：",
+          "text": "同场 ≥2 家发报且双所均有余额时，单只股票最多占两所总可用购买力的 55%，确保后续发报公司仍有资金可买。"
+        },
+        {
+          "lead": "$5.25 / $10.50（与 <15%）碎单吞尾：",
+          "text": "币安最低下单额 $5、HL 最低 $10，乘 1.05 安全系数即为 $5.25 / $10.50；拆分后若某所余量低于此线或不足 15%，自动整笔合并，彻底避免双边拆碎遭拒单。"
+        },
+        {
+          "lead": "已触发立刻移出名额 + 平仓资金回流：",
+          "text": "同场某家公司一旦触发开单，立刻从待发名额移出不摊薄后面公司；先平仓释放的资金实时重查余额，立刻回流供同场后续公司使用。"
+        },
+        {
+          "lead": "何时退回手动固定金额：",
+          "text": "仅当您在操作仓关闭「启用财报自动分仓」、为某公司设过专属金额、或遇接口短暂查不到余额时，改按手填固定保证金（当前 BN $12.5×1x / HL $25×1x）下单；HL 单股上限当前为 0（不限）。非财报查不到余额按备用 $15×2x = $30 下单。"
+        }
+      ]
+    },
+    "risk_view": {
+      "ne_sl_why": "为什么比财报宽？突发新闻 5s 进场后 1–3 分钟极易出现 3–5% 宽幅洗盘（实证 VKTX 先跌 -6.2% 后暴涨 +39.8%）；若收窄一半止损（3.5% 级别）会把 454 陌生股盲测收益从 +113.6% 腰斩至 +59.2%、回撤反恶化至 28.2%。标的 -7% 在 2x 下约亏账户 -14%，远高于强平线。",
+      "earn_why": "为什么设 4 层防插针？币股盘前薄盘常出现 1 秒单笔砸穿插针：头 5s 保护 + 1.5s 连续确认 + 优先币安标记价挡瞬间插针；美股正股裁判限 30s 防停牌蒙蔽；另一所裁判限 120s 互证单所插针；-5% 零秒暴跌底线 + 交易所原生防断网单保最后底线。",
+      "ne_15m_why": "为何非财报 15m 盈利 <+0.5% 先走而财报不走？实证非财报约半数单在 15m 走不出趋势，提前撤退把最大回撤砍半；财报常在盘后消化指引 20–45m 后才走出主趋势。双线默认 60m 超时兼顾吃满主升段与防尾盘回吐。",
+      "hl_account": {
+        "mode": "标准手动模式（主动放弃 Unified Account 统一账户）",
+        "mode_why": "Hyperliquid 协议硬约束：仅在标准手动模式下且主账户可委托 ≥10 HYPE，才允许附带优先打包加速费；开启 Unified Account 会直接拒收优先费并退回普通慢单。",
+        "hype_note": "主账户当前持仓约 11.01 HYPE（已满 ≥10 HYPE 门槛），开平仓自动附带 8 bps (0.08%) 优先加速费（仅扣几美分，实测提速 ~360 ms，拒单毫秒回退普通单）。",
+        "dexes": [
+          {
+            "name": "xyz",
+            "n": 71,
+            "tone": "green",
+            "status": "已入金实盘",
+            "note": "NVDA / AAPL / TSLA / ORCL / MU / AVGO / BB 等 71 只主力正股"
+          },
+          {
+            "name": "para",
+            "n": 10,
+            "tone": "muted",
+            "status": "$0 自动跳过",
+            "note": "CIEN/CIFR/COHR/CRDO/MELI/SMCI/SOFI/STX/TER/VST（仅走币安）"
+          },
+          {
+            "name": "io",
+            "n": 2,
+            "tone": "muted",
+            "status": "$0 自动跳过",
+            "note": "GPRO/IONQ（仅走币安，绝不误扣 xyz）"
+          }
+        ]
       },
-      {
-        "step": "2",
-        "title": "看推送的 4 块中文摘要与方向判定",
-        "desc": "每笔实盘成交几秒内推手机通知和带明确偏多/偏空判定的 4 块中文摘要，并在「交易记录与滑点」附上官方原文链接，若与持仓反向自动标红预警。"
-      },
-      {
-        "step": "3",
-        "title": "调财报参数或超时进操作仓",
-        "desc": "想调财报杠杆（1–3 倍）、自动分仓、止盈止损或双线超时平仓分钟数时，进「实盘操作仓」点保存，10 秒自动同步东京；您随时也可在交易所手动卖，每 8 秒自动核对同步账本。"
-      }
-    ]
+      "scope_rows": [
+        {
+          "param": "杠杆与交易所开关",
+          "earnings": "操作仓控制（BN 1x / HL 1x · 上限 3x）",
+          "non_earnings": "独立固定 2x（互不串改）",
+          "sync": "新开财报单"
+        },
+        {
+          "param": "自动分仓 / 固定保证金",
+          "earnings": "操作仓控制（自动 96%/90%/85% 或手动固定）",
+          "non_earnings": "独立固定 4 档 37.5%–75%（总上限 85%）",
+          "sync": "新开财报单"
+        },
+        {
+          "param": "止损与防插针保护",
+          "earnings": "操作仓控制（按标的 -2% · 4层防插针 + 原生 -5%）",
+          "non_earnings": "独立固定（按标的 -7% 触及即平 + 原生 -11.5%）",
+          "sync": "已持仓 10s 同步"
+        },
+        {
+          "param": "止盈 / 保本 / 移动止盈",
+          "earnings": "操作仓控制（止盈 关 · 保本 关 · 移动 关）",
+          "non_earnings": "独立固定不设上限（结合 4 块摘要手动卖）",
+          "sync": "已持仓 10s 同步"
+        },
+        {
+          "param": "超时自动平仓分钟数",
+          "earnings": "操作仓控制（默认 60m · 当前 60m）",
+          "non_earnings": "操作仓可单独调（当前 60m）；15m <+0.5% 固定",
+          "sync": "双线 10s 同步"
+        },
+        {
+          "param": "滑点 / HL 加速费 / 防重锁",
+          "earnings": "操作仓控制（180/180 bps · 加速 8 bps）",
+          "non_earnings": "滑点固定 120 bps (1.2%)；共用 8 bps 加速与子盘隔离",
+          "sync": "新开单即刻生效"
+        }
+      ],
+      "faq": [
+        {
+          "q": "① 265 / 167 / 三个 71 到底怎么区分？会不会漏财报？",
+          "a": "绝不会漏财报！265 是 BN(212) ∪ HL(153) 全部美股+ETF 永续合约，财报日历每天全扫这 265 只；剔除 98 只 ETF/优先股后剩 167 家纯美股正股。三个 71 是不同维度：① 突发新闻 $4B–$100B 实盘主池 71 只；② >$100B 超千亿零资金观察 71 只（与主池 0 重合）；③ Hyperliquid xyz 已入金子盘 71 只（按交易所资金桶分，与市值无关，仅与主池重合 28 只）。"
+        },
+        {
+          "q": "② 止损 -2% / -7% 算不算杠杆？",
+          "a": "全部按「标的本身涨跌幅」计，不含杠杆！例如 2x 杠杆下：财报标的跌 -2% 约亏该笔保证金 -4%（3x 约 -6%）；突发新闻固定 2x 下标的跌 -7% 约亏该笔保证金 -14%，远高于交易所强平线。"
+        },
+        {
+          "q": "③ 为什么财报刚开单 2 秒跌破 -2% 没有立刻止损？",
+          "a": "这是 4 层防插针保护在工作：开仓头 5 秒免普通止损误平（挡薄盘瞬间插针），5 秒后需连续跌破 1.5 秒且美股正股/另一交易所均未维持盈利才会平仓；但如果真实盘口瞬间暴跌触及 -5% 无条件底线，无论第几秒都会 0 秒强平保本金。"
+        },
+        {
+          "q": "④ 我自己在币安或 HL 手机端手动卖掉了怎么办？",
+          "a": "随时可以手动落袋！东京后台每 8 秒自动核对交易所真实持仓，发现您已手动平仓后会自动标记为「手动平仓（交易所同步）」、撤销残留的交易所原生防断网止损单，并自动刷新看板盈亏与资金。"
+        },
+        {
+          "q": "⑤ 为什么 NewsWare 专线一直开着，有时 1–2 天 0 笔非财报？",
+          "a": "三个正常原因：① 美股时差（美股盘前北京时间 17:00 才开，国内白天多是夜盘律所广告）；② 宁缺毋滥过滤（月均仅约 5–6 笔真正高赔率硬消息，1 ms 滤噪 + DeepSeek 1–2 分拦截 + 5s 二次确认挡掉了绝大部分噪音与假冲高）；③ 撞上财报前 155m 停新单 / 40m 断行情 / 35m 清仓让路窗口。"
+        }
+      ]
+    }
   },
   "downloads": {
     "live_trades": "./files/logs/live_trades.csv",

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-11T11:57:13+08:00",
+  "generated_at_beijing": "2026-12-11T12:07:14+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -35,13 +35,13 @@
         "name": "突发新闻公告",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-11 11:54"
+        "heartbeat_bj": "12-11 12:05"
       },
       {
         "name": "回购监控",
         "mode": "dry-run",
         "universe": 167,
-        "heartbeat_bj": "12-11 11:50"
+        "heartbeat_bj": "12-11 12:00"
       },
       {
         "name": "美国证监会公告",
@@ -482,7 +482,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 110.1896
     },
-    "ledger_updated_utc": "2026-12-11T03:55:23.223044+00:00",
+    "ledger_updated_utc": "2026-12-11T04:04:23.293333+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -490,9 +490,9 @@
     "window_days": 30,
     "start_date": "2026-12-11",
     "end_date": "2027-01-10",
-    "calendar_generated_at_bj": "2026-12-10 12:01:11",
-    "earnings_total": 10,
-    "earnings_green": 9,
+    "calendar_generated_at_bj": "2026-12-11 12:01:17",
+    "earnings_total": 9,
+    "earnings_green": 8,
     "earnings_red": 1,
     "total_winning_signals": 3,
     "live_signal_count": 2,
@@ -500,8 +500,8 @@
     "p2_ai_signal_count": 0,
     "t4_equity_signal_count": 0,
     "active_signal_count": 2,
-    "total_dated_items": 14,
-    "within_30d_items": 14,
+    "total_dated_items": 13,
+    "within_30d_items": 13,
     "groups": [
       {
         "id": "live_earnings",
@@ -512,29 +512,9 @@
         "kind": "scheduled_30d",
         "direction_hint": "1s 放量上破做多 · 下破做空",
         "execution_rule": "盘前/盘后美股 1 秒涨跌 ≥1.5% 且成交 ≥5 万美元（≥3 笔同向）顺势进场 · 单场近满仓 / 多场均分 · 交易所原生止损 + 秒推 AI 精读",
-        "coverage_label": "未来30日 10 家（9 盘口就绪）",
+        "coverage_label": "未来30日 9 家（8 盘口就绪）",
         "empty_note": "未来 30 日暂无财报排期，系统按日历每日自动刷新。",
         "items": [
-          {
-            "date_bj": "2026-12-11",
-            "date_label": "12月11日 周五",
-            "time_label": "05:00后",
-            "et_label": "美东 12/10 盘后",
-            "scheduled_at": "2026-12-11T05:05:00+08:00",
-            "symbol": "COST",
-            "company": "好市多 (Costco)",
-            "quarter_label": "FY2027 Q1",
-            "venues": [
-              "Binance",
-              "Hyperliquid"
-            ],
-            "metric_primary": "盘口 1s 放量主攻 · 双所分仓（优先BN）",
-            "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
-            "gate_status": "green",
-            "gate_note": "盘口就绪",
-            "is_upcoming": true,
-            "within_30d": true
-          },
           {
             "date_bj": "2026-12-15",
             "date_label": "12月15日 周二",
@@ -3660,7 +3640,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-11 11:55 BJ）"
+        "status_note": "实时同步余额（12-11 12:04 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3670,7 +3650,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-11 11:55 BJ）"
+        "status_note": "实时同步余额（12-11 12:04 BJ）"
       },
       "okx": {
         "venue": "okx",

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-12T13:57:13+08:00",
+  "generated_at_beijing": "2026-12-12T14:07:23+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -71,7 +71,7 @@
         "name": "突发新闻主线（NewsWare + 5s放量）",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-12 13:53"
+        "heartbeat_bj": "12-12 14:03"
       },
       {
         "name": "独立回购监控",

@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-12T09:36:58+08:00",
+  "generated_at_beijing": "2026-12-12T09:47:03+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -71,7 +71,7 @@
         "name": "突发新闻主线（NewsWare + 5s放量）",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-12 09:33"
+        "heartbeat_bj": "12-12 09:46"
       },
       {
         "name": "独立回购监控",
@@ -524,7 +524,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 110.1896
     },
-    "ledger_updated_utc": "2026-12-12T01:34:11.783756+00:00",
+    "ledger_updated_utc": "2026-12-12T01:46:11.912038+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -3656,7 +3656,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-12 09:34 BJ）"
+        "status_note": "实时同步余额（12-12 09:46 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3666,7 +3666,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "仅 xyz 71 只可用（12-12 09:34 BJ）· para/io 12 只 $0 跳过"
+        "status_note": "仅 xyz 71 只可用（12-12 09:46 BJ）· para/io 12 只 $0 跳过"
       },
       "okx": {
         "venue": "okx",

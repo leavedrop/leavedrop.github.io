@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-12T11:57:11+08:00",
+  "generated_at_beijing": "2026-12-12T12:07:12+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -71,7 +71,7 @@
         "name": "突发新闻主线（NewsWare + 5s放量）",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-12 11:56"
+        "heartbeat_bj": "12-12 12:02"
       },
       {
         "name": "独立回购监控",
@@ -524,7 +524,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 110.1896
     },
-    "ledger_updated_utc": "2026-12-12T03:55:13.543933+00:00",
+    "ledger_updated_utc": "2026-12-12T04:04:44.135220+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -532,7 +532,7 @@
     "window_days": 30,
     "start_date": "2026-12-12",
     "end_date": "2027-01-11",
-    "calendar_generated_at_bj": "2026-12-11 12:01:17",
+    "calendar_generated_at_bj": "2026-12-12 12:02:05",
     "cal_union_count": 265,
     "pure_equity_count": 167,
     "earnings_total": 9,
@@ -593,7 +593,7 @@
               "Binance",
               "Hyperliquid"
             ],
-            "metric_primary": "AATP 1s 放量 · 同场多家双所拉平（BN+HL xyz）",
+            "metric_primary": "AATP 1s 放量 · 单场双所满仓（BN+HL xyz）",
             "metric_secondary": "美东盘前 · 盯盘 17:00–23:00 BJ",
             "gate_status": "green",
             "gate_note": "盘口就绪",
@@ -601,11 +601,11 @@
             "within_30d": true
           },
           {
-            "date_bj": "2026-12-17",
-            "date_label": "12月17日 周四",
-            "time_label": "22:30前",
-            "et_label": "美东 12/17 盘前",
-            "scheduled_at": "2026-12-17T20:00:00+08:00",
+            "date_bj": "2026-12-18",
+            "date_label": "12月18日 周五",
+            "time_label": "05:00后",
+            "et_label": "美东 12/17 盘后",
+            "scheduled_at": "2026-12-18T05:05:00+08:00",
             "symbol": "BB",
             "company": "BlackBerry Limited",
             "quarter_label": "FY2027 Q3",
@@ -613,7 +613,7 @@
               "Hyperliquid"
             ],
             "metric_primary": "AATP 1s 放量 · 仅HL(xyz)单所满仓",
-            "metric_secondary": "美东盘前 · 盯盘 17:00–23:00 BJ",
+            "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
             "gate_status": "green",
             "gate_note": "盘口就绪",
             "is_upcoming": true,
@@ -3656,7 +3656,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-12 11:55 BJ）"
+        "status_note": "实时同步余额（12-12 12:04 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3666,7 +3666,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "仅 xyz 71 只可用（12-12 11:55 BJ）· para/io 12 只 $0 跳过"
+        "status_note": "仅 xyz 71 只可用（12-12 12:04 BJ）· para/io 12 只 $0 跳过"
       },
       "okx": {
         "venue": "okx",

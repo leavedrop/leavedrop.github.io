@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-13T14:27:29+08:00",
+  "generated_at_beijing": "2026-12-13T14:37:18+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -71,7 +71,7 @@
         "name": "突发新闻主线（NewsWare + 5s放量）",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-13 14:22"
+        "heartbeat_bj": "12-13 14:31"
       },
       {
         "name": "独立回购监控",
@@ -539,7 +539,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 110.1896
     },
-    "ledger_updated_utc": "2026-12-13T06:26:11.774142+00:00",
+    "ledger_updated_utc": "2026-12-13T06:35:11.860153+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -3671,7 +3671,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-13 14:26 BJ）"
+        "status_note": "实时同步余额（12-13 14:35 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3681,7 +3681,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "仅 xyz 71 只可用（12-13 14:26 BJ）· para/io 12 只 $0 跳过"
+        "status_note": "仅 xyz 71 只可用（12-13 14:35 BJ）· para/io 12 只 $0 跳过"
       },
       "okx": {
         "venue": "okx",
@@ -3796,7 +3796,7 @@
           "GPRO/IONQ（保证金物理隔离，绝不误扣 xyz 资金）"
         ]
       ],
-      "right_note": "账户模式与加速费：主动采用标准手动模式、放弃 Unified Account（统一账户）。Hyperliquid 协议规定仅手动模式且主账户可委托 ≥10 HYPE（当前约 11.01 HYPE），才允许附带优先打包加速费（基础 {hlPr} bps ({hlPrP})，≥$800亿巨头财报自动提档 18 bps 抢首块，中小票沿用基础 8 bps，非财报固定 8 bps；实测提速 ~360 ms，拒单毫秒回退普通单）。"
+      "right_note": "账户模式与加速费：主动采用标准手动模式、放弃 Unified Account（统一账户）。Hyperliquid 协议规定仅手动模式且主账户可委托 ≥10 HYPE（当前约 11.01 HYPE），才允许附带优先打包加速费（基础 {hlPr} bps ({hlPrP})，≥$800亿巨头财报自动提档 18 bps 抢首块，中小票沿用基础 {hlPr} bps（填 0 全局关闭），非财报固定 8 bps；实测提速 ~360 ms，拒单毫秒回退普通单）。"
     },
     "s2": {
       "num": "02",

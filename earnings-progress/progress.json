@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-13T23:57:18+08:00",
+  "generated_at_beijing": "2026-12-14T00:07:03+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -70,7 +70,7 @@
         "name": "突发新闻主线（NewsWare + 5s放量）",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-13 23:53"
+        "heartbeat_bj": "12-14 00:02"
       },
       {
         "name": "独立回购监控",
@@ -478,6 +478,21 @@
         "win_count": 0,
         "symbols": [],
         "source": "live_snapshot"
+      },
+      {
+        "date": "2026-12-14",
+        "total_equity_usd": 110.19,
+        "trading_equity_usd": 110.19,
+        "day_transfer_usd": 0.0,
+        "cum_transfer_usd": 0.0,
+        "binance_usdt": 57.51,
+        "hyperliquid_usdc": 52.68,
+        "day_pnl_usd": 0.0,
+        "cum_pnl_usd": 6.52,
+        "trade_count": 0,
+        "win_count": 0,
+        "symbols": [],
+        "source": "live_snapshot"
       }
     ],
     "by_signal": [
@@ -538,20 +553,20 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 110.1896
     },
-    "ledger_updated_utc": "2026-12-13T15:57:03.102234+00:00",
+    "ledger_updated_utc": "2026-12-13T16:06:03.202863+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
   "signals_calendar": {
     "window_days": 30,
-    "start_date": "2026-12-13",
-    "end_date": "2027-01-12",
+    "start_date": "2026-12-14",
+    "end_date": "2027-01-13",
     "calendar_generated_at_bj": "2026-12-13 12:02:14",
     "cal_union_count": 265,
     "pure_equity_count": 167,
-    "earnings_total": 9,
+    "earnings_total": 10,
     "earnings_green": 8,
-    "earnings_red": 1,
+    "earnings_red": 2,
     "recent_ne_triggers_count": 3,
     "total_winning_signals": 2,
     "live_signal_count": 2,
@@ -559,8 +574,8 @@
     "p2_ai_signal_count": 0,
     "t4_equity_signal_count": 0,
     "active_signal_count": 2,
-    "total_dated_items": 12,
-    "within_30d_items": 12,
+    "total_dated_items": 13,
+    "within_30d_items": 13,
     "groups": [
       {
         "id": "live_earnings",
@@ -571,7 +586,7 @@
         "kind": "scheduled_30d",
         "direction_hint": "1s 放量上破做多 · 下破做空",
         "execution_rule": "日历每日全扫 BN+HL 全部 265 只合约（覆盖 167 家纯美股正股，绝不漏单）· 美东盘前/盘后 Alpaca 逐笔 1s 放量 ≥1.5% 且成交 ≥$5万（≥3笔同向）顺势进场 · 单场近满仓 / 多家拉平 · 4 层防插针止损 + 几秒内推 DeepSeek 中文摘要",
-        "coverage_label": "未来30日 9 家（8 家盘口就绪 · 全扫 265 合约）",
+        "coverage_label": "未来30日 10 家（8 家盘口就绪 · 全扫 265 合约）",
         "empty_note": "未来 30 日暂无财报排期，系统按日历每日自动刷新。",
         "items": [
           {
@@ -743,6 +758,26 @@
             ],
             "metric_primary": "AATP 1s 放量 · 仅BN单所满仓",
             "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
+            "gate_status": "red",
+            "gate_note": "日期分歧待核",
+            "is_upcoming": true,
+            "within_30d": true
+          },
+          {
+            "date_bj": "2027-01-13",
+            "date_label": "1月13日 周三",
+            "time_label": "待定(TBD·默认盘后)",
+            "et_label": "美东 01/12 未公布时段(默认盘后)",
+            "scheduled_at": "2027-01-13T05:05:00+08:00",
+            "symbol": "BMNR",
+            "company": "BitMine Immersion Technologies,",
+            "quarter_label": "FY2027 Q1",
+            "venues": [
+              "Binance",
+              "Hyperliquid"
+            ],
+            "metric_primary": "AATP 1s 放量 · 单场双所满仓（BN+HL xyz）",
+            "metric_secondary": "财报窗口 · 盯盘 04:15–09:00 BJ",
             "gate_status": "red",
             "gate_note": "日期分歧待核",
             "is_upcoming": true,
@@ -3670,7 +3705,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-13 23:57 BJ）"
+        "status_note": "实时同步余额（12-14 00:06 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3680,7 +3715,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "仅 xyz 71 只可用（12-13 23:57 BJ）· para/io 12 只 $0 跳过"
+        "status_note": "仅 xyz 71 只可用（12-14 00:06 BJ）· para/io 12 只 $0 跳过"
       },
       "okx": {
         "venue": "okx",

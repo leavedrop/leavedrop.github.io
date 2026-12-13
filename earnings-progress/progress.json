@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-13T13:57:19+08:00",
+  "generated_at_beijing": "2026-12-13T14:07:19+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -71,7 +71,7 @@
         "name": "突发新闻主线（NewsWare + 5s放量）",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-13 13:55"
+        "heartbeat_bj": "12-13 14:01"
       },
       {
         "name": "独立回购监控",
@@ -539,7 +539,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 110.1896
     },
-    "ledger_updated_utc": "2026-12-13T05:56:11.422958+00:00",
+    "ledger_updated_utc": "2026-12-13T06:05:11.518554+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -3671,7 +3671,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-13 13:56 BJ）"
+        "status_note": "实时同步余额（12-13 14:05 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3681,7 +3681,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "仅 xyz 71 只可用（12-13 13:56 BJ）· para/io 12 只 $0 跳过"
+        "status_note": "仅 xyz 71 只可用（12-13 14:05 BJ）· para/io 12 只 $0 跳过"
       },
       "okx": {
         "venue": "okx",
@@ -3796,7 +3796,7 @@
           "GPRO/IONQ（保证金物理隔离，绝不误扣 xyz 资金）"
         ]
       ],
-      "right_note": "账户模式与加速费：主动采用标准手动模式、放弃 Unified Account（统一账户）。Hyperliquid 协议规定仅手动模式且主账户可委托 ≥10 HYPE（当前约 11.01 HYPE），才允许附带 {hlPr} bps ({hlPrP}) 优先打包加速费（实测提速 ~360 ms，仅扣几美分，拒单毫秒回退普通单）。"
+      "right_note": "账户模式与加速费：主动采用标准手动模式、放弃 Unified Account（统一账户）。Hyperliquid 协议规定仅手动模式且主账户可委托 ≥10 HYPE（当前约 11.01 HYPE），才允许附带优先打包加速费（基础 {hlPr} bps ({hlPrP})，≥$800亿巨头财报自动提档 18 bps 抢首块，中小票沿用基础 8 bps，非财报固定 8 bps；实测提速 ~360 ms，拒单毫秒回退普通单）。"
     },
     "s2": {
       "num": "02",
@@ -3850,7 +3850,7 @@
         ],
         [
           "滑点与漏单补救",
-          "IOC 立即成交限价单，滑点上限 BN {bnSl} / HL {hlSl} bps ({bnSlP})；BN 0 成交 450 ms 内最新盘口补单 1 次；多场全派 HL 失败转 BN 50% 可用购买力补位。",
+          "IOC 立即成交限价单，滑点上限 BN {bnSl} / HL {hlSl} bps ({bnSlP})；财报首单 IOC 限价同步锚定美股触发价并受防穿仓封顶保护；BN 0 成交 450 ms 内最新盘口补单 1 次；多场全派 HL 失败转 BN 50% 可用购买力补位。",
           "滑点上限固定 120 bps (1.2%)，前 15s 反向 ≥0.75% 放弃，延迟 >15s 或 1m 累计 >8.0% 不追；两所独立并行无跨所转单；月均约 5–6 笔（盲测胜率 45.5%、盈亏比 3.39，连亏 3–5 笔属正常分布）。"
         ]
       ]
@@ -4068,7 +4068,7 @@
         ],
         [
           "滑点 / HL 加速费 / 防重锁",
-          "操作仓控制（{bnSl}/{hlSl} bps · 加速 {hlPr} bps）",
+          "操作仓控制（{bnSl}/{hlSl} bps + 锚定美股触发价 · 基础 {hlPr} bps / ≥$800亿巨头 18 bps）",
           "滑点固定 120 bps (1.2%)；共用 8 bps 加速与子盘隔离",
           "新开单即刻生效"
         ]

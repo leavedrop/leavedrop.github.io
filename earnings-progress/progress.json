@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "dashboard_mode": "live_cockpit_v2",
-  "generated_at_beijing": "2026-12-14T11:57:05+08:00",
+  "generated_at_beijing": "2026-12-14T12:07:07+08:00",
   "timezone": "Asia/Shanghai",
   "system_status": {
     "tokyo_armed": true,
@@ -17,10 +17,10 @@
     "ai_configured": true,
     "ne_exec_mode": "aatp_only",
     "universe_counts": {
-      "calendar_union": 265,
+      "calendar_union": 266,
       "binance_all": 212,
-      "hyperliquid_all": 153,
-      "etf_excluded": 98,
+      "hyperliquid_all": 154,
+      "etf_excluded": 99,
       "pure_equities": 167,
       "bn_pure": 158,
       "hl_pure": 83,
@@ -62,15 +62,15 @@
       {
         "name": "财报主线（AATP 1s放量）",
         "mode": "live",
-        "universe": 265,
+        "universe": 266,
         "pure_equities": 167,
-        "heartbeat_bj": "每日全扫 265 合约（167 家纯美股正股）· 按财报窗口自动盯盘"
+        "heartbeat_bj": "每日全扫 266 合约（167 家纯美股正股）· 按财报窗口自动盯盘"
       },
       {
         "name": "突发新闻主线（NewsWare + 5s放量）",
         "mode": "live",
         "universe": 71,
-        "heartbeat_bj": "12-14 11:53"
+        "heartbeat_bj": "12-14 11:59"
       },
       {
         "name": "独立回购监控",
@@ -553,7 +553,7 @@
       "hyperliquid_usdc": 52.6786,
       "total_usd": 110.1896
     },
-    "ledger_updated_utc": "2026-12-14T03:54:39.787279+00:00",
+    "ledger_updated_utc": "2026-12-14T04:05:14.956025+00:00",
     "accounting_start_bj": "2026-12-04 00:00 BJ",
     "accounting_start_utc": "2026-12-03T16:00:00+00:00"
   },
@@ -561,12 +561,12 @@
     "window_days": 30,
     "start_date": "2026-12-14",
     "end_date": "2027-01-13",
-    "calendar_generated_at_bj": "2026-12-13 12:02:14",
-    "cal_union_count": 265,
+    "calendar_generated_at_bj": "2026-12-14 12:03:03",
+    "cal_union_count": 266,
     "pure_equity_count": 167,
     "earnings_total": 10,
-    "earnings_green": 8,
-    "earnings_red": 2,
+    "earnings_green": 9,
+    "earnings_red": 1,
     "recent_ne_triggers_count": 3,
     "total_winning_signals": 2,
     "live_signal_count": 2,
@@ -585,8 +585,8 @@
         "tier_label": "实盘主线",
         "kind": "scheduled_30d",
         "direction_hint": "1s 放量上破做多 · 下破做空",
-        "execution_rule": "日历每日全扫 BN+HL 全部 265 只合约（覆盖 167 家纯美股正股，绝不漏单）· 美东盘前/盘后 Alpaca 逐笔 1s 放量 ≥1.5% 且成交 ≥$5万（≥3笔同向）顺势进场 · 单场近满仓 / 多家拉平 · 4 层防插针止损 + 几秒内推 DeepSeek 中文摘要",
-        "coverage_label": "未来30日 10 家（8 家盘口就绪 · 全扫 265 合约）",
+        "execution_rule": "日历每日全扫 BN+HL 全部 266 只合约（覆盖 167 家纯美股正股，绝不漏单）· 美东盘前/盘后 Alpaca 逐笔 1s 放量 ≥1.5% 且成交 ≥$5万（≥3笔同向）顺势进场 · 单场近满仓 / 多家拉平 · 4 层防插针止损 + 几秒内推 DeepSeek 中文摘要",
+        "coverage_label": "未来30日 10 家（9 家盘口就绪 · 全扫 266 合约）",
         "empty_note": "未来 30 日暂无财报排期，系统按日历每日自动刷新。",
         "items": [
           {
@@ -745,11 +745,11 @@
             "within_30d": true
           },
           {
-            "date_bj": "2027-01-07",
-            "date_label": "1月7日 周四",
+            "date_bj": "2027-01-13",
+            "date_label": "1月13日 周三",
             "time_label": "05:00后",
-            "et_label": "美东 01/06 盘后",
-            "scheduled_at": "2027-01-07T05:05:00+08:00",
+            "et_label": "美东 01/12 盘后",
+            "scheduled_at": "2027-01-13T05:05:00+08:00",
             "symbol": "APLD",
             "company": "Applied Digital Corporation",
             "quarter_label": "FY2027 Q2",
@@ -758,8 +758,8 @@
             ],
             "metric_primary": "AATP 1s 放量 · 仅BN单所满仓",
             "metric_secondary": "美东盘后 · 盯盘 04:15–08:05 BJ",
-            "gate_status": "red",
-            "gate_note": "日期分歧待核",
+            "gate_status": "green",
+            "gate_note": "盘口就绪",
             "is_upcoming": true,
             "within_30d": true
           },
@@ -821,7 +821,7 @@
             "time_label": "01:25 触发",
             "scheduled_at": "2026-12-08T01:25:02.940747+08:00",
             "symbol": "APLD",
-            "company": "Applied Digital Corp.",
+            "company": "Applied Digital Corporation",
             "venues": [
               "Binance",
               "Hyperliquid"
@@ -3705,7 +3705,7 @@
         "min_notional_usd": 5.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "实时同步余额（12-14 11:54 BJ）"
+        "status_note": "实时同步余额（12-14 12:05 BJ）"
       },
       "hyperliquid": {
         "venue": "hyperliquid",
@@ -3715,7 +3715,7 @@
         "min_notional_usd": 10.0,
         "max_leverage": 3,
         "live_key_configured": true,
-        "status_note": "仅 xyz 71 只可用（12-14 11:54 BJ）· para/io 12 只 $0 跳过"
+        "status_note": "仅 xyz 71 只可用（12-14 12:05 BJ）· para/io 12 只 $0 跳过"
       },
       "okx": {
         "venue": "okx",
@@ -3773,12 +3773,12 @@
       "left_rows": [
         [
           "交易所美股+ETF 永续并集",
-          "265",
-          "Binance 212 ∪ HL 153（已剔除大宗、外汇、港韩台股）；财报日历每日全扫，绝不漏单"
+          "266",
+          "Binance 212 ∪ HL 154（已剔除大宗、外汇、港韩台股）；财报日历每日全扫，绝不漏单"
         ],
         [
           "剔除 ETF / 优先股",
-          "-98",
+          "-99",
           "剔除 SPY/QQQ/杠杆ETF、优先股及无 SEC 备案标的"
         ],
         [
@@ -3844,7 +3844,7 @@
       "rows": [
         [
           "标的池与时段",
-          "日历全扫 265 合约（167 正股）；美东盘前 04:00:05–09:29:50 / 盘后 16:00:02–20:00:00，窗前 25m 美东专线自动开机。",
+          "日历全扫 266 合约（167 正股）；美东盘前 04:00:05–09:29:50 / 盘后 16:00:02–20:00:00，窗前 25m 美东专线自动开机。",
           "71 家 $4B–$100B 中大盘正股；周日美东 21:00 至周五 20:00 运行，避开每日维护 20:00–21:00（半天市 17:00）及开盘前 5m。"
         ],
         [
@@ -4111,7 +4111,7 @@
       "faq": [
         [
           "1. 265 / 167 / 三个 71 怎么区分？会不会漏财报？",
-          "绝不会漏财报。265 是 BN(212) ∪ HL(153) 全部美股+ETF 永续合约，财报日历每日全扫；剔除 98 只 ETF/优先股剩 167 家纯美股正股。三个 71 分属不同维度：① 突发新闻 $4B–$100B 实盘主池 71 只；② >$100B 零资金观察 71 只（与主池 0 重合）；③ Hyperliquid xyz 已入金子盘 71 只（交易所资金桶口径，仅与主池重合 28 只）。"
+          "绝不会漏财报。265 是 BN(212) ∪ HL(154) 全部美股+ETF 永续合约，财报日历每日全扫；剔除 99 只 ETF/优先股剩 167 家纯美股正股。三个 71 分属不同维度：① 突发新闻 $4B–$100B 实盘主池 71 只；② >$100B 零资金观察 71 只（与主池 0 重合）；③ Hyperliquid xyz 已入金子盘 71 只（交易所资金桶口径，仅与主池重合 28 只）。"
         ],
         [
           "2. 止损 -2% / -7% 算不算杠杆？",

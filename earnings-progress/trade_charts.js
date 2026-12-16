@@ -10,6 +10,7 @@
   let _inflight = null;
   let _resetGen = 0;
   let _styleInjected = false;
+  let _simGroup = 'all';
   const _mounted = new Map();
   const _openPids = new Set();
   const _viewState = new Map();
@@ -38,6 +39,49 @@
 .tc-zbtn.active{border-color:var(--a,var(--accent,#38bdf8));color:var(--a,var(--accent,#38bdf8));background:rgba(56,189,248,.12)}
 .tc-ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .tc-chk{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--t2,var(--text-2,#94a3b8));cursor:pointer;user-select:none;padding:2px 6px;border-radius:6px;border:1px solid var(--b,var(--border,rgba(148,163,184,.18)))}
+.sim-head{padding:11px 14px;border-bottom:1px solid var(--b,var(--border));background:var(--s2,var(--surface-2));display:flex;flex-direction:column;gap:8px}
+.sim-note{font-size:12px;color:var(--t2,var(--text-2));line-height:1.48}
+.sim-chips{display:flex;flex-wrap:wrap;gap:6px}
+.sim-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:6px;border:1px solid var(--bs,var(--border-strong));background:var(--s,var(--surface));color:var(--t2,var(--text-2));font-size:11.5px;font-weight:600;cursor:pointer;transition:.12s}
+.sim-chip:hover{color:var(--t,var(--text));border-color:var(--ca,var(--a,var(--accent)))}
+.sim-chip.on{background:var(--as,var(--accent-soft));border-color:var(--a,var(--accent));color:var(--a,var(--accent))}
+.sim-stat{padding:7px 11px;border-radius:7px;border:1px solid var(--b,var(--border));background:var(--s,var(--surface));font-size:12px;color:var(--t2,var(--text-2));line-height:1.5;font-family:var(--fm,var(--font-mono,monospace))}
+.sim-stat b{color:var(--t,var(--text))}
+.sim-pos{color:var(--g,var(--green))!important;font-weight:700}.sim-neg{color:var(--r,var(--red))!important;font-weight:700}
+.sim-tbl{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.sim-tbl th{text-align:left;font-size:11.5px;font-weight:600;color:var(--t3,var(--text-3));padding:8px 11px;border-bottom:1px solid var(--b,var(--border));background:var(--s,var(--surface))}
+.sim-tbl td{padding:9px 11px;border-bottom:1px solid var(--cb,var(--b,var(--border)));vertical-align:top;white-space:normal;word-break:break-word;overflow-wrap:anywhere;color:var(--t,var(--text))}
+.sim-tbl tbody tr:hover{background:var(--sh,var(--surface-hover))}
+.sim-tbl th:nth-child(1){width:118px}.sim-tbl th:nth-child(3){width:138px}.sim-tbl th:nth-child(4){width:146px}.sim-tbl th:nth-child(5){width:138px}.sim-tbl th:nth-child(6){width:24%}
+.sim-num{text-align:right!important;font-family:var(--fm,var(--font-mono,monospace));font-variant-numeric:tabular-nums}
+.sim-sub{display:block;font-size:11px;color:var(--t3,var(--text-3));margin-top:2px;line-height:1.4}
+.sim-sub2{display:block;font-size:11.5px;color:var(--t2,var(--text-2));margin-top:3px;line-height:1.48}
+.sim-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.sim-tkr{font-weight:700;font-size:13px;color:var(--t,var(--text))}
+.sim-b{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;font-weight:600}
+.sim-b.long,.sim-b.green{background:var(--gs,var(--green-soft));color:var(--g,var(--green))}
+.sim-b.short,.sim-b.red{background:var(--rs,var(--red-soft));color:var(--r,var(--red))}
+.sim-b.amber{background:var(--ms,var(--amber-soft));color:var(--m,var(--amber))}
+.sim-b.muted{background:rgba(148,163,184,.16);color:var(--t2,var(--text-2))}
+.sim-v{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 5px;border-radius:4px;border:1px solid var(--bs,var(--border-strong));color:var(--t2,var(--text-2))}
+.sim-v.bn{color:#f59e0b;border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.1)}
+.sim-v.hl{color:#38bdf8;border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.1)}
+.sim-empty{padding:26px 18px;text-align:center;color:var(--t2,var(--text-2));font-size:13px;line-height:1.6}
+.td-sec{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.td-sec-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--t,var(--text));padding-bottom:6px;border-bottom:1px solid var(--b,var(--border))}
+.td-card{border:1px solid var(--b,var(--border));border-radius:8px;background:var(--s2,var(--surface-2));padding:11px 14px;display:flex;flex-direction:column;gap:6px}
+.td-card.hi{border-left:3px solid var(--a,var(--accent))}
+.td-hd{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.td-t{font-size:13.5px;font-weight:700;color:var(--t,var(--text))}
+.td-s{font-size:12.5px;color:var(--t2,var(--text-2));line-height:1.52}
+.td-ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--t2,var(--text-2));line-height:1.55}
+.td-det{border:1px solid var(--b,var(--border));border-radius:8px;background:var(--s2,var(--surface-2));overflow:hidden}
+.td-det>summary{list-style:none;padding:9px 13px;font-size:12.5px;font-weight:700;color:var(--t,var(--text));cursor:pointer;user-select:none}
+.td-det>summary::-webkit-details-marker{display:none}
+.td-det>summary::before{content:'▸ ';color:var(--a,var(--accent))}
+.td-det[open]>summary::before{content:'▾ '}
+.td-det-b{padding:10px 13px 12px;border-top:1px solid var(--b,var(--border));display:flex;flex-direction:column;gap:8px;background:var(--s,var(--surface))}
+@media(max-width:1080px){.sim-tbl{table-layout:auto;min-width:760px}.sim-tbl th:nth-child(n+2){width:auto}.sim-tbl td:first-child{white-space:nowrap}}
 .tc-chk input{margin:0;accent-color:#38bdf8}
 .tc-src{font-size:11px;color:var(--t2,var(--text-2,#94a3b8));padding:2px 8px;border-radius:999px;border:1px solid var(--b,var(--border,rgba(148,163,184,.2)));background:var(--bg,rgba(2,6,23,.45));white-space:nowrap}
 .tc-src.warn{color:var(--m,var(--amber,#f59e0b));border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.08)}
@@ -1197,11 +1241,161 @@
     });
   }
 
+  function _fin(v) {
+    if (v === null || v === undefined || v === '') return null;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function _fPct(v) {
+    const n = _fin(v);
+    if (n === null) return '--';
+    return `${n > 0 ? '+' : (n < 0 ? '-' : '')}${Math.abs(n).toFixed(2)}%`;
+  }
+
+  function _sBadge(cls, txt) {
+    return txt ? `<span class="sim-b ${cls}">${esc(txt)}</span>` : '';
+  }
+
+  function _vTags(venues) {
+    if (!Array.isArray(venues) || !venues.length) return '';
+    return venues.map(v => {
+      const l = String(v || '').toLowerCase();
+      const c = l.includes('bin') ? 'bn' : (l.includes('$0') ? '' : (l.includes('hyp') ? 'hl' : ''));
+      const t = c === 'bn' ? 'BN' : (c === 'hl' ? 'HL' : v);
+      return `<span class="sim-v ${c}">${esc(t)}</span>`;
+    }).join(' ');
+  }
+
+  function renderSimLab(box, rows, summary, opts) {
+    if (!box) return;
+    injectStyles();
+    const o = opts || {};
+    const allBase = Array.isArray(rows) ? rows : [];
+    const sSum = (summary && typeof summary === 'object') ? summary : {};
+    const grps = Array.isArray(sSum.groups) ? sSum.groups : [];
+    const validIds = new Set(['all', ...grps.map(g => String(g.id || ''))]);
+    if (!validIds.has(_simGroup)) _simGroup = 'all';
+
+    const filtered = _simGroup === 'all' ? allBase : allBase.filter(c => c.sim_group === _simGroup);
+    const settled = filtered.filter(c => c.status === 'SETTLED');
+    const scored = settled.filter(c => _fin(c.sim_net_pct_1x) !== null);
+    const wins = scored.filter(c => _fin(c.sim_net_pct_1x) > 0).length;
+    const sum1 = settled.reduce((a, c) => a + (_fin(c.sim_net_pct_1x) || 0), 0);
+    const sum2 = settled.reduce((a, c) => a + (_fin(c.sim_net_pct_2x) || 0), 0);
+    const wrStr = scored.length ? `${((wins / scored.length) * 100).toFixed(1)}%` : '--';
+    if (typeof o.setSubtitle === 'function') {
+      o.setSubtitle(`模拟测试实验仓 · 共 ${filtered.length} 笔真触发模拟单（已结 ${settled.length} 笔 · 胜率 ${wrStr} · 2x 累计 ${_fPct(sum2)}，绝不计入实盘盈亏）`);
+    }
+
+    const statsByG = Object.create(null);
+    allBase.forEach(c => {
+      const k = String(c.sim_group || '');
+      const st = statsByG[k] || (statsByG[k] = { n: 0, sc: 0, w: 0 });
+      st.n++;
+      if (c.status === 'SETTLED') {
+        const v1 = _fin(c.sim_net_pct_1x);
+        if (v1 !== null) { st.sc++; if (v1 > 0) st.w++; }
+      }
+    });
+    const chips = [
+      `<button type="button" class="sim-chip${_simGroup === 'all' ? ' on' : ''}" data-simg="all">全部分组 <span>${allBase.length}</span></button>`,
+    ].concat(grps.map(g => {
+      const gid = String(g.id || '');
+      const gst = statsByG[gid] || { n: 0, sc: 0, w: 0 };
+      const gMeta = gst.sc > 0 ? ` · ${((gst.w / gst.sc) * 100).toFixed(0)}%` : '';
+      return `<button type="button" class="sim-chip${_simGroup === gid ? ' on' : ''}" data-simg="${esc(gid)}" title="${esc(g.desc_zh || '')}">${esc(g.short_label || gid)} <span>${gst.n}${gMeta}</span></button>`;
+    })).join('');
+
+    const actG = grps.find(g => g.id === _simGroup);
+    const noteTxt = actG
+      ? `${actG.title_zh}：${actG.desc_zh}`
+      : (sSum.scope_note || '仅收录真正满足开单条件的模拟单（不收录纯资讯）；覆盖 B 类 1–5 排除项验证，并预留后续改进/新策略实验分组位');
+    const c1 = sum1 > 0 ? 'sim-pos' : (sum1 < 0 ? 'sim-neg' : '');
+    const c2 = sum2 > 0 ? 'sim-pos' : (sum2 < 0 ? 'sim-neg' : '');
+    const statBar = `<div class="sim-stat">触发模拟单 <b>${filtered.length}</b> 笔 · 已模拟平仓 <b>${settled.length}</b> 笔 · 待结算 <b>${filtered.length - settled.length}</b> 笔 · 胜率 <b>${wrStr}</b> · 1x 累计 <b class="${c1}">${esc(_fPct(sum1))}</b> · 2x 模拟累计 <b class="${c2}">${esc(_fPct(sum2))}</b></div>`;
+    const headHtml = `<div class="sim-head"><div class="sim-note">${esc(noteTxt)}</div><div class="sim-chips" id="sim-group-chips">${chips}</div>${statBar}</div>`;
+
+    if (!filtered.length) {
+      const emp = o.totalRaw > 0
+        ? '当前分组或筛选条件下暂无满足开单条件的模拟单。'
+        : '当前暂无满足真实开单条件的模拟单；符合 B 类 1–5 的排除标的仅在真实触发放量 + 确认 + 硬催化后才自动入仓回放（绝不堆砌纯资讯）。';
+      box.innerHTML = `${headHtml}<div class="sim-empty">${emp}</div>`;
+    } else {
+      const bodyRows = filtered.map(c => {
+        const pxStr = c.entry_px ? (c.exit_px ? `${fPx(c.entry_px)} → ${fPx(c.exit_px)}` : fPx(c.entry_px)) : '--';
+        const p1 = _fin(c.sim_net_pct_1x);
+        const p2 = _fin(c.sim_net_pct_2x);
+        const pCls = (p2 || 0) > 0 ? 'sim-pos' : ((p2 || 0) < 0 ? 'sim-neg' : '');
+        const pnlH = (c.status === 'SETTLED' && p2 !== null)
+          ? `<strong class="${pCls}">${esc(_fPct(p2))}</strong><span class="sim-sub">2x模拟 · 1x ${esc(_fPct(p1))}</span>`
+          : _sBadge('amber', c.status_zh || '待结算');
+        const semTag = c.semantic_tier ? `${c.semantic_tier}${c.semantic_impact ? ` · ${c.semantic_impact}分` : ''}` : '';
+        const hlT = c.headline_zh || c.headline || '';
+        const vCls = (c.ai_verdict === '利多' || c.ai_verdict === '偏多') ? 'long' : 'short';
+        const hlB = (c.ai_verdict_badge ? _sBadge(vCls, c.ai_verdict_badge) + ' ' : '') + (hlT ? `<strong>${esc(hlT)}</strong>` : '');
+        const lgB = c.ai_core_logic ? `<span class="sim-sub2">${esc(c.ai_core_logic)}</span>` : (c.summary_zh ? `<span class="sim-sub2">${esc(c.summary_zh)}</span>` : '');
+        const grpCls = c.sim_kind === 'strategy_experiment' ? 'green' : 'amber';
+        const sCls = c.side === 'BUY' ? 'long' : (c.side === 'SELL' ? 'short' : 'muted');
+        const mcapN = _fin(c.mcap_b);
+        return `<tr>`
+          + `<td><strong>${esc(c.ts_bj || '--')}</strong><span class="sim-sub">${esc(c.date_label || '')}</span></td>`
+          + `<td><div class="sim-hd"><span class="sim-tkr">${esc(c.symbol || '')}</span>${_sBadge(grpCls, c.sim_group_short || c.category_zh || '模拟')}${mcapN !== null ? `<span class="sim-sub" style="display:inline">$${mcapN.toFixed(1)}B</span>` : ''}${_vTags(c.venues)}</div>${hlB ? `<div>${hlB}</div>` : ''}${lgB}</td>`
+          + `<td>${_sBadge(sCls, c.side_zh || '待定')}<span class="sim-sub">${esc(semTag)}</span></td>`
+          + `<td class="sim-num"><strong>${esc(pxStr)}</strong><span class="sim-sub">${esc(c.exit_reason_zh || c.status_zh || '')}</span></td>`
+          + `<td class="sim-num">${pnlH}</td>`
+          + `<td>${_sBadge('muted', c.category_zh || '')}<span class="sim-sub2">${esc(c.reason_zh || '')}</span></td>`
+          + `</tr>`;
+      }).join('');
+      box.innerHTML = `${headHtml}<table class="sim-tbl"><thead><tr><th>触发时间 (BJ)</th><th>标的 / 分组 / 事件精读</th><th>方向 / 语义</th><th class="sim-num">模拟进出价 / 退出</th><th class="sim-num">虚拟盈亏</th><th>分组与纳入说明</th></tr></thead><tbody>${bodyRows}</tbody></table>`;
+    }
+    if (typeof o.afterRender === 'function') o.afterRender();
+    box.querySelectorAll('#sim-group-chips .sim-chip').forEach(b => {
+      b.addEventListener('click', () => {
+        _simGroup = b.getAttribute('data-simg') || 'all';
+        renderSimLab(box, rows, summary, opts);
+      });
+    });
+  }
+
+  function renderTodos(box, td, opts) {
+    if (!box) return;
+    injectStyles();
+    const o = opts || {};
+    if (!td || typeof td !== 'object') {
+      if (typeof o.setSubtitle === 'function') o.setSubtitle(o.truncated ? '正在加载项目待办…' : '暂无同步待办');
+      if (typeof o.setUpdated === 'function') o.setUpdated('');
+      box.innerHTML = `<div class="sim-empty">${o.truncated ? '正在加载完整项目待办清单…' : '暂无项目待办记录。'}</div>`;
+      return;
+    }
+    const act = Array.isArray(td.active) ? td.active : [];
+    const opt = Array.isArray(td.optional) ? td.optional : [];
+    const dn = Array.isArray(td.done) ? td.done : [];
+    const dc = _fin(td.done_count);
+    const doneTotal = dc !== null && dc >= 0 ? dc : dn.length;
+    if (typeof o.setSubtitle === 'function') {
+      o.setSubtitle(`待推进 ${act.length} 项${opt.length ? ` · 按需可选 ${opt.length} 项` : ''} · 近期已完成 ${doneTotal} 项`);
+    }
+    if (typeof o.setUpdated === 'function') {
+      o.setUpdated(td.updated_bj ? `同步于 ${td.updated_bj}` : '');
+    }
+    const mkCard = (it, hi) => `<div class="td-card${hi ? ' hi' : ''}">`
+      + `<div class="td-hd">${_sBadge(hi ? 'amber' : 'muted', it.code)}${_sBadge(hi ? 'green' : 'muted', it.status_zh)}${_sBadge('muted', it.tag)}<span class="td-t">${esc(it.title || '')}</span></div>`
+      + (it.summary ? `<div class="td-s">${esc(it.summary)}</div>` : '')
+      + (Array.isArray(it.details) && it.details.length ? `<ul class="td-ul">${it.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : '')
+      + `</div>`;
+    const sAct = `<div class="td-sec"><div class="td-sec-h">近期优先与待推进 ${_sBadge('amber', `${act.length} 项`)}</div>${act.length ? act.map(x => mkCard(x, true)).join('') : '<div class="sim-empty">当前无未完成的核心待办。</div>'}</div>`;
+    const sOpt = opt.length ? `<div class="td-sec"><div class="td-sec-h">按需可选事项 ${_sBadge('muted', `${opt.length} 项`)}</div>${opt.map(x => mkCard(x, false)).join('')}</div>` : '';
+    const sDn = dn.length ? `<details class="td-det"><summary>近期已完成里程碑（展示最近 ${dn.length} 项 / 累计 ${doneTotal} 项）</summary><div class="td-det-b">${dn.map(x => mkCard({ ...x, status_zh: '已完成' }, false)).join('')}</div></details>` : '';
+    box.innerHTML = `${sAct}${sOpt}${sDn}`;
+  }
+
   function reset() {
     _resetGen++;
     _bundle = null;
     _bundleVer = '';
     _inflight = null;
+    _simGroup = 'all';
     _openPids.clear();
     _viewState.clear();
     for (const [el, inst] of _mounted.entries()) {
@@ -1211,5 +1405,5 @@
     _mounted.clear();
   }
 
-  globalThis.EWCharts = { open, mount, reset, syncVer, destroyAt };
+  globalThis.EWCharts = { open, mount, reset, syncVer, destroyAt, renderSimLab, renderTodos };
 })();

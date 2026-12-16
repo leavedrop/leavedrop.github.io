@@ -11,6 +11,21 @@
   let _resetGen = 0;
   let _styleInjected = false;
   let _simGroup = 'all';
+  let _todoAttBundle = null;
+  let _todoAttVer = '';
+  let _todoAttInflight = null;
+  const _todoAttRuntime = new Map();
+  const _todoBlobUrls = new Map();
+  let _todoFilter = 'all';
+  let _todoQuery = '';
+  let _todoEditor = null;
+  let _todoSaving = false;
+  let _todoMsg = { cls: '', text: '' };
+  let _todoConfirmDelId = '';
+  let _todoLastArgs = null;
+  let _todoSyncBusy = false;
+  let _todoPatMsg = { cls: '', text: '' };
+  let _todoDoneOpen = false;
   const _mounted = new Map();
   const _openPids = new Set();
   const _viewState = new Map();
@@ -67,20 +82,61 @@
 .sim-v.bn{color:#f59e0b;border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.1)}
 .sim-v.hl{color:#38bdf8;border-color:rgba(56,189,248,.35);background:rgba(56,189,248,.1)}
 .sim-empty{padding:26px 18px;text-align:center;color:var(--t2,var(--text-2));font-size:13px;line-height:1.6}
+.td-bar,.td-sync-bar,.td-msg,.td-form,.td-sec,.td-det{flex:none}
 .td-sec{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
 .td-sec-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--t,var(--text));padding-bottom:6px;border-bottom:1px solid var(--b,var(--border))}
 .td-card{border:1px solid var(--b,var(--border));border-radius:8px;background:var(--s2,var(--surface-2));padding:11px 14px;display:flex;flex-direction:column;gap:6px}
 .td-card.hi{border-left:3px solid var(--a,var(--accent))}
 .td-hd{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.td-t{font-size:13.5px;font-weight:700;color:var(--t,var(--text))}
-.td-s{font-size:12.5px;color:var(--t2,var(--text-2));line-height:1.52}
+.td-t{font-size:13.5px;font-weight:700;color:var(--t,var(--text));flex:1;min-width:160px}
+.td-s{font-size:12.5px;color:var(--t2,var(--text-2));line-height:1.52;white-space:pre-line}
 .td-ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--t2,var(--text-2));line-height:1.55}
-.td-det{border:1px solid var(--b,var(--border));border-radius:8px;background:var(--s2,var(--surface-2));overflow:hidden}
+.td-det{border:1px solid var(--b,var(--border));border-radius:8px;background:var(--s2,var(--surface-2));margin-bottom:16px}
 .td-det>summary{list-style:none;padding:9px 13px;font-size:12.5px;font-weight:700;color:var(--t,var(--text));cursor:pointer;user-select:none}
 .td-det>summary::-webkit-details-marker{display:none}
 .td-det>summary::before{content:'▸ ';color:var(--a,var(--accent))}
 .td-det[open]>summary::before{content:'▾ '}
-.td-det-b{padding:10px 13px 12px;border-top:1px solid var(--b,var(--border));display:flex;flex-direction:column;gap:8px;background:var(--s,var(--surface))}
+.td-det-b{padding:10px 13px 12px;border-top:1px solid var(--b,var(--border));border-radius:0 0 8px 8px;display:flex;flex-direction:column;gap:8px;background:var(--s,var(--surface))}
+.td-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 12px;margin-bottom:12px;border:1px solid var(--b,var(--border));border-radius:8px;background:var(--s2,var(--surface-2))}
+.td-bar-l,.td-bar-r{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.td-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:6px;border:1px solid var(--bs,var(--border-strong));background:var(--s,var(--surface));color:var(--t,var(--text));font-size:12px;font-weight:600;cursor:pointer;line-height:1.4;white-space:nowrap}
+.td-btn:hover{border-color:var(--a,var(--accent));color:var(--a,var(--accent))}
+.td-btn.pri{background:var(--a,var(--accent));border-color:var(--a,var(--accent));color:#06121f}
+[data-theme="light"] .td-btn.pri{color:#ffffff}
+.td-btn.pri:hover{opacity:.92;color:#06121f}
+[data-theme="light"] .td-btn.pri:hover{color:#ffffff}
+.td-btn.sm{padding:2px 7px;font-size:11px}
+.td-btn.del{color:var(--r,var(--red));border-color:rgba(239,68,68,.35)}
+.td-btn.del:hover{background:var(--rs,var(--red-soft))}
+.td-btn:disabled{opacity:.5;cursor:not-allowed}
+.td-inp,.td-sel,.td-ta{background:var(--s,var(--surface));color:var(--t,var(--text));border:1px solid var(--bs,var(--border-strong));border-radius:6px;padding:6px 9px;font-size:12.5px;font-family:inherit;box-sizing:border-box}
+.td-inp:focus,.td-sel:focus,.td-ta:focus{outline:none;border-color:var(--a,var(--accent))}
+.td-q{width:190px;padding:4px 9px;font-size:12px}
+.td-sync-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;border:1px dashed var(--bs,var(--border-strong));border-radius:8px;background:var(--s,var(--surface));font-size:12px;color:var(--t2,var(--text-2))}
+.td-msg{padding:7px 11px;margin-bottom:10px;border-radius:7px;font-size:12px;border:1px solid var(--b,var(--border));background:var(--s2,var(--surface-2));color:var(--t2,var(--text-2))}
+.td-msg.ok{border-color:rgba(34,197,94,.4);color:var(--g,var(--green));background:var(--gs,var(--green-soft))}
+.td-msg.err{border-color:rgba(239,68,68,.4);color:var(--r,var(--red));background:var(--rs,var(--red-soft))}
+.td-form{border:1px solid var(--a,var(--accent));border-radius:10px;background:var(--s,var(--surface));padding:13px 15px;margin-bottom:14px;display:flex;flex-direction:column;gap:9px}
+.td-fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px}
+.td-fld{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--t2,var(--text-2));font-weight:600}
+.td-ta{min-height:84px;resize:vertical;line-height:1.5}
+.td-drop{border:1.5px dashed var(--bs,var(--border-strong));border-radius:8px;padding:10px 12px;background:var(--s2,var(--surface-2));display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--t2,var(--text-2));transition:.12s}
+.td-drop.over{border-color:var(--a,var(--accent));background:var(--as,var(--accent-soft))}
+.td-acts{display:inline-flex;align-items:center;gap:5px;margin-left:auto;flex-wrap:wrap}
+.td-atts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;align-items:flex-start}
+.td-img-tile{position:relative;display:flex;flex-direction:column;align-items:center;width:96px;border:1px solid var(--b,var(--border));border-radius:7px;background:var(--s,var(--surface));overflow:hidden;cursor:pointer;padding:0;text-align:left}
+.td-img-tile:hover{border-color:var(--a,var(--accent))}
+.td-img-tile img{width:96px;height:66px;object-fit:cover;display:block;background:var(--bg,#0b1120)}
+.td-img-ph{width:96px;height:66px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--t3,var(--text-3));background:var(--bg,#0b1120)}
+.td-img-cap{width:100%;padding:2px 5px;font-size:10.5px;color:var(--t2,var(--text-2));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+.td-att-rm{position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;border:0;background:rgba(15,23,42,.82);color:#fff;font-size:11px;line-height:18px;text-align:center;cursor:pointer;padding:0}
+.td-file-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:6px;border:1px solid var(--bs,var(--border-strong));background:var(--s,var(--surface));color:var(--t,var(--text));font-size:11.5px;cursor:pointer;max-width:260px}
+.td-file-chip:hover{border-color:var(--a,var(--accent));color:var(--a,var(--accent))}
+.td-file-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:165px}
+.td-lb{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;gap:10px}
+.td-lb-img{max-width:92vw;max-height:78vh;border-radius:8px;box-shadow:0 16px 48px rgba(0,0,0,.6);background:#090f1d}
+.td-lb-bar{display:flex;align-items:center;gap:10px;color:#e2e8f0;font-size:12.5px;flex-wrap:wrap;justify-content:center}
+@media(max-width:900px){.td-fgrid{grid-template-columns:1fr 1fr}.td-q{width:140px}}
 @media(max-width:1080px){.sim-tbl{table-layout:auto;min-width:760px}.sim-tbl th:nth-child(n+2){width:auto}.sim-tbl td:first-child{white-space:nowrap}}
 .tc-chk input{margin:0;accent-color:#38bdf8}
 .tc-src{font-size:11px;color:var(--t2,var(--text-2,#94a3b8));padding:2px 8px;border-radius:999px;border:1px solid var(--b,var(--border,rgba(148,163,184,.2)));background:var(--bg,rgba(2,6,23,.45));white-space:nowrap}
@@ -1358,10 +1414,605 @@
     });
   }
 
+  const _TD_IMG_MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif' };
+  const _TD_FILE_MIME = {
+    pdf: 'application/pdf', md: 'text/markdown', txt: 'text/plain', csv: 'text/csv', json: 'application/json',
+    log: 'text/plain', zip: 'application/zip', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    xls: 'application/vnd.ms-excel', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword',
+  };
+  const _TD_ALL_MIME = { ..._TD_IMG_MIME, ..._TD_FILE_MIME };
+  const _TD_MAX_BYTES = 4 * 1024 * 1024;
+  const _TD_MAX_ATTS = 10;
+  const _TD_STOR_RE = /^todo_attachments\/[a-z0-9][a-z0-9_-]{7,47}\.[a-z0-9]{2,5}$/;
+
+  function _checkImgMagicJs(ext, u8) {
+    if (!u8 || u8.length < 4) return false;
+    if (ext === 'png') return u8.length >= 8 && u8[0] === 0x89 && u8[1] === 0x50 && u8[2] === 0x4e && u8[3] === 0x47 && u8[4] === 0x0d && u8[5] === 0x0a && u8[6] === 0x1a && u8[7] === 0x0a;
+    if (ext === 'jpg' || ext === 'jpeg') return u8[0] === 0xff && u8[1] === 0xd8 && u8[2] === 0xff;
+    if (ext === 'gif') return u8.length >= 6 && u8[0] === 0x47 && u8[1] === 0x49 && u8[2] === 0x46 && u8[3] === 0x38 && (u8[4] === 0x37 || u8[4] === 0x39) && u8[5] === 0x61;
+    if (ext === 'webp') return u8.length >= 12 && u8[0] === 0x52 && u8[1] === 0x49 && u8[2] === 0x46 && u8[3] === 0x46 && u8[8] === 0x57 && u8[9] === 0x45 && u8[10] === 0x42 && u8[11] === 0x50;
+    return false;
+  }
+
+  async function _locAuthHdr(o) {
+    const hdr = {};
+    if (o && typeof o.getLockProof === 'function') {
+      const pr = await o.getLockProof();
+      if (pr) hdr['X-Cockpit-Lock-Proof'] = pr;
+    }
+    return hdr;
+  }
+
+  function _canonItemStr(it) {
+    const keys = Object.keys(it || {}).sort();
+    const out = {};
+    keys.forEach(k => { out[k] = it[k]; });
+    return JSON.stringify(out);
+  }
+
+  function _bytesToB64(u8) {
+    let bin = '';
+    const step = 0x8000;
+    for (let i = 0; i < u8.length; i += step) {
+      bin += String.fromCharCode.apply(null, u8.subarray(i, i + step));
+    }
+    return btoa(bin);
+  }
+
+  function _b64ToBytes(b64) {
+    const clean = String(b64 || '').replace(/\s+/g, '');
+    const bin = atob(clean);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function _fmtBytes(n) {
+    const x = _fin(n);
+    if (x === null || x <= 0) return '';
+    if (x >= 1024 * 1024) return `${(x / (1024 * 1024)).toFixed(1)} MB`;
+    if (x >= 1024) return `${Math.round(x / 1024)} KB`;
+    return `${Math.round(x)} B`;
+  }
+
+  function _parseIsoMs(s) {
+    const t = Date.parse(String(s || ''));
+    return Number.isFinite(t) ? t : 0;
+  }
+
+  function _fmtBjNow(iso) {
+    const ms = _parseIsoMs(iso || new Date().toISOString());
+    if (!ms) return '';
+    const d = new Date(ms + BJ_OFFSET_MS);
+    const pad = v => String(v).padStart(2, '0');
+    return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())} BJ`;
+  }
+
+  function _mergeSharedStatesJs(loc, rem) {
+    const norm = st => (st && typeof st === 'object' && Array.isArray(st.items)) ? st : { schema_v: 2, updated_at_utc: '', items: [] };
+    const a = norm(loc), b = norm(rem);
+    const byId = Object.create(null);
+    a.items.forEach(it => { if (it && it.id) byId[String(it.id)] = it; });
+    b.items.forEach(it => {
+      if (!it || !it.id) return;
+      const id = String(it.id), prev = byId[id];
+      if (!prev) { byId[id] = it; return; }
+      const pMs = _parseIsoMs(prev.updated_at_utc), nMs = _parseIsoMs(it.updated_at_utc);
+      if (nMs > pMs) { byId[id] = it; return; }
+      if (nMs === pMs) {
+        const pd = prev.deleted ? 0 : 1, nd = it.deleted ? 0 : 1;
+        const pa = Array.isArray(prev.attachments) ? prev.attachments.length : 0;
+        const na = Array.isArray(it.attachments) ? it.attachments.length : 0;
+        if (nd > pd || (nd === pd && na > pa) || (nd === pd && na === pa && _canonItemStr(it) > _canonItemStr(prev))) {
+          byId[id] = it;
+        }
+      }
+    });
+    const items = Object.values(byId).sort((x, y) => _parseIsoMs(y.updated_at_utc) - _parseIsoMs(x.updated_at_utc));
+    let maxIso = _parseIsoMs(b.updated_at_utc) >= _parseIsoMs(a.updated_at_utc) ? (b.updated_at_utc || '') : (a.updated_at_utc || '');
+    items.forEach(it => { if (_parseIsoMs(it.updated_at_utc) > _parseIsoMs(maxIso)) maxIso = it.updated_at_utc || maxIso; });
+    return { schema_v: 2, updated_at_utc: maxIso, items };
+  }
+
+  function _overlaySharedOnTodos(baseTd, sharedState) {
+    const base = (baseTd && typeof baseTd === 'object') ? baseTd : { active: [], optional: [], done: [], done_count: 0 };
+    const shared = _mergeSharedStatesJs(base.shared_state, sharedState);
+    const ovMap = Object.create(null);
+    shared.items.forEach(it => { if (it && it.id) ovMap[String(it.id)] = it; });
+    const seen = new Set();
+    const act = [], opt = [], dn = [];
+    const place = (entry, front) => {
+      const b = String(entry.bucket || (entry.done ? 'done' : 'active')).toLowerCase();
+      const rec = { ...entry, bucket: b, done: b === 'done', attachments: Array.isArray(entry.attachments) ? entry.attachments : [] };
+      if (b === 'done') { rec.status_zh = '已完成'; front ? dn.unshift(rec) : dn.push(rec); }
+      else if (b === 'optional') { front ? opt.unshift(rec) : opt.push(rec); }
+      else { front ? act.unshift(rec) : act.push(rec); }
+    };
+    ['active', 'optional', 'done'].forEach(gk => {
+      (Array.isArray(base[gk]) ? base[gk] : []).forEach(it => {
+        if (!it || typeof it !== 'object') return;
+        const tid = String(it.id || '').trim();
+        if (tid && Object.prototype.hasOwnProperty.call(ovMap, tid)) {
+          seen.add(tid);
+          const ov = ovMap[tid];
+          if (!ov.deleted) place(ov, String(ov.bucket || '') === 'done');
+        } else {
+          if (tid) seen.add(tid);
+          place({ ...it, bucket: it.bucket || gk }, false);
+        }
+      });
+    });
+    const added = shared.items.filter(it => it && it.id && !seen.has(String(it.id)) && !it.deleted)
+      .sort((x, y) => _parseIsoMs(x.created_at_utc || x.updated_at_utc) - _parseIsoMs(y.created_at_utc || y.updated_at_utc));
+    added.forEach(it => place(it, true));
+    const baseDoneExtra = Math.max(0, (_fin(base.done_count) || 0) - (Array.isArray(base.done) ? base.done.length : 0));
+    const attCnt = act.concat(opt, dn).reduce((s, x) => s + (Array.isArray(x.attachments) ? x.attachments.length : 0), 0);
+    return {
+      ...base,
+      schema_v: 2,
+      updated_at_utc: shared.updated_at_utc || base.updated_at_utc || '',
+      updated_bj: shared.updated_at_utc ? _fmtBjNow(shared.updated_at_utc) : (base.updated_bj || ''),
+      open_count: act.length,
+      optional_count: opt.length,
+      done_count: dn.length + baseDoneExtra,
+      attachment_count: attCnt,
+      has_attachments: attCnt > 0,
+      active: act,
+      optional: opt,
+      done: dn,
+      shared_state: shared,
+    };
+  }
+
+  function _clearTodoBlobUrls() {
+    for (const u of _todoBlobUrls.values()) {
+      try { URL.revokeObjectURL(u); } catch (_) {}
+    }
+    _todoBlobUrls.clear();
+  }
+
+  function _closeLightbox() {
+    if (typeof document === 'undefined' || typeof document.getElementById !== 'function') return;
+    const old = document.getElementById('td-lightbox');
+    if (old) old.remove();
+  }
+
+  async function _ensureTodoAttBundle(opts) {
+    const o = opts || {};
+    const ver = String(o.attVer || '');
+    if (ver && _todoAttVer && ver !== _todoAttVer) {
+      _todoAttBundle = null;
+      _todoAttVer = '';
+    }
+    if (_todoAttBundle) return _todoAttBundle;
+    if (typeof o.loadAttBundle !== 'function') return null;
+    const gen = _resetGen;
+    if (!_todoAttInflight) {
+      _todoAttInflight = Promise.resolve().then(() => o.loadAttBundle()).finally(() => { _todoAttInflight = null; });
+    }
+    try {
+      const b = await _todoAttInflight;
+      if (gen !== _resetGen) return null;
+      if (b && typeof b === 'object') {
+        _todoAttBundle = b;
+        _todoAttVer = ver || String(b.ver || '');
+      }
+      return _todoAttBundle;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async function _fetchGhBlobBytes(repo, pat, relPath, sig) {
+    const hdr = { Authorization: `Bearer ${pat}`, Accept: 'application/vnd.github.object+json' };
+    const api = `https://api.github.com/repos/${repo}`;
+    const r = await fetch(`${api}/contents/${relPath}?ref=main&_=${Date.now()}`, { cache: 'no-store', headers: hdr, signal: sig });
+    if (r.status === 403) {
+      const rr = await fetch(`${api}/contents/${relPath}?ref=main&_=${Date.now()}`, { cache: 'no-store', headers: { Authorization: `Bearer ${pat}`, Accept: 'application/vnd.github.raw+json' }, signal: sig });
+      return rr.ok ? new Uint8Array(await rr.arrayBuffer()) : null;
+    }
+    if (!r.ok) return null;
+    const j = await r.json();
+    if (j && j.content) return _b64ToBytes(j.content);
+    if (j && j.sha) {
+      const br = await fetch(`${api}/git/blobs/${j.sha}`, { cache: 'no-store', headers: { Authorization: `Bearer ${pat}`, Accept: 'application/vnd.github+json' }, signal: sig });
+      if (!br.ok) return null;
+      const bj = await br.json();
+      if (bj && bj.content) return _b64ToBytes(bj.content);
+    }
+    return null;
+  }
+
+  async function _resolveAttBytes(att, opts) {
+    if (!att || !att.att_id) return null;
+    const aid = String(att.att_id);
+    if (_todoAttRuntime.has(aid)) return _todoAttRuntime.get(aid);
+    const o = opts || {};
+    const gen = _resetGen;
+    const bun = await _ensureTodoAttBundle(o);
+    if (gen !== _resetGen) return null;
+    const hit = bun && bun.items && Object.prototype.hasOwnProperty.call(bun.items, aid) ? bun.items[aid] : null;
+    if (hit && hit.b64) {
+      const bytes = _b64ToBytes(hit.b64);
+      const rec = { bytes, mime: hit.mime || att.mime || 'application/octet-stream', name: hit.name || att.name || aid };
+      _todoAttRuntime.set(aid, rec);
+      return rec;
+    }
+    if (o.isLoc) {
+      try {
+        const hdr = await _locAuthHdr(o);
+        if (gen !== _resetGen) return null;
+        const r = await fetch(`/v1/todos/attachment/${encodeURIComponent(aid)}`, { cache: 'no-store', headers: hdr, signal: typeof o.lkSig === 'function' ? o.lkSig() : undefined });
+        if (gen === _resetGen && r.ok) {
+          const bytes = new Uint8Array(await r.arrayBuffer());
+          if (gen !== _resetGen) return null;
+          const rec = { bytes, mime: r.headers.get('Content-Type') || att.mime || 'application/octet-stream', name: att.name || aid };
+          _todoAttRuntime.set(aid, rec);
+          return rec;
+        }
+      } catch (_) {}
+    }
+    const pat = typeof o.getPat === 'function' ? o.getPat() : '';
+    const repo = typeof o.ghRepo === 'function' ? o.ghRepo() : '';
+    const sp = String(att.storage_path || '');
+    if (pat && repo && _TD_STOR_RE.test(sp)) {
+      try {
+        const bytes = await _fetchGhBlobBytes(repo, pat, sp, typeof o.lkSig === 'function' ? o.lkSig() : undefined);
+        if (gen === _resetGen && bytes && bytes.length) {
+          const rec = { bytes, mime: att.mime || 'application/octet-stream', name: att.name || aid };
+          _todoAttRuntime.set(aid, rec);
+          return rec;
+        }
+      } catch (_) {}
+    }
+    return null;
+  }
+
+  async function _getImgBlobUrl(att, opts) {
+    const aid = String(att.att_id || '');
+    if (_todoBlobUrls.has(aid)) return _todoBlobUrls.get(aid);
+    const gen = _resetGen;
+    const rec = await _resolveAttBytes(att, opts);
+    if (gen !== _resetGen || !rec) return '';
+    const mime = String(rec.mime || '').split(';')[0].trim().toLowerCase();
+    if (!Object.values(_TD_IMG_MIME).includes(mime)) return '';
+    const u = URL.createObjectURL(new Blob([rec.bytes], { type: mime }));
+    if (gen !== _resetGen) { try { URL.revokeObjectURL(u); } catch (_) {} return ''; }
+    _todoBlobUrls.set(aid, u);
+    return u;
+  }
+
+  function _openLightbox(images, startIdx, opts) {
+    if (typeof document === 'undefined' || !images.length) return;
+    _closeLightbox();
+    let idx = Math.max(0, Math.min(images.length - 1, startIdx || 0));
+    const ov = document.createElement('div');
+    ov.id = 'td-lightbox';
+    ov.className = 'td-lb';
+    ov.innerHTML = `<img class="td-lb-img" id="td-lb-img" alt=""><div class="td-lb-bar"><span id="td-lb-cap"></span>${images.length > 1 ? '<button type="button" class="td-btn sm" id="td-lb-prev">← 上一张</button><button type="button" class="td-btn sm" id="td-lb-next">下一张 →</button>' : ''}<button type="button" class="td-btn sm" id="td-lb-dl">⬇ 下载原图</button><button type="button" class="td-btn sm" id="td-lb-close">✕ 关闭</button></div>`;
+    document.body.appendChild(ov);
+    const show = async () => {
+      const att = images[idx];
+      const cap = ov.querySelector('#td-lb-cap');
+      const img = ov.querySelector('#td-lb-img');
+      if (cap) cap.textContent = `${att.name || att.att_id} (${idx + 1}/${images.length})`;
+      if (img) {
+        const u = await _getImgBlobUrl(att, opts);
+        if (u && ov.isConnected) img.src = u;
+      }
+    };
+    ov.addEventListener('click', e => { if (e.target === ov) _closeLightbox(); });
+    const btnC = ov.querySelector('#td-lb-close'); if (btnC) btnC.onclick = _closeLightbox;
+    const btnP = ov.querySelector('#td-lb-prev'); if (btnP) btnP.onclick = () => { idx = (idx - 1 + images.length) % images.length; show(); };
+    const btnN = ov.querySelector('#td-lb-next'); if (btnN) btnN.onclick = () => { idx = (idx + 1) % images.length; show(); };
+    const btnD = ov.querySelector('#td-lb-dl'); if (btnD) btnD.onclick = () => _downloadAtt(images[idx], opts);
+    const onKey = e => {
+      if (!ov.isConnected) { window.removeEventListener('keydown', onKey); return; }
+      if (e.key === 'Escape') { _closeLightbox(); window.removeEventListener('keydown', onKey); }
+      else if (e.key === 'ArrowLeft' && images.length > 1) { idx = (idx - 1 + images.length) % images.length; show(); }
+      else if (e.key === 'ArrowRight' && images.length > 1) { idx = (idx + 1) % images.length; show(); }
+    };
+    window.addEventListener('keydown', onKey);
+    show();
+  }
+
+  async function _downloadAtt(att, opts) {
+    const gen = _resetGen;
+    const rec = await _resolveAttBytes(att, opts);
+    if (gen !== _resetGen) return;
+    if (!rec || typeof document === 'undefined') {
+      _todoMsg = { cls: 'err', text: `附件 ${att?.name || ''} 正在同步中或暂无访问权限，请稍后重试。` };
+      if (_todoLastArgs) renderTodos(_todoLastArgs.box, _todoLastArgs.td, _todoLastArgs.opts);
+      return;
+    }
+    const u = URL.createObjectURL(new Blob([rec.bytes], { type: rec.mime || 'application/octet-stream' }));
+    const a = document.createElement('a');
+    a.href = u;
+    a.download = String(rec.name || att.name || 'attachment').replace(/[\\/:*?"<>|]/g, '_');
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => { try { URL.revokeObjectURL(u); } catch (_) {} }, 3500);
+  }
+
+  async function _prepareUploadFile(file, gen) {
+    if (!file) throw new Error('无效文件');
+    const rawName = String(file.name || '').trim() || 'screenshot.png';
+    const rawMime = String(file.type || '').split(';')[0].trim().toLowerCase();
+    const hasDot = rawName.includes('.');
+    let ext = hasDot ? rawName.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') : '';
+    if (hasDot && !Object.prototype.hasOwnProperty.call(_TD_ALL_MIME, ext)) {
+      throw new Error(`不支持的文件类型：${rawName}（支持 PNG/JPG/WEBP/GIF 及 PDF/MD/TXT/CSV/JSON/XLSX/DOCX/ZIP）`);
+    }
+    if (!hasDot) {
+      const mHit = Object.entries(_TD_ALL_MIME).find(([, m]) => m === rawMime);
+      ext = mHit ? mHit[0] : '';
+    }
+    if (!ext || !Object.prototype.hasOwnProperty.call(_TD_ALL_MIME, ext)) {
+      throw new Error(`不支持的文件类型：${rawName}（支持 PNG/JPG/WEBP/GIF 及 PDF/MD/TXT/CSV/JSON/XLSX/DOCX/ZIP）`);
+    }
+    const isImg = Object.prototype.hasOwnProperty.call(_TD_IMG_MIME, ext);
+    let bytes = new Uint8Array(await file.arrayBuffer());
+    if (gen !== _resetGen) return null;
+    let finalName = hasDot ? rawName : `${rawName}.${ext}`;
+    let finalExt = ext;
+    let finalMime = _TD_ALL_MIME[ext];
+    if (!bytes.length) throw new Error(`文件内容为空：${finalName}`);
+    if (isImg && !_checkImgMagicJs(finalExt, bytes)) {
+      throw new Error(`图片内容与 .${finalExt} 格式不符（拒绝伪装文件）：${finalName}`);
+    }
+    // Auto-downscale oversized PNG/JPEG screenshots (>1.2 MB) to crisp JPEG
+    if (isImg && ext !== 'gif' && bytes.length > 1_200_000 && typeof document !== 'undefined' && typeof createImageBitmap === 'function') {
+      try {
+        const bmp = await createImageBitmap(new Blob([bytes], { type: finalMime }));
+        if (gen !== _resetGen) { try { bmp.close(); } catch (_) {} return null; }
+        const maxW = 1920;
+        const scale = bmp.width > maxW ? (maxW / bmp.width) : 1;
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(bmp.width * scale));
+        cv.height = Math.max(1, Math.round(bmp.height * scale));
+        const cx = cv.getContext('2d');
+        if (cx) {
+          cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+          const blob = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.86));
+          if (gen !== _resetGen) { try { bmp.close(); } catch (_) {} return null; }
+          if (blob && blob.size > 0 && blob.size < bytes.length) {
+            bytes = new Uint8Array(await blob.arrayBuffer());
+            if (gen !== _resetGen) { try { bmp.close(); } catch (_) {} return null; }
+            finalExt = 'jpg';
+            finalMime = 'image/jpeg';
+            finalName = finalName.replace(/\.[^.]+$/, '') + '.jpg';
+          }
+        }
+        try { bmp.close(); } catch (_) {}
+      } catch (_) {}
+    }
+    if (bytes.length > _TD_MAX_BYTES) throw new Error(`${finalName} 超过 4 MB 单文件上限`);
+    if (gen !== _resetGen) return null;
+    const aid = `att_${Date.now()}_${Math.random().toString(16).slice(2, 10)}`;
+    const previewUrl = isImg ? URL.createObjectURL(new Blob([bytes], { type: finalMime })) : '';
+    if (previewUrl) {
+      if (gen !== _resetGen) { try { URL.revokeObjectURL(previewUrl); } catch (_) {} return null; }
+      _todoBlobUrls.set(aid, previewUrl);
+    }
+    return {
+      att_id: aid,
+      name: finalName.slice(0, 120),
+      mime: finalMime,
+      kind: isImg ? 'image' : 'file',
+      size_bytes: bytes.length,
+      ext: finalExt,
+      storage_path: `todo_attachments/${aid}.${finalExt}`,
+      created_at_utc: new Date().toISOString(),
+      _pendingBytes: bytes,
+    };
+  }
+
+  async function _uploadPendingAttachment(att, opts, gen) {
+    const bytes = att._pendingBytes;
+    if (!bytes) return { ...att };
+    const o = opts || {};
+    const b64 = _bytesToB64(bytes);
+    const sig = typeof o.lkSig === 'function' ? o.lkSig() : undefined;
+    if (o.isLoc) {
+      const authHdr = await _locAuthHdr(o);
+      if (gen !== _resetGen) return null;
+      const r = await fetch('/v1/todos/attachment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...authHdr },
+        body: JSON.stringify({ filename: att.name, mime: att.mime, content_b64: b64 }),
+        signal: sig,
+      });
+      if (gen !== _resetGen) return null;
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.attachment) throw new Error(j.message || `附件上传失败 (HTTP ${r.status})`);
+      _todoAttRuntime.set(j.attachment.att_id, { bytes, mime: j.attachment.mime, name: j.attachment.name });
+      return j.attachment;
+    }
+    const pat = typeof o.getPat === 'function' ? o.getPat() : '';
+    const repo = typeof o.ghRepo === 'function' ? o.ghRepo() : '';
+    if (!pat || !repo) throw new Error('请先输入云同步密钥以保存图片和附件');
+    if (!_TD_STOR_RE.test(String(att.storage_path || ''))) throw new Error('非法附件存储路径');
+    const api = `https://api.github.com/repos/${repo}/contents/${att.storage_path}`;
+    const pr = await fetch(api, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${pat}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: `Upload todo attachment ${att.att_id}.${att.ext}`, content: b64, branch: 'main' }),
+      signal: sig,
+    });
+    if (gen !== _resetGen) return null;
+    if (!pr.ok) {
+      let alreadyExists = false;
+      if (pr.status === 422) {
+        const vr = await fetch(`${api}?ref=main`, { cache: 'no-store', headers: { Authorization: `Bearer ${pat}`, Accept: 'application/vnd.github.object+json' }, signal: sig });
+        if (gen !== _resetGen) return null;
+        alreadyExists = vr.status === 200;
+      }
+      if (!alreadyExists) throw new Error(`云端附件上传失败 (HTTP ${pr.status})`);
+    }
+    _todoAttRuntime.set(att.att_id, { bytes, mime: att.mime, name: att.name });
+    const clean = { ...att };
+    delete clean._pendingBytes;
+    return clean;
+  }
+
+  async function _commitTodoMutation(action, payload, baseTd, opts) {
+    const o = opts || {};
+    const gen = _resetGen;
+    const sig = typeof o.lkSig === 'function' ? o.lkSig() : undefined;
+    if (o.isLoc) {
+      const authHdr = await _locAuthHdr(o);
+      if (gen !== _resetGen) return null;
+      const r = await fetch('/v1/todos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', ...authHdr },
+        body: JSON.stringify({ action, ...payload }),
+        signal: sig,
+      });
+      if (gen !== _resetGen) return null;
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.saved) throw new Error(j.message || `保存失败 (HTTP ${r.status})`);
+      if (gen !== _resetGen) return null;
+      return j.project_todos;
+    }
+    const pat = typeof o.getPat === 'function' ? o.getPat() : '';
+    const repo = typeof o.ghRepo === 'function' ? o.ghRepo() : '';
+    if (!pat || !repo) throw new Error('请先输入云同步密钥（与「实盘操作仓」共用）再编辑或增减待办');
+    const hdr = { Authorization: `Bearer ${pat}`, Accept: 'application/vnd.github.object+json' };
+    const api = `https://api.github.com/repos/${repo}/contents/shared_todos.json`;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let remSha = null;
+      let remState = { schema_v: 2, updated_at_utc: '', items: [] };
+      const gr = await fetch(`${api}?ref=main&_=${Date.now()}`, { cache: 'no-store', headers: hdr, signal: sig });
+      if (gen !== _resetGen) return null;
+      if (gr.status === 200) {
+        const gj = await gr.json();
+        remSha = gj.sha || null;
+        let rawBytesRem = gj.content ? _b64ToBytes(gj.content) : null;
+        if (!rawBytesRem && remSha) {
+          const br = await fetch(`https://api.github.com/repos/${repo}/git/blobs/${remSha}`, { cache: 'no-store', headers: { Authorization: `Bearer ${pat}`, Accept: 'application/vnd.github+json' }, signal: sig });
+          if (gen !== _resetGen) return null;
+          if (br.ok) { const bj = await br.json(); if (bj && bj.content) rawBytesRem = _b64ToBytes(bj.content); }
+        }
+        if (!rawBytesRem) throw new Error('云端待办文件存在但无法读取内容，已拒绝覆写');
+        try {
+          const parsedRem = JSON.parse(new TextDecoder('utf-8').decode(rawBytesRem));
+          if (!parsedRem || typeof parsedRem !== 'object' || Array.isArray(parsedRem)) throw new Error('格式非对象');
+          remState = parsedRem;
+        } catch (_) {
+          throw new Error('云端 shared_todos.json 格式异常，已拒绝覆盖');
+        }
+      } else if (gr.status !== 404) {
+        throw new Error(`云端待办读取失败 (HTTP ${gr.status})`);
+      }
+      const curState = _mergeSharedStatesJs(baseTd?.shared_state, remState);
+      let maxPrevMs = _parseIsoMs(curState.updated_at_utc);
+      curState.items.forEach(x => { const m = _parseIsoMs(x?.updated_at_utc); if (m > maxPrevMs) maxPrevMs = m; });
+      const nowIso = new Date(Math.max(Date.now(), maxPrevMs + 1)).toISOString();
+      const byId = Object.create(null);
+      curState.items.forEach(it => { if (it && it.id) byId[String(it.id)] = it; });
+      if (action === 'delete') {
+        const tid = String(payload.id || '');
+        const prev = byId[tid] || {};
+        byId[tid] = { id: tid, deleted: true, created_at_utc: prev.created_at_utc || nowIso, updated_at_utc: nowIso };
+      } else if (action === 'toggle') {
+        const it = payload.item || {};
+        const tid = String(it.id || '');
+        const existing = byId[tid];
+        const baseRec = (existing && !existing.deleted && existing.title) ? existing : it;
+        if (!String(baseRec.title || '').trim()) throw new Error('待办缺少标题，无法切换状态');
+        const nextDone = Boolean(payload.done);
+        const nb = nextDone ? 'done' : (payload.restore_bucket || 'active');
+        byId[tid] = {
+          ...baseRec,
+          id: tid,
+          done: nextDone,
+          bucket: nb,
+          status_zh: nextDone ? '已完成' : (nb === 'optional' ? '按需可选' : '待推进'),
+          deleted: false,
+          created_at_utc: (existing && existing.created_at_utc) || it.created_at_utc || nowIso,
+          updated_at_utc: nowIso,
+        };
+      } else {
+        const it = payload.item || {};
+        const tid = String(it.id || `u-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`);
+        const prev = byId[tid] || {};
+        byId[tid] = {
+          ...prev,
+          ...it,
+          id: tid,
+          deleted: false,
+          created_at_utc: prev.created_at_utc || it.created_at_utc || nowIso,
+          updated_at_utc: nowIso,
+        };
+      }
+      const nextState = _mergeSharedStatesJs({ schema_v: 2, updated_at_utc: nowIso, items: Object.values(byId) }, null);
+      const rawBytes = new TextEncoder().encode(JSON.stringify(nextState, null, 2) + '\n');
+      const pr = await fetch(api, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${pat}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: `Update shared_todos.json (${nowIso})`, content: _bytesToB64(rawBytes), branch: 'main', ...(remSha ? { sha: remSha } : {}) }),
+        signal: sig,
+      });
+      if (gen !== _resetGen) return null;
+      if (pr.status === 409 && attempt === 0) continue;
+      if (!pr.ok) throw new Error(`云端待办写入失败 (HTTP ${pr.status})`);
+      return _overlaySharedOnTodos(baseTd, nextState);
+    }
+    throw new Error('并发写入冲突，请稍后重试');
+  }
+
+  async function syncRemoteTodos(baseTd, opts) {
+    const o = opts || {};
+    if (_todoSyncBusy || isTodoEditing()) return null;
+    const gen = _resetGen;
+    const pat = typeof o.getPat === 'function' ? o.getPat() : '';
+    const repo = typeof o.ghRepo === 'function' ? o.ghRepo() : '';
+    if (!o.isLoc && (!pat || !repo)) return null;
+    _todoSyncBusy = true;
+    try {
+      const sig = typeof o.lkSig === 'function' ? o.lkSig() : undefined;
+      if (o.isLoc) {
+        const authHdr = await _locAuthHdr(o);
+        if (gen !== _resetGen) return null;
+        const r = await fetch('/v1/todos', { cache: 'no-store', headers: authHdr, signal: sig });
+        if (gen !== _resetGen || !r.ok) return null;
+        const j = await r.json();
+        if (gen !== _resetGen || !j.project_todos) return null;
+        if (typeof o.onTodosUpdated === 'function') o.onTodosUpdated(j.project_todos);
+        return j.project_todos;
+      }
+      const bytes = await _fetchGhBlobBytes(repo, pat, 'shared_todos.json', sig);
+      if (gen !== _resetGen || !bytes) return null;
+      const remState = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+      if (!remState || typeof remState !== 'object' || Array.isArray(remState)) return null;
+      const mergedTd = _overlaySharedOnTodos(baseTd, remState);
+      if (typeof o.onTodosUpdated === 'function') o.onTodosUpdated(mergedTd);
+      return mergedTd;
+    } catch (_) {
+      return null;
+    } finally {
+      if (gen === _resetGen) _todoSyncBusy = false;
+    }
+  }
+
+  function isTodoEditing() {
+    if (_todoEditor || _todoSaving || _todoConfirmDelId) return true;
+    if (typeof document !== 'undefined' && typeof document.getElementById === 'function') {
+      const pInp = document.getElementById('td-gh-pat');
+      if (pInp && pInp.value && String(pInp.value).trim()) return true;
+      const box = document.getElementById('todos-body');
+      const ae = document.activeElement;
+      if (box && ae && box.contains(ae) && ['INPUT', 'TEXTAREA', 'SELECT'].includes(ae.tagName)) return true;
+    }
+    return false;
+  }
+
   function renderTodos(box, td, opts) {
     if (!box) return;
     injectStyles();
     const o = opts || {};
+    _todoLastArgs = { box, td, opts: o };
     if (!td || typeof td !== 'object') {
       if (typeof o.setSubtitle === 'function') o.setSubtitle(o.truncated ? '正在加载项目待办…' : '暂无同步待办');
       if (typeof o.setUpdated === 'function') o.setUpdated('');
@@ -1373,21 +2024,436 @@
     const dn = Array.isArray(td.done) ? td.done : [];
     const dc = _fin(td.done_count);
     const doneTotal = dc !== null && dc >= 0 ? dc : dn.length;
+    const attTotal = _fin(td.attachment_count) || 0;
     if (typeof o.setSubtitle === 'function') {
-      o.setSubtitle(`待推进 ${act.length} 项${opt.length ? ` · 按需可选 ${opt.length} 项` : ''} · 近期已完成 ${doneTotal} 项`);
+      o.setSubtitle(`待推进 ${act.length} 项${opt.length ? ` · 按需可选 ${opt.length} 项` : ''} · 已完成 ${doneTotal} 项${attTotal ? ` · 附件 ${attTotal} 个` : ''}`);
     }
     if (typeof o.setUpdated === 'function') {
       o.setUpdated(td.updated_bj ? `同步于 ${td.updated_bj}` : '');
     }
-    const mkCard = (it, hi) => `<div class="td-card${hi ? ' hi' : ''}">`
-      + `<div class="td-hd">${_sBadge(hi ? 'amber' : 'muted', it.code)}${_sBadge(hi ? 'green' : 'muted', it.status_zh)}${_sBadge('muted', it.tag)}<span class="td-t">${esc(it.title || '')}</span></div>`
-      + (it.summary ? `<div class="td-s">${esc(it.summary)}</div>` : '')
-      + (Array.isArray(it.details) && it.details.length ? `<ul class="td-ul">${it.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : '')
-      + `</div>`;
-    const sAct = `<div class="td-sec"><div class="td-sec-h">近期优先与待推进 ${_sBadge('amber', `${act.length} 项`)}</div>${act.length ? act.map(x => mkCard(x, true)).join('') : '<div class="sim-empty">当前无未完成的核心待办。</div>'}</div>`;
-    const sOpt = opt.length ? `<div class="td-sec"><div class="td-sec-h">按需可选事项 ${_sBadge('muted', `${opt.length} 项`)}</div>${opt.map(x => mkCard(x, false)).join('')}</div>` : '';
-    const sDn = dn.length ? `<details class="td-det"><summary>近期已完成里程碑（展示最近 ${dn.length} 项 / 累计 ${doneTotal} 项）</summary><div class="td-det-b">${dn.map(x => mkCard({ ...x, status_zh: '已完成' }, false)).join('')}</div></details>` : '';
-    box.innerHTML = `${sAct}${sOpt}${sDn}`;
+
+    const pat = typeof o.getPat === 'function' ? o.getPat() : '';
+    const canWrite = Boolean(o.isLoc || pat);
+    const allItems = Object.create(null);
+    act.concat(opt, dn).forEach(it => { if (it && it.id) allItems[String(it.id)] = it; });
+
+    const q = _todoQuery.trim().toLowerCase();
+    const matchQ = it => {
+      if (!q) return true;
+      const hay = [
+        it.code, it.title, it.tag, it.summary, it.author,
+        ...(Array.isArray(it.details) ? it.details : []),
+        ...(Array.isArray(it.attachments) ? it.attachments.map(a => a.name) : []),
+      ].join(' ').toLowerCase();
+      return hay.includes(q);
+    };
+    const fAct = (_todoFilter === 'all' || _todoFilter === 'active') ? act.filter(matchQ) : [];
+    const fOpt = (_todoFilter === 'all' || _todoFilter === 'optional') ? opt.filter(matchQ) : [];
+    const fDn = (_todoFilter === 'all' || _todoFilter === 'done') ? dn.filter(matchQ) : [];
+
+    const syncTag = o.isLoc
+      ? _sBadge('green', '🟢 本地实时写入 · 自动同步云端')
+      : (pat ? _sBadge('green', '🟢 云端双向协作已就绪') : _sBadge('muted', '🔒 只读模式（输入云同步密钥即可增删改）'));
+
+    const toolbar = `<div class="td-bar">`
+      + `<div class="td-bar-l">`
+      + `<button type="button" class="td-btn pri" id="td-btn-new">＋ 新增待办</button>`
+      + `<button type="button" class="sim-chip${_todoFilter === 'all' ? ' on' : ''}" data-tdf="all">全部 <span>${act.length + opt.length + dn.length}</span></button>`
+      + `<button type="button" class="sim-chip${_todoFilter === 'active' ? ' on' : ''}" data-tdf="active">待推进 <span>${act.length}</span></button>`
+      + `<button type="button" class="sim-chip${_todoFilter === 'optional' ? ' on' : ''}" data-tdf="optional">按需/择窗 <span>${opt.length}</span></button>`
+      + `<button type="button" class="sim-chip${_todoFilter === 'done' ? ' on' : ''}" data-tdf="done">已完成 <span>${doneTotal}</span></button>`
+      + `</div>`
+      + `<div class="td-bar-r">`
+      + `<input type="search" id="td-search" class="td-inp td-q" autocomplete="off" readonly placeholder="搜索待办或附件…" value="${esc(_todoQuery)}">`
+      + `${syncTag}`
+      + `${canWrite ? `<button type="button" class="td-btn sm" id="td-btn-pull" ${_todoSyncBusy ? 'disabled' : ''}>↻ 拉取最新</button>` : ''}`
+      + `</div></div>`;
+
+    const patBar = (!o.isLoc && !pat && typeof o.setPat === 'function')
+      ? `<div class="td-sync-bar" id="td-pat-bar"><span>🔑 雇主/开发协作写入：</span><input type="password" id="td-gh-pat" class="td-inp" autocomplete="new-password" readonly placeholder="粘贴云同步密钥（与实盘操作仓共用，仅存内存）" style="width:280px"><button type="button" class="td-btn sm pri" id="td-btn-pat-save">启用协作写入</button>${_todoPatMsg.text ? `<span class="${_todoPatMsg.cls === 'err' ? 'sim-neg' : 'sim-pos'}">${esc(_todoPatMsg.text)}</span>` : ''}</div>`
+      : '';
+
+    const msgBar = _todoMsg.text ? `<div class="td-msg ${esc(_todoMsg.cls)}">${esc(_todoMsg.text)}</div>` : '';
+
+    let formHtml = '';
+    if (_todoEditor) {
+      const ed = _todoEditor;
+      const edAtts = Array.isArray(ed.attachments) ? ed.attachments : [];
+      const edAttHtml = edAtts.length
+        ? `<div class="td-atts">${edAtts.map((a, idx) => a.kind === 'image'
+            ? `<div class="td-img-tile" data-ed-att="${esc(a.att_id)}">${_todoBlobUrls.has(a.att_id) ? `<img src="${esc(_todoBlobUrls.get(a.att_id))}" alt="${esc(a.name)}">` : `<div class="td-img-ph" data-lazy-img="${esc(a.att_id)}">图片</div>`}<span class="td-img-cap" title="${esc(a.name)}">${esc(a.name)}</span><button type="button" class="td-att-rm" data-rm-att="${idx}" title="移除">×</button></div>`
+            : `<span class="td-file-chip"><span>📎</span><span class="td-file-nm" title="${esc(a.name)}">${esc(a.name)}</span><span class="sim-sub" style="display:inline;margin:0">${esc(_fmtBytes(a.size_bytes))}</span><button type="button" class="td-btn sm del" data-rm-att="${idx}" style="padding:0 5px">×</button></span>`).join('')}</div>`
+        : '';
+      formHtml = `<div class="td-form" id="td-editor-form">`
+        + `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:13.5px">${ed.id ? '✎ 编辑待办' : '＋ 新增共享待办'}</strong><button type="button" class="td-btn sm" id="td-ed-cancel">取消</button></div>`
+        + `<div class="td-fgrid">`
+        + `<label class="td-fld">标题（必填）<input type="text" id="td-ed-title" class="td-inp" maxlength="200" placeholder="例如：新 AWS 账号美东 16 核服务器迁移验收" value="${esc(ed.title || '')}"></label>`
+        + `<label class="td-fld">归属分组<select id="td-ed-bucket" class="td-sel"><option value="active"${ed.bucket === 'active' ? ' selected' : ''}>近期优先与待推进</option><option value="optional"${ed.bucket === 'optional' ? ' selected' : ''}>按需可选 / 择窗运维</option><option value="done"${ed.bucket === 'done' ? ' selected' : ''}>已完成</option></select></label>`
+        + `<label class="td-fld">提出人<select id="td-ed-author" class="td-sel"><option value=""${!ed.author ? ' selected' : ''}>未指定</option><option value="雇主"${ed.author === '雇主' ? ' selected' : ''}>雇主</option><option value="开发"${ed.author === '开发' ? ' selected' : ''}>开发</option><option value="共同"${ed.author === '共同' ? ' selected' : ''}>共同</option></select></label>`
+        + `<label class="td-fld">编号 / 标签（可选）<input type="text" id="td-ed-tag" class="td-inp" maxlength="32" placeholder="如 高优 / 策略 / 迁移" value="${esc(ed.tag || '')}"></label>`
+        + `</div>`
+        + `<label class="td-fld">详细说明（支持多行，换行自动分条展示）<textarea id="td-ed-body" class="td-ta" maxlength="3500" placeholder="写清楚需求目标、验收标准或讨论要点；也可直接按 Ctrl+V 粘贴多张截图…">${esc(ed.bodyText || '')}</textarea></label>`
+        + `<div class="td-drop" id="td-dropzone"><div><strong>📎 多图 / 多附件</strong>（支持多选、拖拽放入、或直接 <b>Ctrl+V 粘贴截图</b> · 单文件 ≤4 MB · 最多 10 个）</div><label class="td-btn sm" style="cursor:pointer">选择图片 / 文件<input type="file" id="td-file-inp" multiple accept=".png,.jpg,.jpeg,.webp,.gif,.pdf,.md,.txt,.csv,.json,.log,.zip,.xlsx,.xls,.docx,.doc" hidden></label></div>`
+        + `${edAttHtml}`
+        + `<div style="display:flex;justify-content:flex-end;gap:8px;align-items:center">${_todoSaving ? '<span class="sim-sub" style="margin:0">正在上传附件并同步…</span>' : ''}<button type="button" class="td-btn" id="td-ed-cancel2" ${_todoSaving ? 'disabled' : ''}>取消</button><button type="button" class="td-btn pri" id="td-ed-save" ${_todoSaving ? 'disabled' : ''}>${_todoSaving ? '保存中…' : '💾 保存并同步'}</button></div>`
+        + `</div>`;
+    }
+
+    const mkAttsHtml = it => {
+      const atts = Array.isArray(it.attachments) ? it.attachments : [];
+      if (!atts.length) return '';
+      const imgs = atts.filter(a => a && a.kind === 'image');
+      const files = atts.filter(a => a && a.kind !== 'image');
+      const imgHtml = imgs.map((a, idx) => `<button type="button" class="td-img-tile" data-lb-todo="${esc(it.id)}" data-lb-idx="${idx}" title="点击放大查看：${esc(a.name)}">${_todoBlobUrls.has(a.att_id) ? `<img src="${esc(_todoBlobUrls.get(a.att_id))}" alt="${esc(a.name)}">` : `<div class="td-img-ph" data-lazy-img="${esc(a.att_id)}">🖼 加载中</div>`}<span class="td-img-cap">${esc(a.name)}</span></button>`).join('');
+      const fileHtml = files.map(a => `<button type="button" class="td-file-chip" data-dl-todo="${esc(it.id)}" data-dl-att="${esc(a.att_id)}" title="下载附件：${esc(a.name)}"><span>📄</span><span class="td-file-nm">${esc(a.name)}</span><span class="sim-sub" style="display:inline;margin:0">${esc(_fmtBytes(a.size_bytes))} ⬇</span></button>`).join('');
+      return `<div class="td-atts">${imgHtml}${fileHtml}</div>`;
+    };
+
+    const mkCard = (it, hi) => {
+      const tid = String(it.id || '');
+      const attN = Array.isArray(it.attachments) ? it.attachments.length : 0;
+      const isDelConfirm = _todoConfirmDelId && _todoConfirmDelId === tid;
+      const acts = tid ? `<span class="td-acts">`
+        + `<button type="button" class="td-btn sm" data-act="toggle" data-tid="${esc(tid)}" ${_todoSaving ? 'disabled' : ''}>${it.done ? '↺ 重开' : '✓ 完成'}</button>`
+        + `<button type="button" class="td-btn sm" data-act="edit" data-tid="${esc(tid)}" ${_todoSaving ? 'disabled' : ''}>✎ 编辑</button>`
+        + (isDelConfirm
+            ? `<button type="button" class="td-btn sm del" data-act="del-yes" data-tid="${esc(tid)}" ${_todoSaving ? 'disabled' : ''}>确认删除</button><button type="button" class="td-btn sm" data-act="del-no" data-tid="${esc(tid)}">取消</button>`
+            : `<button type="button" class="td-btn sm del" data-act="del" data-tid="${esc(tid)}" ${_todoSaving ? 'disabled' : ''}>删除</button>`)
+        + `</span>` : '';
+      return `<div class="td-card${hi ? ' hi' : ''}" data-todo-id="${esc(tid)}">`
+        + `<div class="td-hd">${_sBadge(hi ? 'amber' : 'muted', it.code)}${_sBadge(hi ? 'green' : 'muted', it.status_zh)}${_sBadge('muted', it.tag)}${it.author ? _sBadge('muted', `👤 ${it.author}`) : ''}${attN ? _sBadge('amber', `📎 ${attN}`) : ''}<span class="td-t">${esc(it.title || '')}</span>${acts}</div>`
+        + (it.summary ? `<div class="td-s">${esc(it.summary)}</div>` : '')
+        + (Array.isArray(it.details) && it.details.length ? `<ul class="td-ul">${it.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : '')
+        + mkAttsHtml(it)
+        + `</div>`;
+    };
+
+    const showAct = _todoFilter === 'all' || _todoFilter === 'active';
+    const showOpt = (_todoFilter === 'all' || _todoFilter === 'optional') && (fOpt.length > 0 || _todoFilter === 'optional');
+    const showDn = (_todoFilter === 'all' || _todoFilter === 'done') && (fDn.length > 0 || _todoFilter === 'done');
+    const sAct = showAct ? `<div class="td-sec"><div class="td-sec-h">近期优先与待推进 ${_sBadge('amber', `${fAct.length} 项`)}</div>${fAct.length ? fAct.map(x => mkCard(x, true)).join('') : '<div class="sim-empty">当前筛选条件下无未完成的核心待办。</div>'}</div>` : '';
+    const sOpt = showOpt ? `<div class="td-sec"><div class="td-sec-h">按需可选 / 择窗运维 ${_sBadge('muted', `${fOpt.length} 项`)}</div>${fOpt.length ? fOpt.map(x => mkCard(x, false)).join('') : '<div class="sim-empty">当前筛选条件下无按需可选待办。</div>'}</div>` : '';
+    const sDn = showDn
+      ? (_todoFilter === 'done'
+          ? `<div class="td-sec"><div class="td-sec-h">已完成里程碑 ${_sBadge('muted', `${fDn.length} / ${doneTotal} 项`)}</div>${fDn.length ? fDn.map(x => mkCard({ ...x, status_zh: '已完成' }, false)).join('') : '<div class="sim-empty">无匹配已完成记录。</div>'}</div>`
+          : `<details class="td-det"${_todoDoneOpen ? ' open' : ''}><summary>近期已完成里程碑（展示最近 ${fDn.length} 项 / 累计 ${doneTotal} 项）</summary><div class="td-det-b">${fDn.map(x => mkCard({ ...x, status_zh: '已完成' }, false)).join('')}</div></details>`)
+      : '';
+
+    box.innerHTML = `${toolbar}${patBar}${msgBar}${formHtml}${sAct}${sOpt}${sDn}`;
+
+    const doneDet = box.querySelector('details.td-det');
+    if (doneDet) doneDet.addEventListener('toggle', () => { _todoDoneOpen = Boolean(doneDet.open); });
+
+    // Bind anti-autofill on search & PAT inputs
+    ['td-search', 'td-gh-pat'].forEach(id => {
+      const el = box.querySelector(`#${id}`);
+      if (!el) return;
+      el.readOnly = true;
+      ['pointerdown', 'focus'].forEach(ev => el.addEventListener(ev, () => { el.readOnly = false; }));
+      el.addEventListener('blur', () => { if (!el.value) el.readOnly = true; });
+    });
+
+    const searchInp = box.querySelector('#td-search');
+    if (searchInp) {
+      searchInp.addEventListener('input', e => {
+        _todoQuery = e.target.value;
+        const pos = e.target.selectionStart;
+        renderTodos(box, td, o);
+        const reInp = box.querySelector('#td-search');
+        if (reInp) { reInp.readOnly = false; reInp.focus(); try { reInp.setSelectionRange(pos, pos); } catch (_) {} }
+      });
+    }
+
+    box.querySelectorAll('[data-tdf]').forEach(b => b.addEventListener('click', () => {
+      _todoFilter = b.getAttribute('data-tdf') || 'all';
+      renderTodos(box, td, o);
+    }));
+
+    const btnPat = box.querySelector('#td-btn-pat-save');
+    if (btnPat && typeof o.setPat === 'function') {
+      btnPat.addEventListener('click', async () => {
+        const gen = _resetGen;
+        const inp = box.querySelector('#td-gh-pat');
+        const raw = String(inp?.value || '').trim();
+        if (!raw) { _todoPatMsg = { cls: 'err', text: '请先粘贴云同步密钥' }; renderTodos(box, td, o); return; }
+        btnPat.disabled = true;
+        _todoPatMsg = { cls: '', text: '正在校验密钥…' };
+        const res = await o.setPat(raw);
+        if (gen !== _resetGen) return;
+        if (res && res.ok) {
+          _todoPatMsg = { cls: 'ok', text: '' };
+          _todoMsg = { cls: 'ok', text: '✓ 云端协作已启用（与实盘操作仓共用密钥），正在拉取最新待办…' };
+          const nextTd = await syncRemoteTodos(td, o);
+          if (gen !== _resetGen) return;
+          renderTodos(box, nextTd || td, o);
+        } else {
+          _todoPatMsg = { cls: 'err', text: (res && res.error) || '密钥校验失败' };
+          renderTodos(box, td, o);
+        }
+      });
+    }
+
+    const btnPull = box.querySelector('#td-btn-pull');
+    if (btnPull) {
+      btnPull.addEventListener('click', async () => {
+        const gen = _resetGen;
+        _todoMsg = { cls: '', text: '正在同步最新待办与附件…' };
+        renderTodos(box, td, o);
+        const nextTd = await syncRemoteTodos(td, o);
+        if (gen !== _resetGen) return;
+        _todoMsg = nextTd ? { cls: 'ok', text: '✓ 已同步最新待办列表' } : { cls: '', text: '当前已是最新状态' };
+        renderTodos(box, nextTd || td, o);
+      });
+    }
+
+    const btnNew = box.querySelector('#td-btn-new');
+    if (btnNew) {
+      btnNew.addEventListener('click', () => {
+        if (!canWrite) {
+          _todoMsg = { cls: 'err', text: '请先在上方输入云同步密钥启用协作写入（仅驻留当前页内存，锁屏即清除）。' };
+          renderTodos(box, td, o);
+          const pEl = box.querySelector('#td-gh-pat'); if (pEl) { pEl.readOnly = false; pEl.focus(); }
+          return;
+        }
+        _todoConfirmDelId = '';
+        _todoMsg = { cls: '', text: '' };
+        _todoEditor = { id: '', code: '', title: '', tag: '', author: o.isLoc ? '开发' : '雇主', bucket: 'active', bodyText: '', attachments: [] };
+        renderTodos(box, td, o);
+        const tEl = box.querySelector('#td-ed-title'); if (tEl) tEl.focus();
+      });
+    }
+
+    // Bind editor form events
+    const edForm = box.querySelector('#td-editor-form');
+    if (edForm && _todoEditor) {
+      const syncFormDraft = () => {
+        if (!_todoEditor) return;
+        const g = id => { const el = edForm.querySelector(`#${id}`); return el ? el.value : ''; };
+        _todoEditor.title = g('td-ed-title');
+        _todoEditor.bucket = g('td-ed-bucket') || 'active';
+        _todoEditor.author = g('td-ed-author') || '';
+        _todoEditor.tag = g('td-ed-tag') || '';
+        _todoEditor.bodyText = g('td-ed-body') || '';
+      };
+      const revokePendingUrl = att => {
+        if (att && att._pendingBytes && att.att_id && _todoBlobUrls.has(att.att_id)) {
+          try { URL.revokeObjectURL(_todoBlobUrls.get(att.att_id)); } catch (_) {}
+          _todoBlobUrls.delete(att.att_id);
+        }
+      };
+      const addFiles = async fileList => {
+        const gen = _resetGen;
+        syncFormDraft();
+        const files = Array.from(fileList || []).filter(Boolean);
+        if (!files.length || !_todoEditor) return;
+        const curAtts = Array.isArray(_todoEditor.attachments) ? _todoEditor.attachments : [];
+        const errs = [];
+        let addedN = 0;
+        for (const f of files) {
+          if (gen !== _resetGen || !_todoEditor) return;
+          if (curAtts.length >= _TD_MAX_ATTS) { errs.push(`每条待办最多附 ${_TD_MAX_ATTS} 个图片/附件`); break; }
+          try {
+            const prepared = await _prepareUploadFile(f, gen);
+            if (gen !== _resetGen || !_todoEditor) { revokePendingUrl(prepared); return; }
+            if (prepared) { curAtts.push(prepared); addedN++; }
+          } catch (e) {
+            if (gen !== _resetGen || !_todoEditor) return;
+            errs.push(e && e.message ? e.message : String(e));
+          }
+        }
+        if (gen !== _resetGen || !_todoEditor) return;
+        _todoEditor.attachments = curAtts;
+        _todoMsg = errs.length ? { cls: 'err', text: errs.join('；') } : (addedN ? { cls: 'ok', text: `✓ 已加入 ${addedN} 个附件（点击「保存并同步」正式提交）` } : { cls: '', text: '' });
+        renderTodos(box, td, o);
+      };
+      const cancelFn = () => {
+        if (_todoEditor && Array.isArray(_todoEditor.attachments)) _todoEditor.attachments.forEach(revokePendingUrl);
+        _todoEditor = null; _todoMsg = { cls: '', text: '' }; renderTodos(box, td, o);
+      };
+      const c1 = edForm.querySelector('#td-ed-cancel'); if (c1) c1.onclick = cancelFn;
+      const c2 = edForm.querySelector('#td-ed-cancel2'); if (c2) c2.onclick = cancelFn;
+      const fInp = edForm.querySelector('#td-file-inp'); if (fInp) fInp.addEventListener('change', e => addFiles(e.target.files));
+      const dz = edForm.querySelector('#td-dropzone');
+      if (dz) {
+        dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); });
+        dz.addEventListener('dragleave', () => dz.classList.remove('over'));
+        dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over'); addFiles(e.dataTransfer && e.dataTransfer.files); });
+      }
+      edForm.addEventListener('paste', e => {
+        const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];
+        const pastedFiles = [];
+        items.forEach((it, idx) => {
+          if (it.kind === 'file') {
+            const f = it.getAsFile();
+            if (f) {
+              const nm = f.name && f.name !== 'image.png' ? f.name : `screenshot_${new Date().toTimeString().slice(0, 8).replace(/:/g, '')}_${idx + 1}.png`;
+              try { pastedFiles.push(new File([f], nm, { type: f.type || 'image/png' })); } catch (_) { pastedFiles.push(f); }
+            }
+          }
+        });
+        if (pastedFiles.length) { e.preventDefault(); addFiles(pastedFiles); }
+      });
+      edForm.querySelectorAll('[data-rm-att]').forEach(b => b.addEventListener('click', () => {
+        syncFormDraft();
+        const idx = Number(b.getAttribute('data-rm-att'));
+        if (Number.isInteger(idx) && idx >= 0 && _todoEditor && Array.isArray(_todoEditor.attachments)) {
+          const [removed] = _todoEditor.attachments.splice(idx, 1);
+          revokePendingUrl(removed);
+          renderTodos(box, td, o);
+        }
+      }));
+      const saveBtn = edForm.querySelector('#td-ed-save');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', async () => {
+          syncFormDraft();
+          const title = String(_todoEditor.title || '').trim();
+          if (!title) { _todoMsg = { cls: 'err', text: '请先填写待办标题。' }; renderTodos(box, td, o); return; }
+          _todoSaving = true;
+          _todoMsg = { cls: '', text: '正在上传附件并同步待办…' };
+          renderTodos(box, td, o);
+          const gen = _resetGen;
+          try {
+            const edAtts = Array.isArray(_todoEditor.attachments) ? _todoEditor.attachments : [];
+            const finalAtts = [];
+            for (let i = 0; i < edAtts.length; i++) {
+              const uploaded = await _uploadPendingAttachment(edAtts[i], o, gen);
+              if (gen !== _resetGen || !_todoEditor) return;
+              // Replace pending entry immediately so retry after partial failure never re-uploads succeeded attachments!
+              edAtts[i] = uploaded;
+              finalAtts.push(uploaded);
+            }
+            const lines = String(_todoEditor.bodyText || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+            const summary = lines.length === 1 ? lines[0] : '';
+            const details = lines.length > 1 ? lines : [];
+            const bkt = _todoEditor.bucket || 'active';
+            const itemPayload = {
+              id: _todoEditor.id || '',
+              code: _todoEditor.code || '',
+              title,
+              tag: String(_todoEditor.tag || '').trim(),
+              author: String(_todoEditor.author || '').trim(),
+              bucket: bkt,
+              done: bkt === 'done',
+              status_zh: bkt === 'done' ? '已完成' : (bkt === 'optional' ? '按需可选' : '近期优先'),
+              summary,
+              details,
+              attachments: finalAtts,
+            };
+            const nextTd = await _commitTodoMutation('upsert', { item: itemPayload }, td, o);
+            if (gen !== _resetGen) return;
+            _todoEditor = null;
+            _todoMsg = { cls: 'ok', text: o.isLoc ? '✓ 已保存并同步至本地与云端私有仓' : '✓ 已保存并推送云端私有仓（双方立即可见）' };
+            if (nextTd && typeof o.onTodosUpdated === 'function') o.onTodosUpdated(nextTd);
+            renderTodos(box, nextTd || td, o);
+          } catch (e) {
+            if (gen !== _resetGen) return;
+            _todoMsg = { cls: 'err', text: `保存失败：${e && e.message ? e.message : e}` };
+            renderTodos(box, td, o);
+          } finally {
+            if (gen === _resetGen) _todoSaving = false;
+          }
+        });
+      }
+    }
+
+    // Bind per-card actions (toggle, edit, delete)
+    box.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', async () => {
+      const actType = b.getAttribute('data-act');
+      const tid = b.getAttribute('data-tid') || '';
+      const item = allItems[tid];
+      if (!item) return;
+      if (actType === 'del-no') { _todoConfirmDelId = ''; renderTodos(box, td, o); return; }
+      if (!canWrite) {
+        _todoMsg = { cls: 'err', text: '请先在上方输入云同步密钥启用协作写入。' };
+        renderTodos(box, td, o);
+        const pEl = box.querySelector('#td-gh-pat'); if (pEl) { pEl.readOnly = false; pEl.focus(); }
+        return;
+      }
+      if (actType === 'del') { _todoConfirmDelId = tid; renderTodos(box, td, o); return; }
+      if (actType === 'edit') {
+        const bodyLines = [];
+        if (item.summary) bodyLines.push(item.summary);
+        if (Array.isArray(item.details)) item.details.forEach(d => { if (d) bodyLines.push(d); });
+        _todoConfirmDelId = '';
+        _todoMsg = { cls: '', text: '' };
+        _todoEditor = {
+          id: tid,
+          code: item.code || '',
+          title: item.title || '',
+          tag: item.tag || '',
+          author: item.author || '',
+          bucket: item.bucket || (item.done ? 'done' : 'active'),
+          bodyText: bodyLines.join('\n'),
+          attachments: Array.isArray(item.attachments) ? item.attachments.map(a => ({ ...a })) : [],
+        };
+        renderTodos(box, td, o);
+        const tEl = box.querySelector('#td-ed-title'); if (tEl) tEl.focus();
+        return;
+      }
+      _todoSaving = true;
+      const gen = _resetGen;
+      renderTodos(box, td, o);
+      try {
+        let nextTd = null;
+        if (actType === 'del-yes') {
+          nextTd = await _commitTodoMutation('delete', { id: tid }, td, o);
+          if (gen !== _resetGen) return;
+          _todoConfirmDelId = '';
+          _todoMsg = { cls: 'ok', text: '✓ 已删除该待办并同步云端' };
+        } else if (actType === 'toggle') {
+          const nextDone = !item.done;
+          nextTd = await _commitTodoMutation('toggle', { item, done: nextDone, restore_bucket: 'active' }, td, o);
+          if (gen !== _resetGen) return;
+          _todoMsg = { cls: 'ok', text: nextDone ? '✓ 已标记为完成并同步' : '✓ 已重新打开至待推进列表' };
+        }
+        if (nextTd && typeof o.onTodosUpdated === 'function') o.onTodosUpdated(nextTd);
+        renderTodos(box, nextTd || td, o);
+      } catch (e) {
+        if (gen !== _resetGen) return;
+        _todoMsg = { cls: 'err', text: `操作失败：${e && e.message ? e.message : e}` };
+        renderTodos(box, td, o);
+      } finally {
+        if (gen === _resetGen) _todoSaving = false;
+      }
+    }));
+
+    // Bind lightbox & attachment download handlers + lazy-load encrypted thumbnails
+    box.querySelectorAll('[data-lb-todo]').forEach(el => el.addEventListener('click', () => {
+      const it = allItems[el.getAttribute('data-lb-todo') || ''];
+      const imgs = it && Array.isArray(it.attachments) ? it.attachments.filter(a => a && a.kind === 'image') : [];
+      _openLightbox(imgs, Number(el.getAttribute('data-lb-idx') || 0), o);
+    }));
+    box.querySelectorAll('[data-dl-todo]').forEach(el => el.addEventListener('click', () => {
+      const it = allItems[el.getAttribute('data-dl-todo') || ''];
+      const aid = el.getAttribute('data-dl-att') || '';
+      const att = it && Array.isArray(it.attachments) ? it.attachments.find(a => a && a.att_id === aid) : null;
+      if (att) _downloadAtt(att, o);
+    }));
+    const lazyEls = Array.from(box.querySelectorAll('[data-lazy-img]'));
+    if (lazyEls.length) {
+      const gen = _resetGen;
+      const allAtts = Object.create(null);
+      Object.values(allItems).forEach(it => (it.attachments || []).forEach(a => { if (a && a.att_id) allAtts[a.att_id] = a; }));
+      if (_todoEditor && Array.isArray(_todoEditor.attachments)) {
+        _todoEditor.attachments.forEach(a => { if (a && a.att_id) allAtts[a.att_id] = a; });
+      }
+      lazyEls.forEach(ph => {
+        const aid = ph.getAttribute('data-lazy-img') || '';
+        const att = allAtts[aid];
+        if (!att) return;
+        _getImgBlobUrl(att, o).then(u => {
+          if (gen !== _resetGen || !ph.isConnected) return;
+          if (u) {
+            const img = document.createElement('img');
+            img.src = u;
+            img.alt = att.name || '';
+            ph.replaceWith(img);
+          } else {
+            ph.textContent = '🖼 点击查看';
+          }
+        });
+      });
+    }
   }
 
   function reset() {
@@ -1396,6 +2462,22 @@
     _bundleVer = '';
     _inflight = null;
     _simGroup = 'all';
+    _todoAttBundle = null;
+    _todoAttVer = '';
+    _todoAttInflight = null;
+    _todoAttRuntime.clear();
+    _clearTodoBlobUrls();
+    _closeLightbox();
+    _todoFilter = 'all';
+    _todoQuery = '';
+    _todoEditor = null;
+    _todoSaving = false;
+    _todoMsg = { cls: '', text: '' };
+    _todoConfirmDelId = '';
+    _todoLastArgs = null;
+    _todoSyncBusy = false;
+    _todoPatMsg = { cls: '', text: '' };
+    _todoDoneOpen = false;
     _openPids.clear();
     _viewState.clear();
     for (const [el, inst] of _mounted.entries()) {
@@ -1405,5 +2487,5 @@
     _mounted.clear();
   }
 
-  globalThis.EWCharts = { open, mount, reset, syncVer, destroyAt, renderSimLab, renderTodos };
+  globalThis.EWCharts = { open, mount, reset, syncVer, destroyAt, renderSimLab, renderTodos, syncRemoteTodos, isTodoEditing };
 })();

@@ -1,0 +1,1 @@
+{"v":1,"alg":"AES-256-GCM","kdf":"PBKDF2-SHA256","iter":600000,"require_username":true,"salt_b64":"W/l8ZkpbZzAhDJpwlLoPBw==","nonce_b64":"zm3KEQIeNwrV9g/l","ct_b64":"Cske0jO6yXtCTTnYy9nB3qzD4A4ro2x0ILp4nyl+M6XrpaNOCfuGq9KAf58MyiS4CUGJdq6L8Vn0wdEgQw9Dl4+DwXSSmcA5WMTPqEJcjGk+4etoBllUpKIMh9VQyYRR"}

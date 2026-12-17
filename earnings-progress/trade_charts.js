@@ -1359,8 +1359,11 @@
 
   function _barSrcZh(src) {
     const s = String(src || '').toLowerCase();
+    if (s === 'binance_1m+ticks') return 'Binance 1m+逐笔';
     if (s === 'binance_1m') return 'Binance 1m K线';
+    if (s === 'hyperliquid_1m+ticks') return 'HL 1m+逐笔';
     if (s === 'hyperliquid_1m') return 'HL 1m K线';
+    if (s === 'alpaca_sip_1m+ticks') return '美股 SIP 1m+逐笔';
     if (s === 'alpaca_sip_1m' || s === 'alpaca_rest_sip_v2' || s === 'alpaca_sip_live') return '美股 SIP 1m K线';
     return '';
   }
@@ -1591,8 +1594,9 @@
           const usdLine = pnlUsd !== null
             ? `<span class="sim-sub"><b class="${pCls}">${esc(fUsd(pnlUsd))}</b>${refMgn !== null ? ` · 保证金 $${refMgn.toFixed(0)}` : ''}</span>`
             : '';
+          const levTxt = Math.abs(levN - Math.round(levN)) > 0.01 ? `等效${levN}x` : `${levN}x模拟`;
           const levSub = Math.abs(levN - 1) > 0.01 && p1 !== null
-            ? `<span class="sim-sub">${levN}x模拟 · 1x ${esc(_fPct(p1))}</span>`
+            ? `<span class="sim-sub">${levTxt} · 1x ${esc(_fPct(p1))}</span>`
             : `<span class="sim-sub">${levN}x · 扣40bps成本</span>`;
           pnlH = `<strong class="${pCls}">${esc(_fPct(pLev))}</strong>${usdLine}${levSub}`;
         } else {

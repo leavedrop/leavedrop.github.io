@@ -300,24 +300,25 @@
       if (acc?.deleted) continue;
       const pOld = prevPreMap.get(acc.id) || {};
       const probeKey = String(acc.auto_probe || '');
-      const isEst = probeKey === 'aws_ec2';
+      const isEst = typeof pOld.is_usage_estimate === 'boolean' ? pOld.is_usage_estimate : (probeKey === 'aws_ec2');
       const hasLive = (probeKey === 'deepseek' || probeKey === 'aws_ec2') && (pOld.balance_usd != null || pOld.spend_24h_usd != null || pOld.probe_error);
       const balanceUsd = hasLive ? pOld.balance_usd : (acc.manual_balance_usd != null ? Number(acc.manual_balance_usd) : null);
       const spend24h = hasLive ? pOld.spend_24h_usd : null;
       if (spend24h != null && Number.isFinite(Number(spend24h))) spend24hTotal += Number(spend24h);
 
-      let warnLevel = 'none';
-      let warnText = '';
-      if (!isEst && balanceUsd != null) {
+      const suppressAlert = Boolean(pOld.suppress_lowbal_alert);
+      let warnLevel = suppressAlert ? String(pOld.warn_level || 'warn') : 'none';
+      let warnText = suppressAlert ? String(pOld.warn_text || '') : '';
+      if (!isEst && !suppressAlert && balanceUsd != null) {
         const crit = Number(acc.low_balance_critical_usd || 0);
         const warn = Number(acc.low_balance_warn_usd || 0);
         if (crit > 0 && balanceUsd <= crit) {
           warnLevel = 'critical';
-          warnText = '余额快用完了，请尽快充值';
+          warnText = probeKey === 'aws_ec2' ? '抵扣金即将耗尽' : '余额快用完了，请尽快充值';
           lowBalCnt += 1;
         } else if (warn > 0 && balanceUsd <= warn) {
           warnLevel = 'warn';
-          warnText = '余额偏低';
+          warnText = probeKey === 'aws_ec2' ? '抵扣金偏低' : '余额偏低';
           lowBalCnt += 1;
         }
       }
@@ -325,6 +326,8 @@
         ...acc,
         accent: safeAccent(acc.accent, '#6366f1'),
         is_usage_estimate: isEst,
+        balance_label: String(pOld.balance_label || (isEst ? '本月估算花费' : '余额')),
+        suppress_lowbal_alert: suppressAlert,
         balance_usd: balanceUsd,
         spend_24h_usd: spend24h,
         probe_ok: hasLive ? Boolean(pOld.probe_ok) : (balanceUsd != null),
@@ -341,6 +344,7 @@
     const subViews = [];
     let monthlyTotal = 0;
     let pricedCnt = 0;
+    let fixedCnt = 0;
     let nearestRenewal = null;
     let unhealthyCnt = 0;
     for (const sub of (Array.isArray(cfg?.subscriptions) ? cfg.subscriptions : [])) {
@@ -349,16 +353,24 @@
       const probeKey = String(sub.auto_probe || '');
       let displayPrice = (sub.monthly_price_usd != null && sub.monthly_price_usd !== '') ? Number(sub.monthly_price_usd) : null;
       let priceProv = 'manual';
-      if (displayPrice == null && sOld.price_provenance === 'estimated' && sOld.display_monthly_price_usd != null) {
+      let priceLabel = '';
+      let priceSubLabel = '';
+      const isUsageNode = displayPrice == null && sOld.price_provenance === 'usage_billed';
+      if (isUsageNode) {
+        priceProv = 'usage_billed';
+        priceLabel = String(sOld.price_label || '按量实付');
+        priceSubLabel = String(sOld.price_sub_label || '');
+      } else if (displayPrice == null && sOld.price_provenance === 'estimated' && sOld.display_monthly_price_usd != null) {
         displayPrice = Number(sOld.display_monthly_price_usd);
         priceProv = 'estimated';
       }
+      if (!isUsageNode) fixedCnt += 1;
       if (displayPrice != null && Number.isFinite(displayPrice)) {
         pricedCnt += 1;
         monthlyTotal += displayPrice;
       }
       const ren = _resolveNextRenewal(sub, todayBj);
-      if (ren.date && ren.daysLeft != null) {
+      if (ren.date && ren.daysLeft != null && !isUsageNode) {
         if (!nearestRenewal || ren.daysLeft < nearestRenewal.days_left) {
           nearestRenewal = {
             id: sub.id,
@@ -379,9 +391,13 @@
         accent: safeAccent(sub.accent, '#f59e0b'),
         display_monthly_price_usd: displayPrice,
         price_provenance: priceProv,
+        price_label: priceLabel,
+        price_sub_label: priceSubLabel,
         resolved_renewal_date: ren.date,
         days_until_renewal: ren.daysLeft,
         renewal_source: ren.source,
+        renewal_label: isUsageNode && !ren.date ? String(sOld.renewal_label || 'AWS 月结出账') : '',
+        renewal_sub_label: isUsageNode && !ren.date ? String(sOld.renewal_sub_label || '') : '',
         status_code: statusCode,
         status_zh: statusZh,
         status_detail: String(sOld.status_detail || ''),
@@ -409,7 +425,7 @@
       }
     }
     for (const p of preViews) {
-      if (p.warn_level === 'critical' || p.warn_level === 'warn') {
+      if (!p.suppress_lowbal_alert && (p.warn_level === 'critical' || p.warn_level === 'warn')) {
         alerts.push({ dedup_key: `lowbal:${p.id}:${p.warn_level}`, title: `${p.warn_level === 'critical' ? '余额告急' : '余额偏低'} · ${p.name}`, body: `当前余额 ${fUsdOrDash(p.balance_usd)}，${p.warn_text}。` });
       }
     }
@@ -427,6 +443,7 @@
       kpis: {
         monthly_subscription_usd: Number(monthlyTotal.toFixed(2)),
         priced_subscriptions: pricedCnt,
+        fixed_subscriptions: fixedCnt,
         total_subscriptions: subViews.length,
         prepaid_24h_spend_usd: Number(spend24hTotal.toFixed(2)),
         prepaid_account_count: preViews.length,
@@ -750,7 +767,7 @@
         </div>
         <div class="ops-pre-metrics">
           <div>
-            <div class="ops-col-k">${isEst ? '本月估算花费' : '余额'}</div>
+            <div class="ops-col-k">${esc(a.balance_label || (isEst ? '本月估算花费' : '余额'))}</div>
             <div class="ops-bal ${balCls}">${fUsdOrDash(a.balance_usd)}</div>
             ${a.warn_text ? `<div class="ops-warn-line ${balCls}">${esc(a.warn_text)}</div>` : ''}
           </div>
@@ -773,7 +790,11 @@
       const dl = s.days_until_renewal;
       const dlCls = dl == null ? '' : (dl < 0 ? 'over' : (dl <= 7 ? 'soon' : ''));
       const dlTxt = dl == null ? '' : (dl < 0 ? `已逾期 ${Math.abs(dl)} 天` : (dl === 0 ? '今日到期' : `还有 ${dl} 天`));
-      const priceNote = s.price_provenance === 'estimated' ? ' (按需估算)' : '';
+      const priceNote = s.price_sub_label || (s.price_provenance === 'estimated' ? ' (按需估算)' : '');
+      const priceDisplay = s.price_label ? esc(s.price_label) : fUsd(s.display_monthly_price_usd);
+      const renTitle = s.renewal_label ? '出账周期' : `下次续费${s.renewal_source ? ` (${esc(s.renewal_source)})` : ''}`;
+      const renMain = s.renewal_label ? esc(s.renewal_label) : esc(s.resolved_renewal_date || '未填');
+      const renSub = s.renewal_sub_label ? `<div class="ops-col-s">${esc(s.renewal_sub_label)}</div>` : (dlTxt ? `<div class="ops-col-s ${dlCls}">${esc(dlTxt)}</div>` : '');
       return `<div class="ops-card">
         <div class="ops-card-hd">
           <div class="ops-id-blk">
@@ -790,14 +811,14 @@
         </div>
         <div class="ops-sub-cols">
           <div>
-            <div class="ops-col-k">每月</div>
-            <div class="ops-col-v">${fUsd(s.display_monthly_price_usd)}</div>
+            <div class="ops-col-k">${s.price_label ? '计费方式' : '每月'}</div>
+            <div class="ops-col-v">${priceDisplay}</div>
             ${priceNote ? `<div class="ops-col-s">${esc(priceNote)}</div>` : ''}
           </div>
           <div>
-            <div class="ops-col-k">下次续费${s.renewal_source ? ` (${esc(s.renewal_source)})` : ''}</div>
-            <div class="ops-col-v">${esc(s.resolved_renewal_date || '未填')}</div>
-            ${dlTxt ? `<div class="ops-col-s ${dlCls}">${esc(dlTxt)}</div>` : ''}
+            <div class="ops-col-k">${renTitle}</div>
+            <div class="ops-col-v">${renMain}</div>
+            ${renSub}
           </div>
           <div>
             <div class="ops-col-k">状态</div>
@@ -840,7 +861,7 @@
         <div class="ops-kpi">
           <div class="ops-kpi-lbl">每月订阅合计</div>
           <div class="ops-kpi-val">${fUsd(kpis.monthly_subscription_usd ?? 0)}</div>
-          <div class="ops-kpi-sub">${Number(kpis.priced_subscriptions || 0)} / ${Number(kpis.total_subscriptions || 0)} 项已填价格</div>
+          <div class="ops-kpi-sub">${Number(kpis.priced_subscriptions || 0)} / ${Number(kpis.fixed_subscriptions ?? kpis.total_subscriptions ?? 0)} 项固定订阅</div>
         </div>
         <div class="ops-kpi">
           <div class="ops-kpi-lbl">充值类近 24 小时花费</div>

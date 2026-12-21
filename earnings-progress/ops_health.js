@@ -33,8 +33,50 @@
     const s = String(v || '').trim();
     return HEX_COLOR_RE.test(s) ? s : fb;
   };
-  const fUsd = v => (v == null || Number.isNaN(Number(v))) ? '未填' : `$${Number(v).toFixed(2)}`;
-  const fUsdOrDash = v => (v == null || Number.isNaN(Number(v))) ? '--' : `$${Number(v).toFixed(2)}`;
+  const _isFinNum = v => v !== '' && v != null && typeof v !== 'boolean' && Number.isFinite(Number(v));
+  const fUsd = v => !_isFinNum(v) ? '未填' : `$${Number(v).toFixed(2)}`;
+  const fUsdOrDash = v => !_isFinNum(v) ? '--' : `$${Number(v).toFixed(2)}`;
+  const _clampMoney = v => {
+    if (!_isFinNum(v)) return null;
+    const n = Math.min(1_000_000, Math.max(0, Number(v)));
+    return Number(n.toFixed(4));
+  };
+  const _clampBillingDay = v => {
+    if (!_isFinNum(v)) return null;
+    return Math.min(31, Math.max(1, Math.round(Number(v))));
+  };
+  const _canonJson = obj => {
+    if (obj == null || typeof obj !== 'object') return JSON.stringify(obj);
+    if (Array.isArray(obj)) return '[' + obj.map(_canonJson).join(',') + ']';
+    return '{' + Object.keys(obj).sort().map(k => JSON.stringify(k) + ':' + _canonJson(obj[k])).join(',') + '}';
+  };
+  const _pickPersistedSub = (raw, fallbackId, nowIso) => {
+    const sid = String(raw?.id || fallbackId || '').trim() || genId('sub');
+    const name = String(raw?.name || sid).trim().slice(0, 80);
+    const autoProbe = ['newsware', 'alpaca_sip', 'tokyo_gateway', 'us_east_ec2', 'deepseek', 'aws_ec2'].includes(String(raw?.auto_probe || '').trim().toLowerCase())
+      ? String(raw.auto_probe).trim().toLowerCase()
+      : '';
+    const remindDays = Array.isArray(raw?.remind_days)
+      ? raw.remind_days.map(Number).filter(x => Number.isInteger(x) && x >= 0 && x <= 60).slice(0, 6)
+      : [7, 3, 1];
+    const rd = String(raw?.next_renewal_date || '').trim();
+    return {
+      id: sid,
+      name,
+      plan_tag: String(raw?.plan_tag || '').trim().slice(0, 48),
+      sync_mode: raw?.sync_mode === 'auto' ? 'auto' : 'manual',
+      icon: String(raw?.icon || name.slice(0, 2).toUpperCase()).trim().slice(0, 6) || 'SV',
+      accent: safeAccent(raw?.accent, '#f59e0b'),
+      auto_probe: autoProbe,
+      monthly_price_usd: _clampMoney(raw?.monthly_price_usd),
+      next_renewal_date: DATE_RE.test(rd) ? rd : '',
+      billing_day: _clampBillingDay(raw?.billing_day),
+      remind_days: remindDays.length ? remindDays : [7, 3, 1],
+      note: String(raw?.note || '').trim().slice(0, 240),
+      updated_at_utc: nowIso,
+      deleted: Boolean(raw?.deleted),
+    };
+  };
   const parseTsMs = iso => {
     const t = Date.parse(String(iso || ''));
     return Number.isFinite(t) ? t : 0;
@@ -176,8 +218,14 @@
       const remTs = parseTsMs(item.updated_at_utc || item.created_at_utc);
       if (remTs > locTs) {
         merged.set(id, { ...item });
-      } else if (remTs === locTs && Boolean(item.deleted) && !Boolean(loc.deleted)) {
-        merged.set(id, { ...item });
+      } else if (remTs === locTs) {
+        const remDel = Boolean(item.deleted);
+        const locDel = Boolean(loc.deleted);
+        if (remDel && !locDel) {
+          merged.set(id, { ...item });
+        } else if (remDel === locDel && _canonJson(item) > _canonJson(loc)) {
+          merged.set(id, { ...item });
+        }
       }
     }
     let out = order.map(k => merged.get(k));
@@ -212,20 +260,49 @@
     const winResetUtc = (remResetMs >= locResetMs ? remReimb.last_reset_at_utc : locReimb.last_reset_at_utc) || '';
     const effResetMs = Math.max(locResetMs, remResetMs);
 
-    // Union first -> filter pre-reset second -> newest-first third -> cap 500 last
-    const rawRecs = _mergeLwwList(locReimb.records, remReimb.records, null, true);
-    const keptRecs = rawRecs
-      .filter(r => effResetMs <= 0 || parseTsMs(r.created_at_utc) > effResetMs)
-      .slice(0, MAX_REIMBURSEMENT_RECORDS);
-
     const histMap = new Map();
     for (const h of [...(locReimb.reset_history || []), ...(remReimb.reset_history || [])]) {
       const k = String(h?.reset_at_utc || '');
-      if (k) histMap.set(k, { ...h });
+      if (!k) continue;
+      const prevH = histMap.get(k);
+      if (!prevH) {
+        histMap.set(k, { ...h });
+      } else {
+        const prevS = Array.isArray(prevH.settled_record_ids) ? prevH.settled_record_ids : null;
+        const curS = Array.isArray(h.settled_record_ids) ? h.settled_record_ids : null;
+        const mergedIds = (prevS || curS) ? [...new Set([...(prevS || []), ...(curS || [])])].sort() : undefined;
+        histMap.set(k, mergedIds !== undefined ? { ...prevH, ...h, settled_record_ids: mergedIds } : { ...prevH, ...h });
+      }
     }
     const histSorted = [...histMap.values()]
       .sort((a, b) => parseTsMs(b.reset_at_utc) - parseTsMs(a.reset_at_utc))
       .slice(0, MAX_RESET_HISTORY);
+
+    const settledIdSet = new Set();
+    let hasExplicitSettled = false;
+    let legacyResetMs = 0;
+    for (const h of histSorted) {
+      if (Array.isArray(h.settled_record_ids) && (h.settled_record_ids.length > 0 || Number(h.record_count || 0) === 0)) {
+        hasExplicitSettled = true;
+        for (const sid of h.settled_record_ids) settledIdSet.add(String(sid));
+      } else {
+        legacyResetMs = Math.max(legacyResetMs, parseTsMs(h.reset_at_utc));
+      }
+    }
+    if (!hasExplicitSettled && histSorted.length === 0) {
+      legacyResetMs = effResetMs;
+    }
+
+    // Union first -> filter settled/legacy pre-reset second -> newest-first third -> cap 500 last
+    const rawRecs = _mergeLwwList(locReimb.records, remReimb.records, null, true);
+    const keptRecs = rawRecs
+      .filter(r => {
+        const rid = String(r?.id || '');
+        if (settledIdSet.has(rid)) return false;
+        if (legacyResetMs > 0 && parseTsMs(r.created_at_utc) <= legacyResetMs) return false;
+        return true;
+      })
+      .slice(0, MAX_REIMBURSEMENT_RECORDS);
 
     const locUpd = parseTsMs(loc.updated_at_utc);
     const remUpd = parseTsMs(rem.updated_at_utc);
@@ -583,25 +660,15 @@
     if (act === 'upsert_subscription') {
       const raw = payload.item || {};
       const sid = String(raw.id || '').trim() || genId('sub');
-      const name = String(raw.name || sid).trim();
-      const item = {
-        ...raw,
-        id: sid,
-        name,
-        icon: String(raw.icon || name.slice(0, 2).toUpperCase()).trim() || 'SV',
-        accent: safeAccent(raw.accent, '#f59e0b'),
-        sync_mode: raw.sync_mode === 'auto' ? 'auto' : 'manual',
-        remind_days: Array.isArray(raw.remind_days) && raw.remind_days.length ? raw.remind_days : [7, 3, 1],
-        updated_at_utc: nowIso,
-        deleted: false,
-      };
+      const existing = cfg.subscriptions.find(s => s.id === sid) || {};
+      const item = _pickPersistedSub({ ...existing, ...raw, deleted: false }, sid, nowIso);
       const idx = cfg.subscriptions.findIndex(s => s.id === sid);
       if (idx >= 0) cfg.subscriptions[idx] = item; else cfg.subscriptions.push(item);
     } else if (act === 'delete_subscription') {
       const s = cfg.subscriptions.find(x => x.id === payload.id);
       if (s) { s.deleted = true; s.updated_at_utc = nowIso; }
     } else if (act === 'record_topup') {
-      const amt = Number(payload.amount_usd || 0);
+      const amt = _clampMoney(payload.amount_usd) ?? 0;
       const svcId = String(payload.service_id || '').trim();
       let svcName = String(payload.service_name || '').trim();
       for (const p of cfg.prepaid_accounts) {
@@ -640,6 +707,7 @@
         reset_at_utc: nowIso,
         total_usd: Number(tot.toFixed(2)),
         record_count: actRecs.length,
+        settled_record_ids: actRecs.map(r => String(r.id || '')).filter(Boolean).sort(),
         note: String(payload.note || '已报销重置'),
       });
       cfg.reimbursement.reset_history = cfg.reimbursement.reset_history.slice(0, MAX_RESET_HISTORY);
@@ -854,7 +922,7 @@
             <button class="ops-btn ops-btn-sm" type="button" data-ops-act="toggle-reimb">${_showReimbLog ? '收起明细' : '查看明细'}</button>
           </div>
         </div>
-        <button class="ops-btn" type="button" data-ops-act="reset-reimb" ${_busy ? 'disabled' : ''}>已报销，重置</button>
+        <button class="ops-btn" type="button" data-ops-act="reset-reimb" ${(_busy || Number(hero.record_count || 0) === 0) ? 'disabled' : ''}>已报销，重置</button>
       </div>
       ${reimbLogHtml}
       <div class="ops-kpis">
@@ -932,21 +1000,23 @@
           }, `已记录 $${amt.toFixed(2)} 至待报销账本`);
         } else {
           const isAdd = _openForm?.mode === 'sub_add';
-          const prev = isAdd ? {} : ((_lastData?.subscriptions || []).find(x => x.id === _openForm?.id) || {});
+          const prevRaw = isAdd ? {} : ((_lastData?.raw_config?.subscriptions || _lastData?.subscriptions || []).find(x => x.id === _openForm?.id) || {});
           const rawPrice = String(fd.get('monthly_price_usd') || '').trim();
           const rawDay = String(fd.get('billing_day') || '').trim();
+          const persistedItem = _pickPersistedSub({
+            ...prevRaw,
+            id: isAdd ? '' : prevRaw.id,
+            name: String(fd.get('name') || '').trim(),
+            plan_tag: String(fd.get('plan_tag') || '').trim(),
+            monthly_price_usd: rawPrice === '' ? null : _clampMoney(rawPrice),
+            next_renewal_date: String(fd.get('next_renewal_date') || '').trim(),
+            billing_day: rawDay === '' ? null : _clampBillingDay(rawDay),
+            note: String(fd.get('note') || '').trim(),
+            deleted: false,
+          }, isAdd ? '' : prevRaw.id, new Date().toISOString());
           runAction({
             action: 'upsert_subscription',
-            item: {
-              ...prev,
-              id: isAdd ? '' : prev.id,
-              name: String(fd.get('name') || '').trim(),
-              plan_tag: String(fd.get('plan_tag') || '').trim(),
-              monthly_price_usd: rawPrice === '' ? null : Number(rawPrice),
-              next_renewal_date: String(fd.get('next_renewal_date') || '').trim(),
-              billing_day: rawDay === '' ? null : Number(rawDay),
-              note: String(fd.get('note') || '').trim(),
-            },
+            item: persistedItem,
           }, isAdd ? '已新增订阅服务' : '已更新订阅服务');
         }
       });
@@ -1038,6 +1108,135 @@
     _lastHost = null;
   }
 
+  function ensureRulesCss() {
+    if (typeof document === 'undefined' || document.getElementById('ew-rules-css')) return;
+    const st = document.createElement('style');
+    st.id = 'ew-rules-css';
+    st.textContent = `
+.sp-sec,.sp-card,.sp-lock,.r-wb{display:flex;flex-direction:column}
+.sp-sec,.sp-card,.sp-lock,.r-why{border:1px solid var(--b,var(--border,#233046))}
+.sp-card,.sp-lock{background:var(--s,var(--surface,#111827));border-radius:8px}
+.sp-sec,.r-why{background:var(--s2,var(--surface-2,#161f31))}
+.sp-toc,.sp-nav{display:flex;align-items:center;flex-wrap:wrap}
+.sp-toc{position:sticky;top:-14px;z-index:8;margin:-14px -16px 2px;padding:9px 16px;background:var(--s,var(--surface,#111827));border-bottom:1px solid var(--b,var(--border,#233046));justify-content:space-between;gap:10px}
+.sp-nav{gap:4px}
+.sp-link{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:6px;border:1px solid transparent;background:0 0;color:var(--t2,var(--text-2,#94a3b8));font-size:12.5px;font-weight:600;cursor:pointer}
+.sp-link:hover{color:var(--t,var(--text,#f1f5f9));background:var(--sh,var(--surface-hover,#1b263b));border-color:var(--b,var(--border,#233046))}
+.sp-link.on{color:var(--t,var(--text,#f1f5f9));background:var(--s2,var(--surface-2,#161f31));border-color:var(--bs,var(--border-strong,#32435f))}
+.sp-link b,.sp-idx,.sp-n{font-family:var(--fm,var(--font-mono,monospace))}
+.sp-link b{font-size:11px;color:var(--a,var(--accent,#38bdf8));font-weight:700}
+.sp-stat{font-size:12px;color:var(--t2,var(--text-2,#94a3b8))}
+.sp-sec{border-radius:9px;padding:14px 16px;gap:12px;scroll-margin-top:58px}
+.sp-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:10px;padding-bottom:9px;border-bottom:1px solid var(--b,var(--border,#233046))}
+.sp-idx{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:4px;background:var(--s,var(--surface,#111827));border:1px solid var(--bs,var(--border-strong,#32435f));color:var(--a,var(--accent,#38bdf8))}
+.sp-title{margin:0;font-size:15px;font-weight:700;color:var(--t,var(--text,#f1f5f9))}
+.sp-sub{font-size:12.5px;color:var(--t2,var(--text-2,#94a3b8))}
+.sp-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sp-card{overflow:hidden}
+.sp-ctitle{padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--t,var(--text,#f1f5f9));border-bottom:1px solid var(--b,var(--border,#233046));background:var(--s2,var(--surface-2,#161f31))}
+.sp-tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55;color:var(--t,var(--text,#f1f5f9))}
+.sp-tbl th{text-align:left;padding:7px 11px;font-size:11.5px;font-weight:600;color:var(--t2,var(--text-2,#94a3b8));background:var(--s2,var(--surface-2,#161f31));border-bottom:1px solid var(--bs,var(--border-strong,#32435f));white-space:nowrap}
+.sp-tbl td{padding:8px 11px;border-bottom:1px solid var(--cb,rgba(35,48,70,.65));vertical-align:top;white-space:normal}
+.sp-tbl tbody tr:last-child td{border-bottom:0}
+.sp-tbl tbody tr:nth-child(even){background:var(--s2,var(--surface-2,#161f31))}
+.sp-tbl tbody tr.sp-cur{background:var(--as,var(--accent-soft,rgba(56,189,248,.14)))}
+.sp-tbl tbody tr.sp-cap td{background:var(--rs,var(--red-soft,rgba(244,63,94,.15)));border-top:1px solid var(--r,var(--red,#f43f5e));font-weight:600}
+.sp-k{font-weight:700;color:var(--t,var(--text,#f1f5f9));white-space:nowrap!important}
+.sp-dim{width:136px;font-weight:700;color:var(--t,var(--text,#f1f5f9));white-space:nowrap!important}
+.sp-n{font-variant-numeric:tabular-nums;text-align:right!important;white-space:nowrap!important}
+.sp-note{flex:1;padding:9px 12px;font-size:12px;line-height:1.58;color:var(--t2,var(--text-2,#94a3b8));border-top:1px solid var(--b,var(--border,#233046));background:var(--s2,var(--surface-2,#161f31))}
+.sp-note b,.sp-faq-q{color:var(--t,var(--text,#f1f5f9))}
+.sp-red{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:0}
+.sp-ri{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px 12px;font-size:12.5px;line-height:1.5;border-bottom:1px solid var(--cb,rgba(35,48,70,.65))}
+.sp-ri:nth-child(odd){border-right:1px solid var(--cb,rgba(35,48,70,.65))}
+.sp-ri:nth-last-child(-n+2){border-bottom:0}
+.sp-ri b{color:var(--t,var(--text,#f1f5f9));font-weight:700}
+.sp-ri span{color:var(--t2,var(--text-2,#94a3b8))}
+.sp-lock{padding:11px 13px;gap:7px;border-left:2px solid var(--bs,var(--border-strong,#32435f))}
+.sp-lock.r{border-left-color:var(--r,var(--red,#f43f5e))}.sp-lock.g{border-left-color:var(--g,var(--green,#10b981))}
+.sp-lhead{font-size:12.5px;font-weight:700;color:var(--t,var(--text,#f1f5f9))}
+.sp-lhead.r{color:var(--r,var(--red,#f43f5e))}.sp-lhead.g{color:var(--g,var(--green,#10b981))}
+.sp-ul{margin:0;padding:0 0 0 16px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.52;color:var(--t2,var(--text-2,#94a3b8))}
+.r-why{overflow:hidden;border-radius:8px}
+.r-why>summary{list-style:none;padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--t,var(--text,#f1f5f9));user-select:none;cursor:pointer}
+.r-why>summary::-webkit-details-marker{display:none}
+.r-why>summary::before{content:'▸ ';margin-right:4px;color:var(--a,var(--accent,#38bdf8))}
+.r-why[open]>summary::before{content:'▾ '}
+.r-wb{padding:10px 13px 12px;border-top:1px solid var(--b,var(--border,#233046));gap:9px;background:var(--s,var(--surface,#111827))}
+.sp-faq-q{font-size:12.5px;font-weight:700;margin-bottom:2px}
+.sp-faq-a{font-size:12.5px;line-height:1.56;color:var(--t2,var(--text-2,#94a3b8))}
+@media(max-width:1280px){.sp-g2{grid-template-columns:1fr}}
+@media(max-width:1080px){.sp-red{grid-template-columns:1fr}.sp-ri:nth-child(odd){border-right:0}.sp-ri:nth-last-child(2){border-bottom:1px solid var(--cb,rgba(35,48,70,.65))}}
+@media(max-width:860px){.sp-toc{position:static;margin:0;padding:8px 10px;border:1px solid var(--b,var(--border,#233046));border-radius:8px}}
+`;
+    document.head.appendChild(st);
+  }
+
+  function renderRules(h, data, st) {
+    if (!h) return;
+    ensureRulesCss();
+    const tr = data && data.trading_rules;
+    if (!tr || tr.schema_v !== 4 || !tr.s1) {
+      h.innerHTML = '<div style="padding:26px 18px;text-align:center;color:var(--t2,var(--text-2,#94a3b8));font-size:13px">正在同步实盘规则…</div>';
+      return;
+    }
+    const pN = v => Math.max(0, Number(v || 0));
+    const f1 = v => Number(v || 0).toFixed(1);
+    const f2 = v => Number(v || 0).toFixed(2);
+    const cLev = v => { const n = Math.round(Number(v)); return (!Number.isFinite(n) || n < 1) ? 3 : Math.min(3, n); };
+    const df = (st && st.default) || {}, vn = df.venues || {}, bn = vn.binance || {}, hl = vn.hyperliquid || {}, ts = df.tp_sl || {}, ac = (st && st.accounts) || {};
+    const ba = pN(ac.binance?.available_usd ?? 57.51), ha = pN(ac.hyperliquid?.available_usd ?? 52.68), ta = ba + ha;
+    const bl = cLev(bn.leverage), hlv = cLev(hl.leverage), ml = st?.max_leverage || 3, bm = Number(bn.margin_usd ?? 51), hm = Number(hl.margin_usd ?? 50), bs = Number(bn.max_slippage_bps ?? 180), hs = Number(hl.max_slippage_bps ?? 180), hp = Number(hl.priority_fee_bps ?? 18);
+    const sp = Math.abs(Number(ts.stop_loss_pct ?? 2)), tp = Number(ts.take_profit_pct ?? 0), bt = Number(ts.breakeven_trigger_pct ?? 0), bk = Number(ts.breakeven_lock_pct ?? 0), t1 = Number(ts.trailing_activate_pct ?? 0), t2o = Number(ts.trailing_offset_pct ?? 0), hm1 = Number(ts.max_hold_minutes ?? 60), hm2 = Number(ts.non_earnings_max_hold_minutes ?? 60), imp = Number(ts.adverse_impulse_guard_pct ?? 0.5);
+    const cf = Math.abs(Math.min(-4.5, -5, Math.max(-sp * 2.5, -sp - 4.5))), nf = Math.min(20, Math.max(5, cf, sp + 2)), so = df.solo_full_position_enabled !== false;
+    const bU = 85, hU = 85, fP2 = b => `${Number((Number(b) / 100).toFixed(2))}%`;
+    const V = { bnL: bl, hlL: hlv, maxL: ml, bU, hU, bnM: bm, hlM: hm, bnSl: bs, hlSl: hs, bnSlP: fP2(bs), hlSlP: fP2(hs), hlPr: hp, hlPrP: fP2(hp), slP: sp, sl2x: f1(sp * 2), slBn: f1(sp * bl), slHl: f1(sp * hlv), catS: cf % 1 ? f1(cf) : cf, natS: nf % 1 ? f1(nf) : nf, tpS: tp > 0 ? `+${tp}%` : '关', beS: bt > 0 ? `+${bt}%→+${bk}%` : '关', trS: t1 > 0 ? `+${t1}%/-${t2o}%` : '关', hdS: hm1 > 0 ? `${hm1}m` : '不限时', neHdS: hm2 > 0 ? `${hm2}m` : '不限时', impP: imp, lockS: ts.single_shot_company_lock !== false ? '已开启' : '已关闭', allocS: so ? '统一 85% 3 槽' : `固定 $${bm}/$${hm}`, modeS: so ? '统一 85% 3 槽' : `固定 $${bm}/$${hm}`, bnAv: f2(ba), hlAv: f2(ha), totAv: f2(ta) };
+    const T = s => esc(String(s || '').replace(/\{(\w+)\}/g, (_, k) => V[k] ?? '')).replace(/\n/g, '<br>');
+    const mp = (a, f) => (a || []).map(f).join('');
+    const sec = (id, s, b) => `<section class="sp-sec" id="${id}"><div class="sp-head"><span class="sp-idx">${esc(s.num)}</span><h3 class="sp-title">${T(s.title)}</h3><span class="sp-sub">${T(s.sub)}</span></div>${b}</section>`;
+    const tbl = (cols, rows, cls = [], rCls = []) => `<div class="table-scroll"><table class="sp-tbl"><thead><tr>${mp(cols, (c, i) => `<th class="${cls[i] || ''}">${T(c)}</th>`)}</tr></thead><tbody>${mp(rows, (r, ri) => `<tr${rCls[ri] ? ` class="${rCls[ri]}"` : ''}>${mp(r, (v, ci) => `<td class="${cls[ci] || ''}">${T(v)}</td>`)}</tr>`)}</tbody></table></div>`;
+    const card = (title, body, note = '') => `<div class="sp-card">${title ? `<div class="sp-ctitle">${T(title)}</div>` : ''}${body}${note ? `<div class="sp-note">${T(note)}</div>` : ''}</div>`;
+
+    const s1 = tr.s1, s2 = tr.s2, s3 = tr.s3, s4 = tr.s4, s5 = tr.s5;
+    const sec1 = sec('sp-01', s1, `<div class="sp-g2">${card(s1.left_title, tbl(s1.left_cols, s1.left_rows, ['sp-k', 'sp-n', '']), s1.left_note)}${card(s1.right_title, tbl(s1.right_cols, s1.right_rows, ['sp-k mono', 'sp-n', 'sp-k mono', '']), s1.right_note)}</div>`);
+    const sec2 = sec('sp-02', s2, card('', tbl(s2.cols, s2.rows, ['sp-dim', '', ''])));
+
+    const algCard = s3.algo_rows ? card(s3.algo_title, tbl(s3.algo_cols, s3.algo_rows, ['sp-k', '', ''])) : '';
+    const scMap = s3.scenarios_by_lev || {}, scRows = scMap['3_3'] || scMap[`${bl}_${hlv}`] || scMap[`${bl}_${bl}`] || scMap['1_1'] || [];
+    const scCls = scRows.map((_, i) => (i === 0 || i === scRows.length - 1) ? 'sp-cur' : '');
+    const hwmR = (st && st.hwm_slots && st.hwm_slots.venues) || {}, bh = Math.max(ba, Number(hwmR.binance?.hwm_equity_usd || 0)), hh = Math.max(ha, Number(hwmR.hyperliquid?.hwm_equity_usd || 0));
+    const levRows = [
+      ['单槽开仓（1/3 槽 × 3x）', '28.33% 保证金', `$${f2(bh * 0.85)}`, `$${f2(hh * 0.85)}`, `$${f2((bh + hh) * 0.85)}`, `单笔名义 = 85%×HWM；标的 -${sp}% ≈ 保证金 -${f1(sp * 3)}%`],
+      ['满载 3 槽（3/3 槽 × 3x）', '85.00% 保证金', `$${f2(bh * 0.85 * 3)}`, `$${f2(hh * 0.85 * 3)}`, `$${f2((bh + hh) * 0.85 * 3)}`, '稳留 15% 安全垫防 -2019 与穿仓；第 4 笔直接 PASS 进模拟测试'],
+    ];
+    const neRows = [
+      ...(s3.ne_tiers || []).map(([lb, r, d]) => [lb, `${+f1(r * 100)}%`, `$${f2(bh * r)} → $${f2(bh * r * 3)}`, `$${f2(hh * r)} → $${f2(hh * r * 3)}`, d]),
+      [s3.ne_cap_label, '85%', `上限 $${f2(bh * 0.85)} → $${f2(bh * 2.55)}`, `上限 $${f2(hh * 0.85)} → $${f2(hh * 2.55)}`, s3.ne_cap_desc],
+    ];
+    const neCls = (s3.ne_tiers || []).map(() => '').concat(['sp-cap']);
+    const sec3 = sec('sp-03', s3, algCard + card(s3.e_title, tbl(s3.e_cols, scRows, ['sp-k', 'sp-k mono', 'sp-n mono', 'sp-n mono', ''], scCls), s3.e_note) + card(s3.lev_title, tbl(s3.lev_cols, levRows, ['sp-k', 'sp-n', 'sp-n', 'sp-n', 'sp-n', ''], ['sp-cur', ''])) + card(s3.ne_title, tbl(s3.ne_cols, neRows, ['sp-k', 'sp-n', 'sp-n', 'sp-n', ''], neCls)));
+
+    const redHtml = `<div class="sp-red">${mp(s4.redlines, ([k, v]) => `<div class="sp-ri"><b>${T(k)}</b><span>${T(v)}</span></div>`)}</div>`;
+    const lkBox = (cls, hd, arr) => `<div class="sp-lock ${cls}"><div class="sp-lhead ${cls}">${T(hd)}</div><ul class="sp-ul">${mp(arr, x => `<li>${T(x)}</li>`)}</ul></div>`;
+    const fnBox = s4.ne_funnel ? `<div class="sp-card"><div class="sp-note" style="border-top:0">${T(s4.ne_funnel)}</div></div>` : '';
+    const sec4 = sec('sp-04', s4, `<div class="sp-g2">${card(s4.sl_title, tbl(s4.sl_cols, s4.sl_rows, ['sp-k', '', '']))}${card(s4.tl_title, tbl(s4.tl_cols, s4.tl_rows, ['sp-k mono', '', '']))}</div>${card(s4.red_title, redHtml)}${fnBox}<div class="sp-g2">${lkBox('r', s4.bearish_head, s4.bearish_locks)}${lkBox('g', s4.bullish_head, s4.bullish_locks)}</div>`);
+
+    const faqD = `<details class="r-why"><summary>${T(s5.faq_summary)}</summary><div class="r-wb">${mp(s5.faq, ([q, a]) => `<div><div class="sp-faq-q">${T(q)}</div><div class="sp-faq-a">${T(a)}</div></div>`)}</div></details>`;
+    const shD = `<details class="r-why"><summary>${T(s5.shadow_summary)}</summary><div class="r-wb">${mp(s5.shadow_retired, ([tg, d]) => `<div class="sp-faq-a"><span class="badge muted" style="margin-right:6px">${T(tg)}</span>${T(d)}</div>`)}</div></details>`;
+    const sec5 = sec('sp-05', s5, card('', tbl(s5.scope_cols, s5.scope_rows, ['sp-k', '', '', 'mono'])) + faqD + shD);
+
+    const toc = `<div class="sp-toc" id="rules-toc"><div class="sp-nav">${mp(tr.toc, ([id, n, lb], i) => `<button type="button" class="sp-link${i === 0 ? ' on' : ''}" data-sp="${id}"><b>${esc(n)}</b>${esc(lb)}</button>`)}</div><div class="sp-stat mono">${T(tr.status_strip)}</div></div>`;
+    h.innerHTML = `${toc}${sec1}${sec2}${sec3}${sec4}${sec5}`;
+    const links = [...h.querySelectorAll('#rules-toc .sp-link')];
+    links.forEach(b => b.addEventListener('click', () => {
+      links.forEach(x => x.classList.toggle('on', x === b));
+      const el = typeof document !== 'undefined' ? document.getElementById(b.dataset.sp) : null;
+      if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+  }
+
+  global.EWRules = { render: renderRules };
+
   global.EWOpsHealth = {
     mount,
     render,
@@ -1046,6 +1245,8 @@
     mergeOpsCostStates,
     applyLocalFallbackMutation,
     safeAccent,
+    fUsd,
+    fUsdOrDash,
     isEditing: () => _editing,
     reset,
   };

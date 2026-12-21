@@ -2594,12 +2594,14 @@
             };
             const nextTd = await _commitTodoMutation('upsert', { item: itemPayload }, td, o);
             if (gen !== _resetGen) return;
+            _todoSaving = false;
             _todoEditor = null;
             _todoMsg = { cls: 'ok', text: o.isLoc ? '✓ 已保存并同步至本地与云端私有仓' : '✓ 已保存并推送云端私有仓（双方立即可见）' };
             if (nextTd && typeof o.onTodosUpdated === 'function') o.onTodosUpdated(nextTd);
             renderTodos(box, nextTd || td, o);
           } catch (e) {
             if (gen !== _resetGen) return;
+            _todoSaving = false;
             _todoMsg = { cls: 'err', text: `保存失败：${e && e.message ? e.message : e}` };
             renderTodos(box, td, o);
           } finally {
@@ -2660,9 +2662,11 @@
           _todoMsg = { cls: 'ok', text: nextDone ? '✓ 已标记为完成并同步' : '✓ 已重新打开至待推进列表' };
         }
         if (nextTd && typeof o.onTodosUpdated === 'function') o.onTodosUpdated(nextTd);
+        _todoSaving = false;
         renderTodos(box, nextTd || td, o);
       } catch (e) {
         if (gen !== _resetGen) return;
+        _todoSaving = false;
         _todoMsg = { cls: 'err', text: `操作失败：${e && e.message ? e.message : e}` };
         renderTodos(box, td, o);
       } finally {

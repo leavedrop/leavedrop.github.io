@@ -1180,53 +1180,62 @@
       h.innerHTML = '<div style="padding:26px 18px;text-align:center;color:var(--t2,var(--text-2,#94a3b8));font-size:13px">正在同步实盘规则…</div>';
       return;
     }
-    const pN = v => Math.max(0, Number(v || 0));
+    const pN = v => { const n = Number(v); return Number.isFinite(n) && n > 0 ? n : 0; };
+    const cOcc = v => { const n = Number(v); return Number.isFinite(n) ? Math.max(0, Math.min(3, Math.round(n))) : 0; };
     const f1 = v => Number(v || 0).toFixed(1);
     const f2 = v => Number(v || 0).toFixed(2);
+    const fUsd = v => { const n = Number(v || 0); return n >= 1000 ? `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : `$${f2(n)}`; };
+    const fNum = v => { const n = Number(v || 0); return n >= 1000 ? n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : f2(n); };
     const cLev = v => { const n = Math.round(Number(v)); return (!Number.isFinite(n) || n < 1) ? 3 : Math.min(3, n); };
     const df = (st && st.default) || {}, vn = df.venues || {}, bn = vn.binance || {}, hl = vn.hyperliquid || {}, ts = df.tp_sl || {}, ac = (st && st.accounts) || {};
+    const bnOn = bn.enabled !== false, hlOn = hl.enabled !== false;
     const ba = pN(ac.binance?.available_usd ?? 57.51), ha = pN(ac.hyperliquid?.available_usd ?? 52.68), ta = ba + ha;
+    const hwmR = (st && st.hwm_slots && st.hwm_slots.venues) || {};
+    const bhRaw = pN(hwmR.binance?.hwm_equity_usd), hhRaw = pN(hwmR.hyperliquid?.hwm_equity_usd);
+    const bh = bhRaw > 0 ? bhRaw : ba, hh = hhRaw > 0 ? hhRaw : ha;
+    const bnOcc = cOcc(hwmR.binance?.occupied_slots);
+    const hlOcc = cOcc(hwmR.hyperliquid?.occupied_slots);
+    const bEff = bnOn ? bh : 0, hEff = hlOn ? hh : 0;
+    const bSlotM = bEff * 0.85 / 3, hSlotM = hEff * 0.85 / 3;
+    const bSlotN = bEff * 0.85, hSlotN = hEff * 0.85, totSlotN = bSlotN + hSlotN, totSlotM = bSlotM + hSlotM;
     const bl = cLev(bn.leverage), hlv = cLev(hl.leverage), ml = st?.max_leverage || 3, bm = Number(bn.margin_usd ?? 51), hm = Number(hl.margin_usd ?? 50), bs = Number(bn.max_slippage_bps ?? 180), hs = Number(hl.max_slippage_bps ?? 180), hp = Number(hl.priority_fee_bps ?? 18);
     const sp = Math.abs(Number(ts.stop_loss_pct ?? 2)), tp = Number(ts.take_profit_pct ?? 0), bt = Number(ts.breakeven_trigger_pct ?? 0), bk = Number(ts.breakeven_lock_pct ?? 0), t1 = Number(ts.trailing_activate_pct ?? 0), t2o = Number(ts.trailing_offset_pct ?? 0), hm1 = Number(ts.max_hold_minutes ?? 60), hm2 = Number(ts.non_earnings_max_hold_minutes ?? 60), imp = Number(ts.adverse_impulse_guard_pct ?? 0.5);
     const cf = Math.abs(Math.min(-4.5, -5, Math.max(-sp * 2.5, -sp - 4.5))), nf = Math.min(20, Math.max(5, cf, sp + 2)), so = df.solo_full_position_enabled !== false;
     const bU = 85, hU = 85, fP2 = b => `${Number((Number(b) / 100).toFixed(2))}%`;
-    const V = { bnL: bl, hlL: hlv, maxL: ml, bU, hU, bnM: bm, hlM: hm, bnSl: bs, hlSl: hs, bnSlP: fP2(bs), hlSlP: fP2(hs), hlPr: hp, hlPrP: fP2(hp), slP: sp, sl2x: f1(sp * 2), slBn: f1(sp * bl), slHl: f1(sp * hlv), catS: cf % 1 ? f1(cf) : cf, natS: nf % 1 ? f1(nf) : nf, tpS: tp > 0 ? `+${tp}%` : '关', beS: bt > 0 ? `+${bt}%→+${bk}%` : '关', trS: t1 > 0 ? `+${t1}%/-${t2o}%` : '关', hdS: hm1 > 0 ? `${hm1}m` : '不限时', neHdS: hm2 > 0 ? `${hm2}m` : '不限时', impP: imp, lockS: ts.single_shot_company_lock !== false ? '已开启' : '已关闭', allocS: so ? '统一 85% 3 槽' : `固定 $${bm}/$${hm}`, modeS: so ? '统一 85% 3 槽' : `固定 $${bm}/$${hm}`, bnAv: f2(ba), hlAv: f2(ha), totAv: f2(ta) };
+    const V = { bnL: bl, hlL: hlv, maxL: ml, bU, hU, bnM: bm, hlM: hm, bnSl: bs, hlSl: hs, bnSlP: fP2(bs), hlSlP: fP2(hs), hlPr: hp, hlPrP: fP2(hp), slP: sp, sl2x: f1(sp * 2), slBn: f1(sp * bl), slHl: f1(sp * hlv), catS: cf % 1 ? f1(cf) : cf, natS: nf % 1 ? f1(nf) : nf, tpS: tp > 0 ? `+${tp}%` : '关', beS: bt > 0 ? `+${bt}%→+${bk}%` : '关', trS: t1 > 0 ? `+${t1}%/-${t2o}%` : '关', hdS: hm1 > 0 ? `${hm1}m` : '不限时', neHdS: hm2 > 0 ? `${hm2}m` : '不限时', impP: imp, lockS: ts.single_shot_company_lock !== false ? '已开启' : '已关闭', allocS: so ? '统一 85% 3 槽' : `固定 $${bm}/$${hm}`, modeS: so ? '统一 85% 3 槽' : `固定 $${bm}/$${hm}`, bnAv: fNum(ba), hlAv: fNum(ha), totAv: fNum(ta), bnHwm: fNum(bh), hlHwm: fNum(hh), bnOcc, hlOcc, totSlotN: fNum(totSlotN) };
     const T = s => esc(String(s || '').replace(/\{(\w+)\}/g, (_, k) => V[k] ?? '')).replace(/\n/g, '<br>');
     const mp = (a, f) => (a || []).map(f).join('');
     const sec = (id, s, b) => `<section class="sp-sec" id="${id}"><div class="sp-head"><span class="sp-idx">${esc(s.num)}</span><h3 class="sp-title">${T(s.title)}</h3><span class="sp-sub">${T(s.sub)}</span></div>${b}</section>`;
     const tbl = (cols, rows, cls = [], rCls = []) => `<div class="table-scroll"><table class="sp-tbl"><thead><tr>${mp(cols, (c, i) => `<th class="${cls[i] || ''}">${T(c)}</th>`)}</tr></thead><tbody>${mp(rows, (r, ri) => `<tr${rCls[ri] ? ` class="${rCls[ri]}"` : ''}>${mp(r, (v, ci) => `<td class="${cls[ci] || ''}">${T(v)}</td>`)}</tr>`)}</tbody></table></div>`;
     const card = (title, body, note = '') => `<div class="sp-card">${title ? `<div class="sp-ctitle">${T(title)}</div>` : ''}${body}${note ? `<div class="sp-note">${T(note)}</div>` : ''}</div>`;
 
-    const s1 = tr.s1, s2 = tr.s2, s3 = tr.s3, s4 = tr.s4, s5 = tr.s5;
+    const s1 = tr.s1, s2 = tr.s2, s3 = tr.s3, s4 = tr.s4;
     const sec1 = sec('sp-01', s1, `<div class="sp-g2">${card(s1.left_title, tbl(s1.left_cols, s1.left_rows, ['sp-k', 'sp-n', '']), s1.left_note)}${card(s1.right_title, tbl(s1.right_cols, s1.right_rows, ['sp-k mono', 'sp-n', 'sp-k mono', '']), s1.right_note)}</div>`);
     const sec2 = sec('sp-02', s2, card('', tbl(s2.cols, s2.rows, ['sp-dim', '', ''])));
 
     const algCard = s3.algo_rows ? card(s3.algo_title, tbl(s3.algo_cols, s3.algo_rows, ['sp-k', '', ''])) : '';
-    const scMap = s3.scenarios_by_lev || {}, scRows = scMap['3_3'] || scMap[`${bl}_${hlv}`] || scMap[`${bl}_${bl}`] || scMap['1_1'] || [];
-    const scCls = scRows.map((_, i) => (i === 0 || i === scRows.length - 1) ? 'sp-cur' : '');
-    const hwmR = (st && st.hwm_slots && st.hwm_slots.venues) || {}, bh = Math.max(ba, Number(hwmR.binance?.hwm_equity_usd || 0)), hh = Math.max(ha, Number(hwmR.hyperliquid?.hwm_equity_usd || 0));
-    const levRows = [
-      ['单槽开仓（1/3 槽 × 3x）', '28.33% 保证金', `$${f2(bh * 0.85)}`, `$${f2(hh * 0.85)}`, `$${f2((bh + hh) * 0.85)}`, `单笔名义 = 85%×HWM；标的 -${sp}% ≈ 保证金 -${f1(sp * 3)}%`],
-      ['满载 3 槽（3/3 槽 × 3x）', '85.00% 保证金', `$${f2(bh * 0.85 * 3)}`, `$${f2(hh * 0.85 * 3)}`, `$${f2((bh + hh) * 0.85 * 3)}`, '稳留 15% 安全垫防 -2019 与穿仓；第 4 笔直接 PASS 进模拟测试'],
+    const liveScRows = [
+      ['并发 1 笔（单槽）', `BN ${fUsd(bSlotM)}×3x=${fUsd(bSlotN)} · HL ${fUsd(hSlotM)}×3x=${fUsd(hSlotN)}`, fUsd(totSlotN), `占 1/3 槽（保证金 ${fUsd(totSlotM)}）`, '盘前 O(1) 查表 0 ms 下单；单槽名义 = 85%×HWM（两所各自独立）'],
+      ['并发 2 笔（双槽）', `每笔 BN ${fUsd(bSlotN)} · HL ${fUsd(hSlotN)}`, fUsd(totSlotN), `占 2/3 槽（总名义 ${fUsd(totSlotN * 2)}）`, '财报与突发新闻平等先到先得，两所独立占槽互不跳过'],
+      ['并发 3 笔（满载）', `每笔 BN ${fUsd(bSlotN)} · HL ${fUsd(hSlotN)}`, fUsd(totSlotN), `占 3/3 槽（总保证金 85%×HWM=${fUsd(totSlotM * 3)}）`, '稳留 15% 安全垫防 -2019 与穿仓；任一笔平仓/拒单毫秒释放槽位'],
+      ['并发第 4 笔（满槽）', '本所直接 PASS（不拆碎单、不挤占）', '$0.00（实盘）', '自动记入「模拟测试」按实盘规则算账', '前 3 笔任一平仓或释放后即刻恢复接单'],
     ];
-    const neRows = [
-      ...(s3.ne_tiers || []).map(([lb, r, d]) => [lb, `${+f1(r * 100)}%`, `$${f2(bh * r)} → $${f2(bh * r * 3)}`, `$${f2(hh * r)} → $${f2(hh * r * 3)}`, d]),
-      [s3.ne_cap_label, '85%', `上限 $${f2(bh * 0.85)} → $${f2(bh * 2.55)}`, `上限 $${f2(hh * 0.85)} → $${f2(hh * 2.55)}`, s3.ne_cap_desc],
-    ];
-    const neCls = (s3.ne_tiers || []).map(() => '').concat(['sp-cap']);
-    const sec3 = sec('sp-03', s3, algCard + card(s3.e_title, tbl(s3.e_cols, scRows, ['sp-k', 'sp-k mono', 'sp-n mono', 'sp-n mono', ''], scCls), s3.e_note) + card(s3.lev_title, tbl(s3.lev_cols, levRows, ['sp-k', 'sp-n', 'sp-n', 'sp-n', 'sp-n', ''], ['sp-cur', ''])) + card(s3.ne_title, tbl(s3.ne_cols, neRows, ['sp-k', 'sp-n', 'sp-n', 'sp-n', ''], neCls)));
+    const scMap = s3.scenarios_by_lev || {};
+    const scRows = st ? liveScRows : (scMap['3_3'] || liveScRows);
+    const scCls = ['sp-cur', '', '', 'sp-cap'];
+    const sec3 = sec('sp-03', s3, algCard + card(s3.e_title, tbl(s3.e_cols, scRows, ['sp-k', 'sp-k mono', 'sp-n mono', 'sp-n mono', ''], scCls), s3.e_note));
 
     const redHtml = `<div class="sp-red">${mp(s4.redlines, ([k, v]) => `<div class="sp-ri"><b>${T(k)}</b><span>${T(v)}</span></div>`)}</div>`;
     const lkBox = (cls, hd, arr) => `<div class="sp-lock ${cls}"><div class="sp-lhead ${cls}">${T(hd)}</div><ul class="sp-ul">${mp(arr, x => `<li>${T(x)}</li>`)}</ul></div>`;
     const fnBox = s4.ne_funnel ? `<div class="sp-card"><div class="sp-note" style="border-top:0">${T(s4.ne_funnel)}</div></div>` : '';
-    const sec4 = sec('sp-04', s4, `<div class="sp-g2">${card(s4.sl_title, tbl(s4.sl_cols, s4.sl_rows, ['sp-k', '', '']))}${card(s4.tl_title, tbl(s4.tl_cols, s4.tl_rows, ['sp-k mono', '', '']))}</div>${card(s4.red_title, redHtml)}${fnBox}<div class="sp-g2">${lkBox('r', s4.bearish_head, s4.bearish_locks)}${lkBox('g', s4.bullish_head, s4.bullish_locks)}</div>`);
+    const scopeCard = s4.scope_rows ? card(s4.scope_title || '', tbl(s4.scope_cols, s4.scope_rows, ['sp-k', '', '', 'mono'])) : '';
+    const faqSrc = s4.faq || (tr.s5 && tr.s5.faq) || [];
+    const faqSum = s4.faq_summary || (tr.s5 && tr.s5.faq_summary) || '展开：高频问答';
+    const faqD = faqSrc.length ? `<details class="r-why"><summary>${T(faqSum)}</summary><div class="r-wb">${mp(faqSrc, ([q, a]) => `<div><div class="sp-faq-q">${T(q)}</div><div class="sp-faq-a">${T(a)}</div></div>`)}</div></details>` : '';
+    const sec4 = sec('sp-04', s4, `<div class="sp-g2">${card(s4.sl_title, tbl(s4.sl_cols, s4.sl_rows, ['sp-k', '', '']))}${card(s4.tl_title, tbl(s4.tl_cols, s4.tl_rows, ['sp-k mono', '', '']))}</div>${card(s4.red_title, redHtml)}${fnBox}<div class="sp-g2">${lkBox('r', s4.bearish_head, s4.bearish_locks)}${lkBox('g', s4.bullish_head, s4.bullish_locks)}</div>${scopeCard}${faqD}`);
 
-    const faqD = `<details class="r-why"><summary>${T(s5.faq_summary)}</summary><div class="r-wb">${mp(s5.faq, ([q, a]) => `<div><div class="sp-faq-q">${T(q)}</div><div class="sp-faq-a">${T(a)}</div></div>`)}</div></details>`;
-    const shD = `<details class="r-why"><summary>${T(s5.shadow_summary)}</summary><div class="r-wb">${mp(s5.shadow_retired, ([tg, d]) => `<div class="sp-faq-a"><span class="badge muted" style="margin-right:6px">${T(tg)}</span>${T(d)}</div>`)}</div></details>`;
-    const sec5 = sec('sp-05', s5, card('', tbl(s5.scope_cols, s5.scope_rows, ['sp-k', '', '', 'mono'])) + faqD + shD);
-
-    const toc = `<div class="sp-toc" id="rules-toc"><div class="sp-nav">${mp(tr.toc, ([id, n, lb], i) => `<button type="button" class="sp-link${i === 0 ? ' on' : ''}" data-sp="${id}"><b>${esc(n)}</b>${esc(lb)}</button>`)}</div><div class="sp-stat mono">${T(tr.status_strip)}</div></div>`;
-    h.innerHTML = `${toc}${sec1}${sec2}${sec3}${sec4}${sec5}`;
+    const toc = `<div class="sp-toc" id="rules-toc"><div class="sp-nav">${mp(tr.toc, ([id, n, lb], i) => `<button type="button" class="sp-link${i === 0 ? ' on' : ''}" data-sp="${esc(id)}"><b>${esc(n)}</b>${esc(lb)}</button>`)}</div><div class="sp-stat mono">${T(tr.status_strip)}</div></div>`;
+    h.innerHTML = `${toc}${sec1}${sec2}${sec3}${sec4}`;
     const links = [...h.querySelectorAll('#rules-toc .sp-link')];
     links.forEach(b => b.addEventListener('click', () => {
       links.forEach(x => x.classList.toggle('on', x === b));

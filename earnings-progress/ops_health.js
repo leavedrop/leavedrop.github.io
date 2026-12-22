@@ -1229,10 +1229,11 @@
     const lkBox = (cls, hd, arr) => `<div class="sp-lock ${cls}"><div class="sp-lhead ${cls}">${T(hd)}</div><ul class="sp-ul">${mp(arr, x => `<li>${T(x)}</li>`)}</ul></div>`;
     const fnBox = s4.ne_funnel ? `<div class="sp-card"><div class="sp-note" style="border-top:0">${T(s4.ne_funnel)}</div></div>` : '';
     const scopeCard = s4.scope_rows ? card(s4.scope_title || '', tbl(s4.scope_cols, s4.scope_rows, ['sp-k', '', '', 'mono'])) : '';
+    const latCard = s4.lat_rows ? card(s4.lat_title || '', tbl(s4.lat_cols, s4.lat_rows, ['sp-k', 'mono', 'mono', '']), s4.lat_note || '') : '';
     const faqSrc = s4.faq || (tr.s5 && tr.s5.faq) || [];
     const faqSum = s4.faq_summary || (tr.s5 && tr.s5.faq_summary) || '展开：高频问答';
     const faqD = faqSrc.length ? `<details class="r-why"><summary>${T(faqSum)}</summary><div class="r-wb">${mp(faqSrc, ([q, a]) => `<div><div class="sp-faq-q">${T(q)}</div><div class="sp-faq-a">${T(a)}</div></div>`)}</div></details>` : '';
-    const sec4 = sec('sp-04', s4, `<div class="sp-g2">${card(s4.sl_title, tbl(s4.sl_cols, s4.sl_rows, ['sp-k', '', '']))}${card(s4.tl_title, tbl(s4.tl_cols, s4.tl_rows, ['sp-k mono', '', '']))}</div>${card(s4.red_title, redHtml)}${fnBox}<div class="sp-g2">${lkBox('r', s4.bearish_head, s4.bearish_locks)}${lkBox('g', s4.bullish_head, s4.bullish_locks)}</div>${scopeCard}${faqD}`);
+    const sec4 = sec('sp-04', s4, `<div class="sp-g2">${card(s4.sl_title, tbl(s4.sl_cols, s4.sl_rows, ['sp-k', '', '']))}${card(s4.tl_title, tbl(s4.tl_cols, s4.tl_rows, ['sp-k mono', '', '']))}</div>${card(s4.red_title, redHtml)}${fnBox}<div class="sp-g2">${lkBox('r', s4.bearish_head, s4.bearish_locks)}${lkBox('g', s4.bullish_head, s4.bullish_locks)}</div>${scopeCard}${latCard}${faqD}`);
 
     const toc = `<div class="sp-toc" id="rules-toc"><div class="sp-nav">${mp(tr.toc, ([id, n, lb], i) => `<button type="button" class="sp-link${i === 0 ? ' on' : ''}" data-sp="${esc(id)}"><b>${esc(n)}</b>${esc(lb)}</button>`)}</div><div class="sp-stat mono">${T(tr.status_strip)}</div></div>`;
     h.innerHTML = `${toc}${sec1}${sec2}${sec3}${sec4}`;
